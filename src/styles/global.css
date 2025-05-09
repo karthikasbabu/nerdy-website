@@ -7,7 +7,7 @@
 
 
 .logo{
-    width: 250px;
+width: 250px;
 height: 230px;
   
 }
@@ -56,11 +56,12 @@ body, html {
   height: 100%;
   overflow-x: hidden; /* Prevent horizontal scrolling */
   font-family: 'Poppins';
+  
 }
 
 /* Container styles */
 .container {
-  max-width: 1440px;
+  
   margin: 0 auto;
   padding: 0; /* Remove any padding */
 }
@@ -241,13 +242,32 @@ body, html {
 }
 .perspective {
   perspective: 1000px;
+  background-color: #eed757; /* Match the yellow tone */
+  overflow: hidden; /* Ensures no overflow issues */
 }
 
+.stable-card {
+  /* Ensure no transition or hover effect for stable card */
+  transition: none !important;
+  transform: none !important;
+  display: block; /* Ensure the stable card is visible */
+  pointer-events: none; /* Disable hover effects */
+}
 .flip-card {
+  position: relative;
   width: 100%;
   height: 100%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
   transform-style: preserve-3d;
-  transition: transform 0.6s;
+  background: inherit; /* Ensures the background is consistent */
+  border-radius: 12px; /* Smooth corners */
+  overflow: hidden;
+  backface-visibility: hidden; /* Prevents white background flash */
+}
+
+.flip-card:hover {
+  transform: rotateX(10deg) rotateY(10deg); /* Subtle tilt effect */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 212, 0, 0.8); /* Glow effect */
 }
 
 .flip-card-inner {
@@ -255,35 +275,47 @@ body, html {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.6s;
-}
-
-.flip-card-front,
-.flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  backface-visibility: hidden; /* Prevents white flash on child content */
 }
 
 .flip-card-front {
-  background: inherit;
-}
-
-.flip-card-back {
-  background: black;
-  color: white;
-  transform: rotateY(180deg);
-}
-
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden; /* Prevents any background flash */
+  z-index: 2;
 }
 
 
+/* Additional glow animation (optional) */
+.flip-card:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: linear-gradient(90deg, rgba(255, 212, 0, 0.8), rgba(255, 255, 255, 0.8));
+  background-size: 200% 200%;
+  animation: glowAnimation 2s linear infinite;
+}
+
+@keyframes glowAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.flip-card {
+  background: #f1e61a; /* Replace with your desired background color or pattern */
+}
 
 .grid{
 font-family: 'Poppins';

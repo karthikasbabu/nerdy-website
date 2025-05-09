@@ -1,10 +1,9 @@
-export default function RootLayout({ children }) {
-    return (
-      <html lang="en">
-        <body className="font-sans bg-white">
-          {children}
-        </body>
-      </html>
-    );
-  }
-  
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="root-layout">
+        <div className="page-layout">{children}</div>
+      </body>
+    </html>
+  );
+}
