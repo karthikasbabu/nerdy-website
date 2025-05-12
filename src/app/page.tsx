@@ -1,15 +1,16 @@
 import HeroSection from './components/HeroSection';
-import '../styles/global.css';
 import NavigationGrid from './components/NavigationGrid';
-import NavigationSection from './components/NavigationSection';
-
+import '../styles/global.css';
+import Footer from './components/Footer';
 
 export default function HomePage() {
   return (
-    <div className="w-full min-h-screen overflow-hidden">
-      <HeroSection />
-      <NavigationGrid/>
-     
+    <div className="page-container">
+      <div className="content-wrapper">
+        <HeroSection />
+        <NavigationGrid />
+      </div>
+      <Footer />
     </div>
   );
 }
