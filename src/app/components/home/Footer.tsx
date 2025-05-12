@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./Footer.module.css";
 import logo from "@/images/black_logo.png";
-import '../../styles/global.css';
+
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn, FaYoutube} from "react-icons/fa";
 
 const Footer: React.FC = () => {
@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
           <img
             src={logo.src}
             alt="NERDIENCE Logo"
-            className={styles.logo}  // Use the class from CSS
+            className={styles.blackLogo}  // Use the class from CSS
           />
           <p>
             Nerdience builds intelligent, secure, and <br></br>scalable tech solutions
@@ -73,7 +73,7 @@ const Footer: React.FC = () => {
   <div>
     
     <span style={{marginRight: "-10px"}}>Privacy Policy</span>
-    <div style= {{marginRight: "-15px"}}className={styles.separator}></div> {/* Vertical line */}
+    <div style= {{marginRight: "-5px"}}className={styles.separator}></div> {/* Vertical line */}
     <span style={{marginRight: "1px"}}>Terms & Conditions</span>
   </div>
 </div>

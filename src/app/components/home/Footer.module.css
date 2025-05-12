@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.footer {
+  background: linear-gradient(180deg, #FFF082 0%, #F2AE02 100%);
+  padding: 40px 20px 80px; /* Increased bottom padding */
+  font-family: "Poppins", sans-serif;
+  min-height: 606px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #0D0D0D;
+  padding-top: 20px;
+  font-weight: 500;
+  font-size: 16px;
+  color: #0D0D0D;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: center;
+  margin-top: 90px; /* Added margin to push it down */
+}
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 38px;
+  padding: 62px 63px;
+  position: relative;
+  z-index: 20;
+  justify-content: space-between;
+}
+
+.logoSection {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 20;
+  top: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.blackLogo {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  position: relative;  /* Add position relative */
+  top: -100px;  /* Move it upwards */
+  margin-left: 10px;
+  justify-content: center;
+}
+
+
+.logoSection p {
+  margin-top: -170px;
+  color: #0D0D0D;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  justify-content: flex-start;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  justify-content: center;
+  margin-left: 30px;
+}
+
+.socialIcons span {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.socialIcons span:hover {
+  transform: scale(1.2);
+}
+
+.linksSection {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 2;
+  justify-content: space-evenly;
+  gap: 38px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.linksSection div h3 {
+  color: #0D0D0D;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.linksSection div p {
+  color: #0D0D0D;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #0D0D0D;
+  padding-top: 20px;
+  font-weight: 500;
+  font-size: 16px;
+  color: #0D0D0D;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: center;
+}
+
+.bottomBar div {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Space between items in the div */
+}
+
+.bottomBar .separator {
+  width: 1px;
+  height: 40px;
+  background-color: #0D0D0D;
+  margin: 0 10px; /* Adjusted margins for even spacing on both sides */
+}
+
+
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 20px;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .linksSection {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bottomBar .separator {
+    height: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .logoSection {
+    align-items: center;
+    text-align: center;
+  }
+
+  .linksSection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .linksSection div {
+    margin-bottom: 20px;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bottomBar .separator {
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoSection {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .blackLogo {
+    width: 180px;
+    justify-content: center;
+  }
+
+  .socialIcons {
+    justify-content: center;
+  }
+
+  .linksSection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .bottomBar {
+     display: flex;
+    align-items: center;
+    gap: 10px;
+    
+  }
+
+  .bottomBar .separator {
+    height: 20px;
+  }
+}

@@ -1,131 +1,35 @@
+/* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
+/* Tailwind base styles */
 @import "tailwindcss/preflight"; /* Replaces @tailwind base */
 @import "tailwindcss/utilities"; /* Includes components and utilities */
 
-
-
-
-.logo{
-width: 250px;
-height: 230px;
-  
-}
-
-/* Wrapper styles */
-.contact-button-wrapper {
-    position: absolute;
-    top: 2rem; /* Equivalent to top-8 */
-    right: 2rem; /* Equivalent to right-8 */
-    z-index: 20; /* Equivalent to z-20 */
-  }
-  
-  /* Button styles */
-  .contact-button {
-    color: #0D0D0D;
-    font-family: Poppins;
-font-size: 18px;
-display: flex;
-width: 144px;
-height: 45px;
-justify-content: center;
-align-items: center;
-gap: 10px;
-
-font-weight: 500;
-line-height: normal;
-    background: #FFD400;;
-   
-    position: absolute;
-right: 40px;
-top: 8px;
-    border-radius: 12px;  
-    transition: background-color 0.3s ease-in-out; /* Smooth hover transition */
-  }
-  
-  /* Hover state */
-  .contact-button:hover {
-    background-color: #FFDB29; 
-  }
-  /* Reset default browser padding and margins */
+/* General Styles */
 body, html {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  overflow-x: hidden; /* Prevent horizontal scrolling */
-  font-family: 'Poppins';
-  
+  font-family: 'Poppins', sans-serif;
 }
 
-/* Container styles */
-.container {
-  
-  margin: 0 auto;
-  padding: 0; /* Remove any padding */
-}
-
-  
-  @media (min-width: 640px) {
-    .container {
-      padding: 0 0px; /* Increase padding on small screens and above */
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    .container {
-      padding: 0 0px; /* Increase padding on large screens and above */
-    }
-  }
- /* Logo styles */
+/* Logo and Contact Button */
 .logo-wrapper {
   position: absolute;
-  top: -90px; /* Default position */
-  left: 2rem;
-  z-index: 20;
+  top: -7rem; /* Adjusted to a consistent position for all screen sizes */
+  left: 1rem;
+  z-index: 20; /* Ensure it remains on top */
 }
+
+
 
 .logo {
-  width: 280px; /* Default size */
-  height: auto; /* Maintain aspect ratio */
-  
+  width: 300px; /* Default increased size */
+  height: 350px; /* Adjusted height proportionally */
 }
 
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .logo-wrapper {
-    top: 1.5rem; /* Adjust position for medium screens */
-    left: 1.5rem;
-  }
-
-  .logo {
-    width: 150px; /* Reduce size for medium screens */
-  }
-}
-
-@media (max-width: 768px) {
-  .logo-wrapper {
-    top: 1rem; /* Further adjust position for smaller screens */
-    left: 1rem;
-  }
-
-  .logo {
-    width: 100px; /* Further reduce size for smaller screens */
-  }
-}
-
-@media (max-width: 480px) {
-  .logo-wrapper {
-    top: 0.5rem; /* Minimize top spacing for very small screens */
-    left: 0.5rem;
-  }
-
-  .logo {
-    width: 80px; /* Minimize size for very small screens */
-  }
-}
-/* Wrapper styles */
 .contact-button-wrapper {
   position: absolute;
   top: 1rem;
@@ -133,141 +37,192 @@ body, html {
   z-index: 20;
 }
 
-/* Button styles */
 .contact-button {
-  color: #0D0D0D;
-  font-family: Poppins;
-  font-size: 18px;
+  width: 150px;
+  height: 50px;
   display: flex;
-  width: 144px;
-  height: 45px;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  font-family: Poppins;
+  font-size: 18px;
   font-weight: 500;
-  line-height: normal;
+  color: #0D0D0D;
   background: #FFD400;
   border-radius: 12px;
   transition: background-color 0.3s ease-in-out;
 }
 
-/* Hover state */
 .contact-button:hover {
   background-color: #FFDB29;
 }
 
-/* Responsive adjustments for Get in Touch button */
-@media (max-width: 1024px) {
-  .contact-button-wrapper {
-    top: 1.5rem; /* Adjust position for medium screens */
-    right: 1.5rem;
-  }
-  .contact-button {
-    width: 120px; /* Reduce size for medium screens */
-    height: 40px;
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .contact-button-wrapper {
-    top: 1rem; /* Further adjust for smaller screens */
-    right: 1rem;
-  }
-  .contact-button {
-    width: 100px; /* Further reduce size */
-    height: 35px;
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-button-wrapper {
-    top: 0.1rem; /* Ensure it's within view */
-    right: 0.5rem;
-  }
-  .contact-button {
-    width: 80px; /* Minimize size for very small screens */
-    height: 30px;
-    font-size: 12px;
-  }
-}
-  
 /* Explore Button Wrapper */
 .explore-button {
   position: relative;
   display: inline-block;
   border: none;
-  border-radius: 12px; /* Smooth corners */
-  padding: 0.75rem 2rem;
-  background-color: black;
-  color: black;
-  font-family: "Poppins", sans-serif;
+  border-radius: 50px; /* Smooth corners */
+  padding: 22px;
+  padding-bottom: 11.62px;
+  padding-top: 11.62px;
+  background-color: #0D0D0D;
+  color: #FFEBB8;
+  font-family: "Poppins";
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
   cursor: pointer;
   overflow: hidden;
-  z-index: 0;
+  z-index: 999;
   margin-top: 50px; /* Add margin to move it down */
+  height: 48.243px;
+  width: 234px;
+  flex-shrink: 0;
+  position: relative;
 }
 
-/* Button Hover Effect */
-
-
-/* Animated Border */
+/* Add a pseudo-element for the animated border */
 .explore-button::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px; /* Match the button corners */
-  padding: 2px; /* Border thickness */
-  background: linear-gradient(90deg, #FFD400, #FFFFFF, #FFD400);
-  background-size: 300% 300%;
-  z-index: -1; /* Place behind button content */
-  animation: border-animation 2s linear infinite; /* Smooth continuous animation */
+  right: 0;
+  bottom: 0;
+  border: 2px solid #eed757; /* Border color */
+  border-radius: 50px;
+  z-index: -1;
+  animation: moveBorder 3s linear infinite;
 }
 
-/* Animation Keyframes */
-@keyframes border-animation {
+/* Define the animation */
+@keyframes moveBorder {
   0% {
-    background-position: 0% 50%;
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(4px, 0);
+  }
+  50% {
+    transform: translate(4px, 4px);
+  }
+  75% {
+    transform: translate(0, 4px);
   }
   100% {
-    background-position: 100% 50%;
+    transform: translate(0, 0);
+  }
+  
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .contact-button {
+    width: 130px;
+    height: 45px;
+  }
+
+  .logo {
+    width: 280px; /* Increased size for larger screens */
+    height: 330px; /* Adjusted height proportionally */
+  }
+
+  .explore-button {
+    width: 220px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  p {
+    font-size: 18px;
   }
 }
+
+@media (max-width: 768px) {
+  .contact-button {
+    width: 120px;
+    height: 40px;
+  }
+
+  .logo {
+    width: 260px; /* Increased size for medium screens */
+    height: 300px; /* Adjusted height proportionally */
+  }
+
+  .explore-button {
+    width: 200px;
+    height: 45px;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-button {
+    width: 90px;
+    height: 35px;
+    font-size: 15px;
+  }
+
+  .logo {
+    width: 240px; /* Increased size for smaller screens */
+    height: 280px; /* Adjusted height proportionally */
+  }
+
+  .explore-button {
+    width: 200px;
+    height: 45px;
+    font-size: 12px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+}
+/* Perspective and Flip Card Styles */
 .perspective {
   perspective: 1000px;
   background-color: #eed757; /* Match the yellow tone */
-  overflow: hidden; /* Ensures no overflow issues */
+  overflow: hidden;
 }
 
 .stable-card {
   /* Ensure no transition or hover effect for stable card */
   transition: none !important;
   transform: none !important;
-  display: block; /* Ensure the stable card is visible */
-  pointer-events: none; /* Disable hover effects */
 }
+
 .flip-card {
   position: relative;
   width: 100%;
   height: 100%;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   transform-style: preserve-3d;
-  background: inherit; /* Ensures the background is consistent */
-  border-radius: 12px; /* Smooth corners */
+  background: inherit;
+  border-radius: 12px;
   overflow: hidden;
-  backface-visibility: hidden; /* Prevents white background flash */
+  backface-visibility: hidden;
 }
 
 .flip-card:hover {
-  transform: rotateX(10deg) rotateY(10deg); /* Subtle tilt effect */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 212, 0, 0.8); /* Glow effect */
+  transform: rotateX(10deg) rotateY(10deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 212, 0, 0.8);
 }
 
 .flip-card-inner {
@@ -275,7 +230,7 @@ body, html {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  backface-visibility: hidden; /* Prevents white flash on child content */
+  backface-visibility: hidden;
 }
 
 .flip-card-front {
@@ -285,12 +240,10 @@ body, html {
   display: flex;
   justify-content: center;
   align-items: center;
-  backface-visibility: hidden; /* Prevents any background flash */
+  backface-visibility: hidden;
   z-index: 2;
 }
 
-
-/* Additional glow animation (optional) */
 .flip-card:hover::after {
   content: "";
   position: absolute;
@@ -313,44 +266,26 @@ body, html {
     background-position: 100% 50%;
   }
 }
-.flip-card {
-  background: #f1e61a; /* Replace with your desired background color or pattern */
+
+.grid {
+  font-family: 'Poppins';
+  color: #000;
+  text-align: center;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
 }
 
-.grid{
-font-family: 'Poppins';
-color: #000;
-text-align: center;
-
-font-size: 30px;
-font-style: normal;
-font-weight: 500;
-line-height: normal;
-}
-.about-title {
+/* Background styles for titles */
+.about-title, .solution-title, .case-studies-title, .join-title, .contact-title, .start-title {
   background-color: #FFDB29;
-}
-
-.solution-title {
-  background-color: #FFD400;
-}
-
-.case-studies-title{
-  background-color: #FFDB29;
-}
-.join-title{
-  background-color: #FFD400;
-}
-.contact-title{
-  background-color: #FFDB29;
-}
-.start-title{
-  background-color: #FFD400;
 }
 
 input::placeholder {
   color: black;
 }
+
 .non-flipping {
   transform: none !important;
-}
+} 

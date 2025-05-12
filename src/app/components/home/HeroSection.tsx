@@ -1,7 +1,7 @@
 import React from "react";
 import heroImage from "@/images/herosection.png"; // Replace with your image path
 import logo from "@/images/logo.png"; // Replace with your logo path
-import '../../styles/global.css';
+import '../../../styles/global.css';
 
 const HeroSection: React.FC = () => {
   return (
@@ -9,14 +9,10 @@ const HeroSection: React.FC = () => {
       className="relative bg-black text-white min-h-[120vh] flex items-center justify-center"
       style={{
         backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 1)), url(${heroImage.src})`,
-        backgroundSize: "100%", // Stretch to fill both width and height
+        backgroundSize: "cover",
         backgroundPosition: "center",
-        objectFit: "cover",
         backgroundRepeat: "no-repeat",
-
       }}
-      
-      
     >
       {/* Get in Touch Button */}
       <div className="contact-button-wrapper">
@@ -26,7 +22,7 @@ const HeroSection: React.FC = () => {
       </div>
 
       {/* Logo */}
-      <div className="absolute top-8 left-8 z-20 logo-wrapper">
+      <div className="absolute logo-wrapper">
         <img
           src={logo.src}
           alt="NERDIENCE Logo"
@@ -52,7 +48,7 @@ const HeroSection: React.FC = () => {
             WebkitTextFillColor: "transparent",
             justifyContent: "center",
             paddingTop: "150px",
-            marginBottom: "10px", // Adjust this to control the gap
+            marginBottom: "10px",
           }}
         >
           Innovating the Future Technology
@@ -69,15 +65,15 @@ const HeroSection: React.FC = () => {
             lineHeight: "normal",
             alignSelf: "stretch",
             wordWrap: "break-word",
-            marginTop: "0px", // Ensure no additional gap above the paragraph
+            marginTop: "0px",
           }}
         >
           “Next-Gen Solutions for a Connected World”
         </p>
-        <button className="explore-button">
-  Explore Our Solutions
-          </button>
 
+        <button className="explore-button">
+          Explore Our Solutions
+        </button>
       </div>
     </section>
   );
