@@ -27,9 +27,6 @@ import NavigationGrid from './components/home/NavigationGrid';
 import '../styles/global.css';
 import Footer from './components/home/Footer';
 
-
-
-
 export default function HomePage() {
   return (
     <>

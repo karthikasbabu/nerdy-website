@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./Footer.module.css";
+import styles from "../../../styles/Footer.module.css";
 import logo from "@/images/nerdyblack.png";
 import '../../../styles/global.css';
 import { FaLinkedinIn } from "react-icons/fa";
