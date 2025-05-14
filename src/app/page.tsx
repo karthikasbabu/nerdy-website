@@ -1,4 +1,5 @@
-"use client";
+
+<!-- "use client";
 
 import React from "react";
 import Contact from "./components/Contact"; // adjust the path if needed
@@ -18,6 +19,32 @@ export default function HomePage() {
       <Impact/>
       <Footer/>
       
-    </div>
+    </div> -->
+import React from "react";
+import Head from 'next/head';
+import HeroSection from './components/home/HeroSection';
+import NavigationGrid from './components/home/NavigationGrid';
+import '../styles/global.css';
+import Footer from './components/home/Footer';
+
+
+
+
+export default function HomePage() {
+  return (
+    <>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Home Page</title>
+      </Head>
+      <div className="page-container">
+        <div className="content-wrapper">
+          <HeroSection />
+          <NavigationGrid />
+        
+        </div>
+        <Footer />
+      </div>
+    </>
   );
 }
