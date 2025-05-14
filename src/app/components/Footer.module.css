@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+.footer {
+  background: linear-gradient(180deg, #FFF082 0%, #F2AE02 100%);
+  padding: 40px 20px;
+  font-family: "Poppins", sans-serif;
+  height: 606px;
+ 
+}
+ 
+.container {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 38px;
+  padding: 62px 63px;
+  position: relative;
+  z-index: 20;
+}
+ 
+.logoSection {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column; /* Aligns items vertically */
+  align-items: flex-start; /* Aligns logo and text to the left */
+  margin-left: 0; /* Ensure the logo is left-aligned */
+  position: relative;
+  z-index: 20;
+  top: -93px;
+}
+ 
+.logo {
+  width: 250px;
+  height: 230px;
+  margin-left: -38px;
+  margin-bottom: -50px;
+   
+}
+.logoSection p {
+  margin-top: 0; /* Remove any extra top margin from the paragraph */
+  color: #0D0D0D;
+  font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+align-self: stretch;
+}
+ 
+.socialIcons span {
+  font-size: 24px;
+  margin-right: 10px;
+  cursor: pointer;
+ 
+}
+.socialIcons {
+  display: flex;
+  gap: 15px; /* Adjust the spacing between icons */
+  margin-top: 20px;
+}
+ 
+.socialIcons span {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+ 
+.socialIcons span:hover {
+  transform: scale(1.2); /* Enlarge icon slightly on hover */
+}
+
+
+.linksSection {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  flex: 2;
+  justify-content: space-around;
+  gap: 38px;
+  align-items: center;
+  padding: 10px;
+  width: 861px;
+}
+ 
+.linksSection div h3 {
+  color: #0D0D0D;
+font-family: Poppins;
+font-size: 21px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+}
+ 
+.linksSection div p {
+ color: #0D0D0D;
+font-family: Poppins;
+font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+margin-top: 30px;
+}
+ 
+.bottomBar {
+  display: flex;
+  justify-content: space-between; /* Space out the elements */
+  align-items: center; /* Align items vertically */
+  border-top: 1px solid #0D0D0D; /* Add a top border */
+  padding-top: 44px;
+  font-weight: 500; /* Set font weight */
+  font-size: 16px; /* Set font size */
+  color: black; /* Text color */
+  margin-left: 60px;
+  margin-right: 60px;
+}
+ 
+.bottomBar p {
+  margin-left: 1px; /* Remove default margins for precise alignment */
+ 
+}
+ 
+.bottomBar span {
+  cursor: pointer;
+  color: #0D0D0D;
+  margin: 0 12px; /* Add spacing around the vertical separator */
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+ 
+}
+ 
+.bottomBar .separator {
+  width: 1px;
+  height: 40px; /* Adjust the height of the vertical line */
+  background-color: #0D0D0D; /* Set the color of the vertical line */
+  margin: 0 12px; /* Add spacing around the vertical line */
+}
+ 
+.bottomBar div {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Add spacing between text items and the vertical line */
+}
