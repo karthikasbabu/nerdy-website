@@ -26,15 +26,13 @@
       {
         "name": "next"
       }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/Footer.jsx", "src/app/Footer.jsx", "src/app/BlogCard.jsx", "src/app/BlogSection.jsx", "src/app/ContactForm.jsx", "src/app/ContactInfoItem.jsx", "src/app/ContactPage.jsx", "src/app/Footer.jsx", "src/app/GrowthSection.jsx", "src/app/Header.jsx", "src/app/LocationsSection.jsx"],
+  "exclude": ["node_modules"]
     ]
   },
-  "include": [
-    "next-env.d.ts",
-    ".next/types/**/*.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
 }
