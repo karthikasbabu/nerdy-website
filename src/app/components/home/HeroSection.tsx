@@ -1,6 +1,6 @@
 import React from "react";
 import heroImage from "@/images/herosection.png"; // Replace with your image path
-import logo from "@/images/logo.png"; // Replace with your logo path
+import logo from "@/images/nerdwhite.png"; // Replace with your logo path
 import '../../../styles/global.css';
 
 const HeroSection: React.FC = () => {
@@ -8,7 +8,7 @@ const HeroSection: React.FC = () => {
     <section
       className="relative bg-black text-white min-h-[120vh] flex items-center justify-center"
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 1)), url(${heroImage.src})`,
+        backgroundImage: `url(${heroImage.src})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -17,6 +17,7 @@ const HeroSection: React.FC = () => {
       {/* Get in Touch Button */}
       <div className="contact-button-wrapper">
         <button className="contact-button">
+          
           Get in Touch
         </button>
       </div>
