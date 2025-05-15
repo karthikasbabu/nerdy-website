@@ -1,0 +1,629 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.backgroundSection {
+  min-height: 100vh;
+  width: 100%;
+  background-size: cover;
+background-position: center 10%;
+
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  position: relative;  /* Needed for overlay */
+}
+
+
+.backgroundSection::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
+  z-index: 0;
+}
+
+
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
+}
+
+.header, .main, .footer {
+  position: relative;
+  z-index: 1; /* Put content above background/overlay */
+  text-align: center;
+}
+
+.description {
+  background: transparent;
+  padding: 1rem;
+  margin: 2rem 0;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.logo-wrapper {
+  position: absolute;
+  top: 9px;
+  left: 50px;
+  z-index: 10;
+}
+
+.logo {
+  width: 186px;
+  height: 70px;
+}
+
+.contact-button-wrapper {
+  position: absolute;
+  top: 17px;
+  right: 2rem;
+  z-index: 10;
+}
+
+.contact-button {
+  width: 134px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Poppins;
+  font-size: 18px;
+  font-weight: 500;
+  color: #0D0D0D;
+  background: #FFD400;
+  border-radius: 12px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.contact-button:hover {
+  background-color: #FFDB29;
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Ensure proper spacing between logo and button */
+  padding: 1rem;
+  z-index: 10;
+}
+
+.logo-wrapper, .contact-button-wrapper {
+  flex-shrink: 0; /* Prevent resizing */
+}
+
+
+.header .title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.header .button {
+  padding: 0.5rem 1rem;
+  background-color: #facc15;
+  color: black;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5rem;
+  z-index: 1;
+}
+
+.main h1 {
+  text-align: center;
+  font-family: Poppins;
+  font-size: 96px;
+  font-weight: 400;
+  background: linear-gradient(180deg, #FFFAEC 0%, #F8D681 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main h2 {
+  font-family: Poppins;
+  font-size: 128px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #F8D681 0%, #FFFAEC 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-bottom: 2rem;
+}
+
+.timer {
+  display: flex;
+  font-size: 3.5rem;
+  font-weight: bold;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.timer span {
+  position: relative; /* needed for ::after positioning */
+  margin-top: 14rem;
+  font-family: Poppins;
+  font-size: 188.134px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  background: linear-gradient(
+    179deg,
+    #F8D681 10.92%,
+    rgba(252, 232, 182, 0.50) 47.14%,
+    rgba(255, 250, 236, 0.05) 83.36%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Add spacing between spans */
+.timer span:not(:last-child) {
+  margin-right: 3rem; /* Change spacing as needed */
+}
+
+/* Add labels under each span using ::after */
+.timer span:nth-child(1)::after {
+  content: "DAYS";
+  font-size: 32px;
+  margin-top: -2rem;
+}
+
+.timer span:nth-child(2)::after {
+  content: "HOURS";
+  font-size: 32px;
+  margin-top: -2rem;
+}
+
+.timer span:nth-child(3)::after {
+  content: "MINUTES";
+  font-size: 32px;
+  margin-top: -2rem;
+}
+
+.timer span:nth-child(4)::after {
+  content: "SECONDS";
+  font-size: 32px;
+  margin-top: -2rem;
+}
+
+/* Common styles for labels */
+.timer span::after {
+  position: absolute;
+  top: 100%; /* places label just below the number */
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem; /* space between number and label */
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: linear-gradient(
+    179deg,
+    #F8D681 10.92%,
+    rgba(252, 232, 182, 0.50) 47.14%,
+    rgba(255, 250, 236, 0.05) 83.36%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+
+
+
+.description {
+  text-align: center;
+}
+
+.description .tagline {
+  font-family: Poppins;
+font-size: 48px;
+font-style: normal;
+font-weight: 600;
+line-height: normal;
+padding-top: 3.9rem;
+  margin-bottom: 1rem;
+ background: linear-gradient(90deg, #F8D681 0%, #FFF 58.65%, #F2AE02 100%);
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.description .subtext {
+  color: #FFFAEC;
+text-align: center;
+font-family: Poppins;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+.waitbutton{
+position: relative;
+  display: inline-block;
+  border: none;
+  border-radius: 50px; /* Smooth corners */
+  padding: 22px;
+  padding-bottom: 11.62px;
+  padding-top: 11.62px;
+  background-color: #0D0D0D;
+  color: #FFEBB8;
+  font-family: "Poppins";
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 999;
+  margin-top: 2px; /* Add margin to move it down */
+  height: 48.243px;
+  width: 234.314px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.waitbutton::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 3px solid #eed757; /* Border color */
+  border-radius: 50px;
+  z-index: -1;
+  animation: moveBorder 3s linear infinite;
+}
+/* Define the animation */
+@keyframes moveBorder {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, 0);
+  }
+  50% {
+    transform: translate(2px, 2px);
+
+  }
+  75% {
+    transform: translate(0, 4px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+  
+}
+
+.description .tagline2{
+    color: #FFF;
+text-align: center;
+font-family: Poppins;
+font-size: 24px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+}
+.description .subtext2{
+    color: #FFF;
+text-align: center;
+font-family: Poppins;
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+padding-top: 21px;
+}
+
+.input-wrapper {
+  display: flex;
+  width: 550px; /* Adjust to match the combined width of label and input */
+  height: 33px;
+  align-items: center;
+  background: #515151; /* Background matches the label's background */
+  border-radius: 5px; /* Add rounded edges for a unified look */
+  overflow: hidden; /* Ensures no elements stick out */
+}
+
+.label {
+  width: 180px;
+  height: 100%; /* Matches the height of the wrapper */
+  padding: 7.5px;
+  display: flex;
+  align-items: center;
+  background: #515151; /* Ensures consistent background */
+  color: #FFFAEC;
+  font-family: Poppins, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.input {
+
+  flex-grow: 1; /* Takes up the remaining space */
+  height: 100%; /* Matches the height of the wrapper */
+  padding: 7.5px;
+  border: none; /* Removes default border */
+  outline: none; /* Removes default focus outline */
+  background: #D4D4D4;
+  color: #000000; /* Ensures the text inside is visible */
+}
+
+.input::placeholder {
+  color: #888888; /* Light gray placeholder for contrast */
+  opacity: 0.8; /* Slightly transparent */
+}
+
+.footer .logo-wrapper2 {
+  display: flex;
+  justify-content: center;
+  margin-top: -4rem;
+  margin-bottom: 1rem; /* Space below the logo */
+}
+
+.footer .logo {
+  width: 433px; /* Desired width for the logo in the footer */
+  height: 163px; /* Maintain aspect ratio */
+}
+
+
+.footer {
+  text-align: center;
+  margin-top: 5rem;
+  z-index: 1;
+  align-items: center;
+}
+
+.footer .title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.footerItem {
+  display: flex;
+  color: #FFF;
+text-align: center;
+font-family: Poppins;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+gap: 1rem;
+align-items: center;
+justify-content: center;
+padding-top: 15px;
+}
+
+.footerItem:hover {
+  color: #000; /* Change text color on hover */
+  
+}
+
+.footerItem .icon {
+ display: flex;
+width: 28px;
+height: 28px;
+padding: 1.25px 3.494px 2.083px 3.494px;
+justify-content: center;
+align-items: center;
+
+color: #FFF;
+
+}
+
+.footerItem:hover .icon {
+  color: #000; /* Change icon color on hover */
+}
+
+.footer .rights {
+  color: #FFF;
+text-align: center;
+font-family: Poppins;
+font-size: 24px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+margin-top: 2rem;
+margin-bottom: 6rem;
+
+}
+.timer span {
+  display: inline-block; /* make each digit a block */
+  width: 2ch; /* fixed width based on approx character width */
+  text-align: center; /* center the number inside */
+  /* Optional: prevent shrinking or growing */
+  flex-shrink: 0;
+}
+
+/* Global settings for responsiveness */
+body, html {
+  width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Adjustments for smaller screens */
+@media (max-width: 1200px) {
+  .main h1 {
+    font-size: 72px; /* Reduce the font size */
+  }
+
+  .main h2 {
+    font-size: 96px;
+  }
+
+  .timer span {
+    font-size: 120px;
+  }
+
+  .timer span::after {
+    font-size: 1.2rem;
+  }
+
+  .description .tagline {
+    font-size: 36px;
+  }
+
+  .description .subtext {
+    font-size: 16px;
+  }
+
+  .input-wrapper {
+    width: 80%; /* Use a percentage for flexibility */
+  }
+}
+
+@media (max-width: 992px) {
+  .main h1, .main h2 {
+    font-size: 64px;
+  }
+
+  .timer {
+    flex-direction: column; /* Stack the timer vertically */
+    gap: 0.5rem;
+  }
+
+  .timer span {
+    font-size: 100px;
+    margin-top: auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .waitbutton {
+    width: 80%; /* Adjust width */
+    padding: 10px;
+  }
+
+  .footer .rights {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .input-wrapper {
+    width: 100%;
+  }
+
+  .main h1 {
+    font-size: 48px;
+    margin-top: 50px;
+  }
+  .main h2 {
+    font-size: 58px;
+    margin-top: 30px;
+  }
+
+  .timer span {
+    font-size: 80px;
+    margin-top: auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer .rights {
+    font-size: 18px;
+  }
+  
+}
+
+@media (max-width: 576px) {
+  .backgroundSection {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .main {
+    margin-top: 2rem;
+  }
+
+  .main h1, .main h2 {
+    font-size: 36px;
+  }
+
+  .timer span {
+    font-size: 60px;
+  }
+
+  .description .tagline {
+    font-size: 24px;
+  }
+
+  .description .subtext {
+    font-size: 14px;
+  }
+
+  .footerItem {
+    flex-direction: column; /* Stack items vertically */
+  }
+
+  .footer .rights {
+    font-size: 16px;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .main h1, .main h2 {
+    font-size: 28px;
+  }
+
+  .timer span {
+    font-size: 50px;
+  }
+
+  .description .tagline {
+    font-size: 20px;
+  }
+
+  .waitbutton {
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  .footer .rights {
+    font-size: 14px;
+  }
+}
+
+
+

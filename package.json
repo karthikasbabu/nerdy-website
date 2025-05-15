@@ -9,7 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "lucide-react": "^0.508.0",
     "axios": "^1.9.0",
     "body-parser": "^2.2.0",
     "classnames": "^2.5.1",
@@ -25,7 +24,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@types/react-dom": "^19",
     "@tailwindcss/postcss": "^4",
     "@types/node": "22.15.3",
     "@types/react": "19.1.2",
