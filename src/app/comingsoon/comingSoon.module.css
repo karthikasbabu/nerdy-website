@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
 .root {
   width: 100%;
@@ -11,7 +11,7 @@
   min-height: 100vh;
   width: 100%;
   background-size: cover;
-background-position: center 10%;
+  background-position: center 10%;
 
   background-repeat: no-repeat;
   display: flex;
@@ -19,28 +19,32 @@ background-position: center 10%;
   align-items: center;
   justify-content: center;
   color: white;
-  position: relative;  /* Needed for overlay */
+  position: relative; /* Needed for overlay */
 }
-
 
 .backgroundSection::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
   z-index: 0;
 }
 
-
-body, html {
+body,
+html {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   height: 100%;
 }
 
-.header, .main, .footer {
+.header,
+.main,
+.footer {
   position: relative;
   z-index: 1; /* Put content above background/overlay */
   text-align: center;
@@ -87,14 +91,14 @@ body, html {
   font-family: Poppins;
   font-size: 18px;
   font-weight: 500;
-  color: #0D0D0D;
-  background: #FFD400;
+  color: #0d0d0d;
+  background: #ffd400;
   border-radius: 12px;
   transition: background-color 0.3s ease-in-out;
 }
 
 .contact-button:hover {
-  background-color: #FFDB29;
+  background-color: #ffdb29;
 }
 
 .header {
@@ -109,10 +113,10 @@ body, html {
   z-index: 10;
 }
 
-.logo-wrapper, .contact-button-wrapper {
+.logo-wrapper,
+.contact-button-wrapper {
   flex-shrink: 0; /* Prevent resizing */
 }
-
 
 .header .title {
   font-size: 1.25rem;
@@ -140,7 +144,7 @@ body, html {
   font-family: Poppins;
   font-size: 96px;
   font-weight: 400;
-  background: linear-gradient(180deg, #FFFAEC 0%, #F8D681 100%);
+  background: linear-gradient(180deg, #fffaec 0%, #f8d681 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -150,7 +154,7 @@ body, html {
   font-family: Poppins;
   font-size: 128px;
   font-weight: 500;
-  background: linear-gradient(90deg, #F8D681 0%, #FFFAEC 100%);
+  background: linear-gradient(90deg, #f8d681 0%, #fffaec 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -181,8 +185,8 @@ body, html {
   line-height: normal;
   background: linear-gradient(
     179deg,
-    #F8D681 10.92%,
-    rgba(252, 232, 182, 0.50) 47.14%,
+    #f8d681 10.92%,
+    rgba(252, 232, 182, 0.5) 47.14%,
     rgba(255, 250, 236, 0.05) 83.36%
   );
   -webkit-background-clip: text;
@@ -233,8 +237,8 @@ body, html {
   font-weight: 600;
   background: linear-gradient(
     179deg,
-    #F8D681 10.92%,
-    rgba(252, 232, 182, 0.50) 47.14%,
+    #f8d681 10.92%,
+    rgba(252, 232, 182, 0.5) 47.14%,
     rgba(255, 250, 236, 0.05) 83.36%
   );
   -webkit-background-clip: text;
@@ -246,46 +250,43 @@ body, html {
   white-space: nowrap;
 }
 
-
-
-
 .description {
   text-align: center;
 }
 
 .description .tagline {
   font-family: Poppins;
-font-size: 48px;
-font-style: normal;
-font-weight: 600;
-line-height: normal;
-padding-top: 3.9rem;
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  padding-top: 3.9rem;
   margin-bottom: 1rem;
- background: linear-gradient(90deg, #F8D681 0%, #FFF 58.65%, #F2AE02 100%);
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #f8d681 0%, #fff 58.65%, #f2ae02 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .description .subtext {
-  color: #FFFAEC;
-text-align: center;
-font-family: Poppins;
-font-size: 18px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
+  color: #fffaec;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
 }
-.waitbutton{
-position: relative;
+.waitbutton {
+  position: relative;
   display: inline-block;
   border: none;
   border-radius: 50px; /* Smooth corners */
   padding: 22px;
   padding-bottom: 11.62px;
   padding-top: 11.62px;
-  background-color: #0D0D0D;
-  color: #FFEBB8;
+  background-color: #0d0d0d;
+  color: #ffebb8;
   font-family: "Poppins";
   font-size: 18px;
   font-weight: 500;
@@ -322,7 +323,6 @@ position: relative;
   }
   50% {
     transform: translate(2px, 2px);
-
   }
   75% {
     transform: translate(0, 4px);
@@ -330,27 +330,26 @@ position: relative;
   100% {
     transform: translate(0, 0);
   }
-  
 }
 
-.description .tagline2{
-    color: #FFF;
-text-align: center;
-font-family: Poppins;
-font-size: 24px;
-font-style: normal;
-font-weight: 500;
-line-height: normal;
+.description .tagline2 {
+  color: #fff;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
 }
-.description .subtext2{
-    color: #FFF;
-text-align: center;
-font-family: Poppins;
-font-size: 16px;
-font-style: normal;
-font-weight: 500;
-line-height: normal;
-padding-top: 21px;
+.description .subtext2 {
+  color: #fff;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  padding-top: 21px;
 }
 
 .input-wrapper {
@@ -370,20 +369,19 @@ padding-top: 21px;
   display: flex;
   align-items: center;
   background: #515151; /* Ensures consistent background */
-  color: #FFFAEC;
+  color: #fffaec;
   font-family: Poppins, sans-serif;
   font-size: 18px;
   font-weight: 500;
 }
 
 .input {
-
   flex-grow: 1; /* Takes up the remaining space */
   height: 100%; /* Matches the height of the wrapper */
   padding: 7.5px;
   border: none; /* Removes default border */
   outline: none; /* Removes default focus outline */
-  background: #D4D4D4;
+  background: #d4d4d4;
   color: #000000; /* Ensures the text inside is visible */
 }
 
@@ -404,7 +402,6 @@ padding-top: 21px;
   height: 163px; /* Maintain aspect ratio */
 }
 
-
 .footer {
   text-align: center;
   margin-top: 5rem;
@@ -420,34 +417,32 @@ padding-top: 21px;
 
 .footerItem {
   display: flex;
-  color: #FFF;
-text-align: center;
-font-family: Poppins;
-font-size: 18px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
-gap: 1rem;
-align-items: center;
-justify-content: center;
-padding-top: 15px;
+  color: #fff;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  padding-top: 15px;
 }
 
 .footerItem:hover {
   color: #000; /* Change text color on hover */
-  
 }
 
 .footerItem .icon {
- display: flex;
-width: 28px;
-height: 28px;
-padding: 1.25px 3.494px 2.083px 3.494px;
-justify-content: center;
-align-items: center;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  padding: 1.25px 3.494px 2.083px 3.494px;
+  justify-content: center;
+  align-items: center;
 
-color: #FFF;
-
+  color: #fff;
 }
 
 .footerItem:hover .icon {
@@ -455,16 +450,15 @@ color: #FFF;
 }
 
 .footer .rights {
-  color: #FFF;
-text-align: center;
-font-family: Poppins;
-font-size: 24px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
-margin-top: 2rem;
-margin-bottom: 6rem;
-
+  color: #fff;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 2rem;
+  margin-bottom: 6rem;
 }
 .timer span {
   display: inline-block; /* make each digit a block */
@@ -475,7 +469,8 @@ margin-bottom: 6rem;
 }
 
 /* Global settings for responsiveness */
-body, html {
+body,
+html {
   width: 100%;
   overflow-x: hidden; /* Prevent horizontal scrolling */
 }
@@ -512,7 +507,8 @@ body, html {
 }
 
 @media (max-width: 992px) {
-  .main h1, .main h2 {
+  .main h1,
+  .main h2 {
     font-size: 64px;
   }
 
@@ -539,7 +535,6 @@ body, html {
 }
 
 @media (max-width: 768px) {
-
   .input-wrapper {
     width: 100%;
   }
@@ -563,7 +558,6 @@ body, html {
   .footer .rights {
     font-size: 18px;
   }
-  
 }
 
 @media (max-width: 576px) {
@@ -576,7 +570,8 @@ body, html {
     margin-top: 2rem;
   }
 
-  .main h1, .main h2 {
+  .main h1,
+  .main h2 {
     font-size: 36px;
   }
 
@@ -603,7 +598,8 @@ body, html {
 }
 
 @media (max-width: 400px) {
-  .main h1, .main h2 {
+  .main h1,
+  .main h2 {
     font-size: 28px;
   }
 
@@ -625,5 +621,24 @@ body, html {
   }
 }
 
+.notify-wrapper {
+  display: flex;
+}
 
-
+.notify-button {
+  margin-top: 20px;
+  margin-left: 15px;
+  color: #0d0d0d;
+  background: #ffd400;
+  border-radius: 12px;
+  justify-content: center;
+  align-items: center;
+  width: 134px;
+  height: 44px;
+  font-family: Poppins;
+  font-size: 18px;
+  font-weight: 500;
+  transition: background-color 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+}

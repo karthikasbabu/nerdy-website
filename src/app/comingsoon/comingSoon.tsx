@@ -6,34 +6,69 @@ import maintenance from "@/images/maintanence.png";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 const LaunchingSoonPage = () => {
-  const launchDate = new Date("2025-06-01T00:00:00"); // Set your launch datetime here
+  const launchDate = new Date("2025-06-01T00:00:00");
 
   const calculateTimeLeft = () => {
     const now = new Date();
-    const difference = launchDate.getTime() - now.getTime(); // FIXED here
+    const difference = launchDate.getTime() - now.getTime();
 
-    let timeLeft = {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    };
-
-    if (difference > 0) {
-      timeLeft = {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
+    if (difference <= 0) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
       };
     }
 
-    return timeLeft;
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
   };
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+  const [timeLeft, setTimeLeft] = useState(null);
+  const [userEmail, setUserEmail] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSendEmail = async () => {
+    if (!userEmail) {
+      setStatusMessage("Please enter an email address.");
+      return;
+    }
+
+    setLoading(true);
+    setStatusMessage("");
+
+    try {
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatusMessage("Notification email sent successfully!");
+        setUserEmail("");
+      } else {
+        setStatusMessage(`Failed to send email: ${data.message}`);
+      }
+    } catch (err) {
+      console.error(err);
+      setStatusMessage("Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
+    setTimeLeft(calculateTimeLeft());
+
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
@@ -44,57 +79,64 @@ const LaunchingSoonPage = () => {
   return (
     <section
       className={styles.backgroundSection}
-      style={{
-        backgroundImage: `url(${maintenance.src})`,
-      }}
+      style={{ backgroundImage: `url(${maintenance.src})` }}
     >
-      {/* Optional overlay if you want to add dark layer, else remove */}
-      {/* <div className={styles.overlay}></div> */}
-
-      {/* Navbar */}
       <header className={styles.header}>
         <div className={styles["contact-button-wrapper"]}>
-  <a href="tel:+91 7736774080" className={styles["contact-button"]}>
-    Get in Touch
-  </a>
-</div>
-
+          <a href="tel:+91 7736774080" className={styles["contact-button"]}>
+            Get in Touch
+          </a>
+        </div>
         <div className={styles["logo-wrapper"]}>
           <img src={logo.src} alt="NERDIENCE Logo" className={styles.logo} />
         </div>
       </header>
 
-      {/* Content Section */}
       <main className={styles.main}>
         <h1>We Are</h1>
         <h2>Launching Soon</h2>
-        <div className={styles.timer}>
-          <span>{timeLeft.days.toString().padStart(2, "0")}</span>
-          <span className={styles.yellow}>{timeLeft.hours.toString().padStart(2, "0")}</span>
-          <span>{timeLeft.minutes.toString().padStart(2, "0")}</span>
-          <span>{timeLeft.seconds.toString().padStart(2, "0")}</span>
-        </div>
+        {timeLeft && (
+          <div className={styles.timer}>
+            <span>{timeLeft.days.toString().padStart(2, "0")}</span>
+            <span className={styles.yellow}>{timeLeft.hours.toString().padStart(2, "0")}</span>
+            <span>{timeLeft.minutes.toString().padStart(2, "0")}</span>
+            <span>{timeLeft.seconds.toString().padStart(2, "0")}</span>
+          </div>
+        )}
         <div className={styles.description}>
           <p className={styles.tagline}>Innovating the Future Technology</p>
           <p className={styles.subtext}>"Next-Gen Solutions for a Connected World"</p>
         </div>
         <button className={styles.waitbutton}>Wait for it</button>
 
-        {/* Notification Section */}
         <div className={styles.description}>
           <p className={styles.tagline2}>Want to be notified?</p>
           <p className={styles.subtext2}>You will be notified when the website is live.</p>
-          <div className={styles["input-wrapper"]}>
-            <label className={styles.label}>Enter your E-mail</label>
-            <input
-              type="email"
-              placeholder="Your email"
-              className={styles.input}
-            />
+          <div className={styles["notify-wrapper"]}>
+            <div className={styles["input-wrapper"]}>
+              <label className={styles.label}>Enter your E-mail</label>
+              <input
+                type="email"
+                placeholder="Your email"
+                className={styles.input}
+                value={userEmail}
+                onChange={(e) => setUserEmail(e.target.value)}
+              />
+            </div>
+            <button
+              className={styles["notify-button"]}
+              onClick={handleSendEmail}
+              disabled={loading}
+            >
+              {loading ? "Sending..." : "Notify Me"}
+            </button>
           </div>
+          {statusMessage && (
+            <p style={{ marginTop: "10px", color: "#ffd700" }}>{statusMessage}</p>
+          )}
         </div>
 
-        {/* Footer Section */}
+
         <footer className={styles.footer}>
           <div className={styles["logo-wrapper2"]}>
             <img src={logo.src} alt="NERDIENCE Logo" className={styles.logo} />
