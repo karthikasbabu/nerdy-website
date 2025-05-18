@@ -5,7 +5,7 @@ import Head from 'next/head';
 import HeroSection from './components/home/HeroSection';
 import NavigationGrid from './components/home/NavigationGrid';
 import ComingSoonPage from "./comingsoon/page";
-// import '../styles/global.css';
+// import '../styles/globals.css';
 import Footer from './components/home/Footer';
 
 

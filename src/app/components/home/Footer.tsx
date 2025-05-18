@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "../../../styles/Footer.module.css";
 import logo from "@/images/nerdyblack.png";
-import '../../../styles/global.css';
+import '../../../styles/globals.css';
 import { FaLinkedinIn } from "react-icons/fa";
 
 const Footer: React.FC = () => {

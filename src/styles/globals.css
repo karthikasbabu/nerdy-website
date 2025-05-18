@@ -1,19 +1,15 @@
+/* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
- 
+
+/* Tailwind CSS layers */
 @import "tailwindcss/preflight"; /* Replaces @tailwind base */
 @import "tailwindcss/utilities"; /* Includes components and utilities */
 @import "tailwindcss";
 
+/* Theme variables */
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,18 +19,189 @@
   }
 }
 
-/* body {
+/* General styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
-.logo{
+}
+
+/* Logo */
+.logo {
   width: 186px;
   height: 70px;
 }
+
+/* Navigation titles */
+.navigation-title {
+  font-size: 1.8rem;
+  text-align: center;
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.navigation-title.about,
+.navigation-title.solution,
+.navigation-title.case-studies,
+.navigation-title.join,
+.navigation-title.contact,
+.navigation-title.start-with-a-new-project-plan {
+  color: #111;
+}
+
+/* Buttons and layout */
+.contact-button-wrapper {
+  position: absolute;
+  top: 17px;
+  right: 2rem;
+  z-index: 20;
+}
+
+.contact-button {
+  width: 150px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Poppins;
+  font-size: 18px;
+  font-weight: 500;
+  color: #0D0D0D;
+  background: #FFD400;
+  border-radius: 12px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.contact-button:hover {
+  background-color: #FFDB29;
+}
+
+/* Explore Button */
+.explore-button {
+  position: relative;
+  display: inline-block;
+  border: none;
+  border-radius: 50px;
+  padding: 11.62px 22px;
+  background-color: #0D0D0D;
+  color: #FFEBB8;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 999;
+  margin-top: 50px;
+  height: 48.243px;
+  width: 234px;
+}
+
+.explore-button::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 3px solid #eed757;
+  border-radius: 50px;
+  z-index: -1;
+  animation: moveBorder 3s linear infinite;
+}
+
+@keyframes moveBorder {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2px, 0); }
+  50% { transform: translate(2px, 2px); }
+  75% { transform: translate(0, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Card */
+.card {
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form inputs */
+input, select {
+  font-size: 1rem;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.error-message {
+  color: #d9534f;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 @layer components {
   .wide-textarea {
     @apply w-[calc(100%+48px)] -ml-6 md:col-span-2;
   }
 }
 
+/* Responsive */
+@media (max-width: 1024px) {
+  .contact-button { width: 130px; height: 45px; }
+  .explore-button { width: 220px; height: 45px; font-size: 16px; }
+  h1 { font-size: 40px; }
+  p { font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+  input, select { width: 90%; }
+  .contact-button { width: 120px; height: 40px; }
+  .explore-button { width: 200px; font-size: 14px; }
+  h1 { font-size: 30px; }
+  p { font-size: 16px; }
+
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-button { width: 90px; height: 35px; font-size: 15px; }
+  .explore-button { width: 200px; font-size: 12px; }
+  h1 { font-size: 25px; }
+  p { font-size: 14px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+}

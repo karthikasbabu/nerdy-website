@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import styles from "./comingSoon.module.css";
+import styles from "../../styles/comingSoon.module.css";
 import logo from "@/images/nerdwhite.png";
 import maintenance from "@/images/maintanence.png";
 import { Mail, MapPin, Phone } from "lucide-react";
