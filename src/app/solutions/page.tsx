@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import Navbar from '../components/home/Navbar'; // Navbar from the home folder
+import Navbar from '../contactus/Navbar'; // Navbar from the home folder
 import Footer from '../components/home/Footer'; // Footer from the home folder
 import SolutionsPageContent from '../components/solutions/SolutionsPageContent'; // Solutions page content
 

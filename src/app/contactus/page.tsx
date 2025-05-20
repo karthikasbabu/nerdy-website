@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Contact from "../components/contactus/Contact"; // adjust the path if needed
-import Navbar from "../Navbar";
-import Locations from "../components/contactus/Locations";
+import Contact from "./Contact"; // adjust the path if needed
+import Navbar from "./Navbar";
+import Locations from "./Locations";
 import Footer from "../Footer";
 
 export default function HomePage() {
