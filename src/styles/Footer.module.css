@@ -19,9 +19,10 @@
 .logoSection {
   flex: 1;
   min-width: 250px;
-  display: flex;
+ display: flex;
   flex-direction: column;
   align-items: flex-start;
+  
   margin-bottom: 20px;
 }
  
@@ -184,6 +185,9 @@
   .logo {
     width: 140px;
   }
+  .logoSection{
+    margin-top: 3rem;
+  }
  
   .logoSection p {
     font-size: 14px;
@@ -212,5 +216,65 @@
  
   .bottomBar .separator {
     height: 20px;
+  }
+}
+/* Mobile (Target iPhone 12 Pro and Max) */
+@media (max-width: 430px) {
+  .container {
+    padding: 20px 15px; /* Reduced horizontal padding for narrower screens */
+  }
+
+  .logo {
+    width: 130px; /* Smaller logo for compact view */
+  }
+
+  .logoSection {
+    margin-top: 1rem; /* Reduce top margin for better spacing */
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-button{
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .logoSection p {
+    font-size: 13px; /* Slightly smaller text for better fit */
+    line-height: 1.4;
+  }
+
+  .linksSection {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Reduced gap for compactness */
+    text-align: center;
+  }
+
+  .linksSection div h3 {
+    font-size: 16px; /* Slightly smaller headers */
+  }
+
+  .linksSection div p {
+    font-size: 13px; /* Smaller text for readability */
+  }
+
+  .socialIcons {
+    gap: 10px; /* Smaller gap for icons */
+  }
+
+  .socialIcons a svg {
+    width: 20px; /* Adjust icon size */
+    height: 20px;
+  }
+
+  .bottomBar {
+    font-size: 12px; /* Smaller font for better fit */
+    flex-direction: column;
+    gap: 5px; /* Reduced gap between elements */
+    padding-top: 20px; /* Adjust padding for space efficiency */
+  }
+
+  .bottomBar .separator {
+    height: 15px; /* Shorter separator for better fit */
   }
 }

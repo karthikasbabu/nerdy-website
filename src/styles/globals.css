@@ -1,19 +1,15 @@
+/* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
- 
+
+/* Tailwind CSS layers */
 @import "tailwindcss/preflight"; /* Replaces @tailwind base */
 @import "tailwindcss/utilities"; /* Includes components and utilities */
 @import "tailwindcss";
 
+/* Theme variables */
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,18 +19,379 @@
   }
 }
 
-/* body {
+/* General styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
-.logo{
+}
+
+/* Logo */
+.logo {
   width: 186px;
   height: 70px;
 }
+.logo-wrapper {
+  position: absolute;
+  top: 9px; /* Adjust the vertical position */
+  left: 50px; /* Adjust the horizontal position */
+  z-index: 20; /* Ensure it appears above other elements */
+}
+
+.hero-title {
+  font-size: 50px;
+  line-height: 1.2;
+  padding-top: 150px;
+  margin-bottom: 10px;
+  background-image: linear-gradient(90deg, #F8D681 0%, #FFF 58.65%, #F2AE02 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 500;
+}
+
+.hero-subtitle {
+  color: #FFFAEC;
+  font-size: 20px;
+  margin-top: 0px;
+  font-weight: 400;
+}
+/* Navigation titles */
+.navigation-title {
+  font-size: 1.8rem;
+  text-align: center;
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.navigation-title.about,
+.navigation-title.solution,
+.navigation-title.case-studies,
+.navigation-title.join,
+.navigation-title.contact,
+.navigation-title.start-with-a-new-project-plan {
+  color: #111;
+}
+
+/* Buttons and layout */
+.contact-button-wrapper {
+  position: absolute;
+  top: 17px;
+  right: 2rem;
+  z-index: 20;
+}
+
+.contact-button {
+  width: 150px;
+  height: 50px;
+  
+  justify-content: center;
+  align-items: center;
+  font-family: Poppins;
+  font-size: 18px;
+  font-weight: 500;
+  color: #0D0D0D;
+  background: #FFD400;
+  border-radius: 12px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.contact-button:hover {
+  background-color: #FFDB29;
+}
+
+/* Explore Button Wrapper */
+.explore-button {
+  position: relative;
+  display: inline-block;
+  border: none;
+  border-radius: 50px; /* Smooth corners */
+  padding: 22px;
+  padding-bottom: 11.62px;
+  padding-top: 11.62px;
+  background-color: #0D0D0D;
+  color: #FFEBB8;
+  font-family: "Poppins";
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 999;
+  margin-top: 50px; /* Add margin to move it down */
+  height: 48.243px;
+  width: 234px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Add a pseudo-element for the animated border */
+.explore-button::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 3px solid #eed757; /* Border color */
+  border-radius: 50px;
+  z-index: -1;
+  animation: moveBorder 3s linear infinite;
+}
+
+
+/* Define the animation */
+@keyframes moveBorder {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, 0);
+  }
+  50% {
+    transform: translate(2px, 2px);
+
+  }
+  75% {
+    transform: translate(0, 4px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+  
+}
+
+/* Card */
+.card {
+ 
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form inputs */
+input, select {
+  font-size: 1rem;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.error-message {
+  color: #d9534f;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 @layer components {
   .wide-textarea {
     @apply w-[calc(100%+48px)] -ml-6 md:col-span-2;
   }
 }
 
+/* Responsive */
+@media (max-width: 1024px) {
+  
+  .contact-button { width: 130px; height: 45px; }
+  .explore-button { width: 220px; height: 45px; font-size: 16px; }
+
+}
+
+@media (max-width: 768px) {
+  input, select { width: 90%; }
+  .contact-button { width: 120px; height: 40px; }
+  .explore-button { width: 200px; font-size: 14px; }
+  h1 { font-size: 20px; }
+  p { font-size: 16px; }
+
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .hero-section {
+    min-height: 100vh; /* Reduce the height for smaller screens */
+   
+  }
+  .hero-title {
+    font-size: 48px;
+    padding-top: 80px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+  
+
+  .contact-button {
+    width: 90px; /* Adjust button size for touch-friendly interaction */
+    height: 32px;
+    font-size: 13px;
+  
+  }
+
+  .explore-button {
+    width: 190px;
+    height: 45px;
+    font-size: 14px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  padding-top: .1rem;
+  }
+
+  .explore-button::before {
+    border-width: 3px; /* Thinner border for mobile aesthetics */
+  }
+
+  .card {
+    width: 90%; /* Reduce card width to fit within smaller screens */
+    margin: 0 auto; /* Center cards in view */
+    padding: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 24px;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+.navigation-title{
+  font-size: 2.5rem;
+}
+  input, select {
+    font-size: 14px; /* Slightly smaller inputs */
+    padding: 0.4rem; /* Adjust padding for better spacing */
+    max-width: 100%; /* Ensure inputs fit within screen width */
+  }
+
+  .error-message {
+    font-size: 12px; /* Reduce error message font size */
+  }
+}
+/* Mobile-specific styles (iPhone 12 Pro and Max) */
+
+  @media (max-width: 450px) {
+    .hero-section {
+    min-height: 90vh; /* Reduce the height for smaller screens */
+   
+  }
+  /* Adjust Logo Size */
+  .logo {
+    width: 100px; /* Reduced width for compact screens */
+    height: auto; /* Maintain aspect ratio */
+  }
+.hero-title {
+    font-size: 22px;
+    padding-top: 80px;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+  
+
+  .contact-button {
+    width: 85px; /* Adjust button size for touch-friendly interaction */
+    height: 27px;
+    font-size: 12px;
+  
+  }
+
+  .explore-button {
+    width: 175px;
+    height: 35px;
+    font-size: 12px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  padding-top: .5rem;
+  }
+
+  .explore-button::before {
+    border-width: 3px; /* Thinner border for mobile aesthetics */
+  }
+
+  .card {
+    width: 90%; /* Reduce card width to fit within smaller screens */
+    margin: 0 auto; /* Center cards in view */
+    padding: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  input, select {
+    font-size: 14px; /* Slightly smaller inputs */
+    padding: 0.4rem; /* Adjust padding for better spacing */
+    max-width: 100%; /* Ensure inputs fit within screen width */
+  }
+
+  .error-message {
+    font-size: 12px; /* Reduce error message font size */
+  }
+
+  .navigation-title {
+    font-size: 1.5rem; /* Slightly smaller titles */
+    margin: 0.5rem 0;
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: 1fr; /* Stack items in a single column */
+    gap: 1rem; /* Adjust spacing between items */
+  }
+
+  .wide-textarea {
+    width: 100%; /* Ensure textarea spans full width */
+    margin: 0; /* Align with mobile-friendly margins */
+  }
+}

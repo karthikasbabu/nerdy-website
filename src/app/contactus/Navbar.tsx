@@ -1,0 +1,58 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import "./navbar.css";
+import logo from "@/images/nerdwhite.png";
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
+  return (
+    <>
+      <header className="navbar-header">
+        <div className="navbar-container">
+          {/* Logo */}
+          <div className="logo-wrapper">
+            <img src={logo.src} alt="NERDIENCE Logo" className="logo" />
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav className="desktop-nav">
+            <Link href="/" className="nav-link">Home</Link>
+            <Link href="/about" className="nav-link">About</Link>
+            <Link href="/solutions" className="nav-link">Solutions</Link>
+            <Link href="/case-studies" className="nav-link">Case Studies</Link>
+            <Link href="/join" className="nav-link">Join</Link>
+            <Link href="/contact" className="nav-link">Contact</Link>
+          </nav>
+
+          {/* Mobile Toggle Button */}
+          <button className="menu-toggle" onClick={toggleMenu}>
+            ☰
+          </button>
+
+          {/* Get in Touch Button */}
+          <Link href="/contact">
+            <button className="get-in-touch-btn">Get in Touch</button>
+          </Link>
+        </div>
+
+        {/* Mobile Navigation */}
+        <nav className={`mobile-nav ${menuOpen ? "active" : ""}`}>
+          <div className="mobile-nav-list">
+            <Link href="/" className="mobile-nav-link">Home</Link>
+            <Link href="/about" className="mobile-nav-link">About</Link>
+            <Link href="/solutions" className="mobile-nav-link">Solutions</Link>
+            <Link href="/case-studies" className="mobile-nav-link">Case Studies</Link>
+            <Link href="/join" className="mobile-nav-link">Join</Link>
+            <Link href="/contact" className="mobile-nav-link">Contact</Link>
+          </div>
+        </nav>
+      </header>
+    </>
+  );
+}

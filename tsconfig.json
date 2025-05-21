@@ -5,12 +5,7 @@
       "@/*": ["src/*"]
     },
     "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -22,17 +17,16 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "plugins": [{ "name": "next" }],
+    "types": []
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/Footer.jsx", "src/app/Footer.jsx", "src/app/BlogCard.jsx", "src/app/BlogSection.jsx", "src/app/ContactForm.jsx", "src/app/ContactInfoItem.jsx", "src/app/ContactPage.jsx", "src/app/Footer.jsx", "src/app/GrowthSection.jsx", "src/app/Header.jsx", "src/app/LocationsSection.jsx"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.js",
+    "**/*.jsx",
+    ".next/types/**/*.ts"
+  ],
   "exclude": ["node_modules"]
-    ]
-  },
 }

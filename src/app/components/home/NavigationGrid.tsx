@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import "../../../styles/global.css";
+import "../../../styles/globals.css";
 
 // Helper function for email validation
 const validateEmail = (email: string): boolean => {
