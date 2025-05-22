@@ -17,6 +17,9 @@ export default function Contact() {
   });
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+const handleScrollToNext = () => {
+  window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
+};
 
   const handleTabChange = (tab: string) => {
     setSelectedTab(tab);
@@ -189,6 +192,32 @@ export default function Contact() {
           </form>
         </div>
       </div>
+      <div className="fixed right-4 top-5/6 transform -translate-y-1/2 z-50">
+  <button
+    onClick={handleScrollToNext}
+    aria-label="Scroll to next section"
+    className="scroll-button bg-white text-black rounded-full p-3 shadow-lg hover:bg-black hover:text-white transition-colors duration-300 animate-bounce-smooth"
+    style={{
+      animationTimingFunction: "cubic-bezier(0.4, 0, 0.6, 1)",
+      animationDuration: "1.5s",
+      animationIterationCount: "infinite",
+      animationDirection: "alternate",
+    }}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      className="w-10 h-10"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 5v14m-7-7l7 7 7-7" />
+    </svg>
+  </button>
+</div>
     </section>
   );
 }

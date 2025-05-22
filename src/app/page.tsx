@@ -6,7 +6,7 @@ import HeroSection from './components/home/HeroSection';
 import NavigationGrid from './components/home/NavigationGrid';
 import '../styles/globals.css';
 import Footer from './components/home/Footer';
-import './components/Footer.module.css';
+
 
 
 

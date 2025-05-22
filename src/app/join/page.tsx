@@ -1,0 +1,27 @@
+
+import Head from 'next/head';
+import JoinPage from './JoinPageContent';
+import Navbar from '../contactus/Navbar';
+import LifeAtNerdience from './LifeAtNerdience';
+
+
+export default function Join() {
+  return (
+    <>
+      <Head>
+        <title>Join Our Team</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </Head>
+      <div className="page-container">
+        {/* Render Navbar with transparent background if needed */}
+        <Navbar transparent={true} />
+        <main className="content-wrapper">
+       <JoinPage />
+       <LifeAtNerdience />
+      
+        </main>
+        
+      </div>
+    </>
+  );
+}

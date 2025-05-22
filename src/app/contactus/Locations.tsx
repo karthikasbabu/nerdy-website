@@ -25,14 +25,14 @@ export default function Locations() {
             <Phone className="w-4 md:w-5 h-4 md:h-5" />
             <p className="group relative inline-block cursor-pointer text-black">
               <a href="tel:+917736774080">+91 7736774080</a>
-              <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
+              <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
             </p>
           </div>
           <div className="flex flex-col items-center text-center md:flex-row md:items-start md:text-left gap-3">
             <Mail className="w-4 md:w-5 h-4 md:h-5" />
             <p className="group relative inline-block cursor-pointer text-black">
               <a href="mailto:cok@nerdience.com">cok@nerdience.com</a>
-              <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
+              <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
             </p>
           </div>
         </div>
@@ -51,14 +51,14 @@ export default function Locations() {
             <Phone className="w-4 md:w-5 h-4 md:h-5" />
             <p className="group relative inline-block cursor-pointer text-black">
               <a href="tel:+918089284080">+91 8089284080</a>
-              <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
+              <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
             </p>
           </div>
           <div className="flex flex-col items-center text-center md:flex-row md:items-start md:text-left gap-3">
             <Mail className="w-4 md:w-5 h-4 md:h-5" />
             <p className="group relative inline-block cursor-pointer text-black">
               <a href="mailto:trv@nerdience.com">trv@nerdience.com</a>
-              <span className="absolute left-0 -bottom-1 h-[1px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
+              <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-500 group-hover:w-full"></span>
             </p>
           </div>
         </div>
