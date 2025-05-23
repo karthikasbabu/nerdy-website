@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import './location.css';
+
 
 export default function Locations() {
   return (

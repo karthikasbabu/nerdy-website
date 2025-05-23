@@ -3,7 +3,8 @@
 import React from "react";
 import heroImage from "@/images/herosection.png"; // Replace with your image path
 import logo from "@/images/nerdwhite.png"; // Replace with your logo path
-import "../../../styles/globals.css";
+import '../../styles/globals.css';
+
 import { useRouter } from "next/navigation";
 
 const HeroSection: React.FC = () => {

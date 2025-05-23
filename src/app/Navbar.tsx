@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import "./navbar.css";
+import '../styles/navbar.css';
+
+
+
 import logo from "@/images/nerdwhite.png";
 
 interface NavbarProps {

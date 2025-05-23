@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import "./ServicesPage.css"; // Ensure the CSS file path is correct
+import "../../styles/ServicesPage.css"; // Ensure the CSS file path is correct
 import serviceImg from "../../images/serviceImage.jpg"; // Static import for the image
 
 const ServicesPage: React.FC = () => {

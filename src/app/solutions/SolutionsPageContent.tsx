@@ -5,7 +5,7 @@ import solutionsbg from "@/images/solutionsbg.png"; // Replace with your image p
 
 
 
-const HeroSection: React.FC = () => {
+const SolutionPage: React.FC = () => {
    const handleScrollToNext = () => {
   window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
 };
@@ -65,4 +65,4 @@ const HeroSection: React.FC = () => {
   );
 };
 
-export default HeroSection;
+export default SolutionPage;

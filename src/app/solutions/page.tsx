@@ -1,7 +1,7 @@
 import Head from 'next/head';
-import Footer from '../components/home/Footer'; // Footer from the home folder
+import Footer from '../Footer'; // Footer from the home folder
 import SolutionsPageContent from './SolutionsPageContent'; // Solutions page content
-import Navbar from '../contactus/Navbar';
+import Navbar from '../Navbar';
 import ServicesPage from './servicespage';
 
 export default function SolutionsPage() {

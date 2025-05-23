@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import "../../../styles/globals.css";
+import '../../styles/globals.css';
 
 // Helper function for email validation
 const validateEmail = (email: string): boolean => {

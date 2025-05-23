@@ -2,8 +2,11 @@
 import 'react-phone-input-2/lib/style.css';
 import React, { useState } from 'react';
 import PhoneInput from 'react-phone-input-2';
-import './contact.css';
-import './Navbar';
+import '../../styles/contact.css';
+
+
+import '../Navbar';
+
 
 export default function Contact() {
   const [selectedTab, setSelectedTab] = useState('connect');

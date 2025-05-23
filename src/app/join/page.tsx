@@ -1,8 +1,9 @@
 
 import Head from 'next/head';
 import JoinPage from './JoinPageContent';
-import Navbar from '../contactus/Navbar';
+import Navbar from '../Navbar';
 import LifeAtNerdience from './LifeAtNerdience';
+import Roles from './roles';
 
 
 export default function Join() {
@@ -18,7 +19,7 @@ export default function Join() {
         <main className="content-wrapper">
        <JoinPage />
        <LifeAtNerdience />
-      
+      <Roles />
         </main>
         
       </div>
