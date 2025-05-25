@@ -2,11 +2,12 @@
 
 import React from "react";
 import Head from 'next/head';
-import HeroSection from './components/home/HeroSection';
-import NavigationGrid from './components/home/NavigationGrid';
+
 import '../styles/globals.css';
-import Footer from './components/home/Footer';
-import './components/Footer.module.css';
+import Footer from './Footer';
+import HeroSection from "./home/HeroSection";
+import NavigationGrid from "./home/NavigationGrid";
+
 
 
 
@@ -20,7 +21,7 @@ export default function HomePage() {
       </Head>
       <div className="page-container">
         <div className="content-wrapper">
-          <HeroSection />
+          <HeroSection/>
           <NavigationGrid />
           
         

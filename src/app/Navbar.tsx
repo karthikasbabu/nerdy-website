@@ -1,10 +1,17 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import "./navbar.css";
+import '../styles/navbar.css';
+
+
+
 import logo from "@/images/nerdwhite.png";
 
-export default function Navbar() {
+interface NavbarProps {
+  transparent?: boolean;
+}
+
+export default function Navbar({ transparent = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -13,7 +20,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="navbar-header">
+      <header className={`navbar-header ${transparent ? "transparent" : "black"}`}>
         <div className="navbar-container">
           {/* Logo */}
           <div className="logo-wrapper">
@@ -27,7 +34,7 @@ export default function Navbar() {
             <Link href="/solutions" className="nav-link">Solutions</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
             <Link href="/join" className="nav-link">Join</Link>
-            <Link href="/contact" className="nav-link">Contact</Link>
+            <Link href="/contactus" className="nav-link">Contact</Link>
           </nav>
 
           {/* Mobile Toggle Button */}
@@ -36,7 +43,7 @@ export default function Navbar() {
           </button>
 
           {/* Get in Touch Button */}
-          <Link href="/contact">
+          <Link href="/contactus">
             <button className="get-in-touch-btn">Get in Touch</button>
           </Link>
         </div>

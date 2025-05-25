@@ -1,8 +1,8 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import "../../../styles/globals.css";
+import '../../styles/globals.css';
 
 // Helper function for email validation
 const validateEmail = (email: string): boolean => {
@@ -337,26 +337,38 @@ const ProjectPlanCard: React.FC = () => {
 };
 
 const NavigationGrid: React.FC = () => {
+  const router = useRouter();
+
   const cards = [
-    { title: "About", bgColor: "#FFDB29", textColor: "#000" },
-    { title: "Solution", bgColor: "#FFD400", textColor: "#000" },
-    { title: "Case Studies", bgColor: "#FFDB29", textColor: "#000" },
-    { title: "Join", bgColor: "#FFD400", textColor: "#000" },
-    { title: "Contact", bgColor: "#FFDB29", textColor: "#000" },
+    { title: "About", bgColor: "#FFDB29", textColor: "#000", path: "/about" },
+    { title: "Solution", bgColor: "#FFD400", textColor: "#000", path: "/solutions" },
+    { title: "Case Studies", bgColor: "#FFDB29", textColor: "#000", path: "/case-studies" },
+    { title: "Join", bgColor: "#FFD400", textColor: "#000", path: "/join" },
+    { title: "Contact", bgColor: "#FFDB29", textColor: "#000", path: "/contactus" },
     {
       title: "Start with a New Project Plan",
       bgColor: "#FFD400",
       textColor: "#000",
       isStable: true,
+      path: "/project-plan",
     },
   ];
+
+  const handleCardClick = (path: string | undefined) => {
+    if (path) {
+      router.push(path);
+    }
+  };
 
   return (
     <div className="grid grid-cols-3 grid-rows-2 h-screen font-poppins gap-4">
       {cards.map((card, index) => (
         <motion.div
           key={index}
-          className="flex items-center justify-center p-4 rounded-lg"
+          onClick={() => handleCardClick(card.path)}
+          className={`flex items-center justify-center p-4 rounded-lg cursor-pointer ${
+            card.isStable ? "" : "hover:shadow-lg"
+          }`}
           initial={card.isStable ? {} : { opacity: 0, y: 20 }}
           animate={card.isStable ? {} : { opacity: 1, y: 0 }}
           whileHover={card.isStable ? {} : { scale: 1.05 }}

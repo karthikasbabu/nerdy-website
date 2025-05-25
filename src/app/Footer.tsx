@@ -1,9 +1,10 @@
 import React from "react";
-import styles from "../styles/Footer.module.css";
+import styles from '../styles/Footer.module.css';
+
 import logo from "@/images/nerdyblack.png";
 import '../styles/globals.css';
 import { FaLinkedinIn } from "react-icons/fa";
- 
+
 const Footer: React.FC = () => {
   return (
     <footer className={styles.footer}>
@@ -24,21 +25,22 @@ const Footer: React.FC = () => {
             <a href="https://www.linkedin.com/company/nerdience/" target="_blank" rel="noopener noreferrer">
   <FaLinkedinIn size={24} color="#0D0D0D" />
 </a>
- 
+
           </div>
         </div>
- 
+
         {/* Links Section */}
         <div className={styles.linksSection}>
           <div>
             <h3>Contact Info</h3>
             <p><a href="tel:+917736774080">+91 7736774080</a></p>
 <p><a href="mailto:info@nerdience.com">info@nerdience.com</a></p>
-<p><a href="https://www.google.com/maps?q=ABAD+Nucleus+Mall,+682304,+Cochin,+Kerala,+India" target="_blank">ABAD Nucleus Mall, 682304, Cochin, Kerala, India</a></p>
+            <p><a href="https://www.google.com/maps?q=ABAD+Nucleus+Mall,+682304,+Cochin,+Kerala,+India" target="_blank">ABAD Nucleus Mall, 682304, Cochin, Kerala, India</a></p>
+
           </div>
         </div>
       </div>
- 
+
       {/* Bottom Bar */}
       <div className={styles.bottomBar}>
         <p>Nerdience Technologies Pvt Ltd © All Rights Reserved</p>
@@ -54,5 +56,5 @@ const Footer: React.FC = () => {
     </footer>
   );
 };
- 
+
 export default Footer;
