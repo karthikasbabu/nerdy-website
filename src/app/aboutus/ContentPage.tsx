@@ -24,16 +24,14 @@ const ContentPage: React.FC = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-6">
         <h1 className="hero-title">
-          Join the Nerdience Movement
+        Who We Are
         </h1>
 
         <p className="hero-subtitle">
-          We’re building meaningful technology — and looking for passionate people to build it with us.
-        </p>
+        “Driving innovation through intelligence, experience, and engineering.”        </p>
 
         <button className="explore-button">
-          View Open Roles
-        </button>
+        Get to Know Us        </button>
       </div>
       <div className="fixed right-4 top-5/6 transform -translate-y-1/2 z-50">
   <button

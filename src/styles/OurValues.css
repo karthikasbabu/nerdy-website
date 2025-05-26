@@ -1,0 +1,49 @@
+.core-values-section {
+    background: linear-gradient(to bottom, #ffffff, #f5c400);
+    padding: 6rem 1.5rem;
+    color: #000;
+    text-align: center;
+  }
+  
+  .core-values-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 4rem;
+  }
+  
+  .core-values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  @media (min-width: 640px) {
+    .core-values-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  .core-value-card {
+    background: linear-gradient(to bottom, #ffffff, rgba(245, 196, 0, 0.8));
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .core-value-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+  
+  .core-value-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  
+  .core-value-desc {
+    font-size: 0.9rem;
+    color: #333;
+  }
+  

@@ -7,6 +7,8 @@ import CoreValuesSection from './OurValues';
 import AboutHighlight from './SubContent';
 import GrowTogetherSection from './GrowTogether';
 import DesignHeroSection from './SolutionHighlights';
+import Footer from '../Footer';
+import OurStorySection from './OurStorySection';
 
 
 
@@ -24,12 +26,16 @@ export default function Join() {
         <main className="content-wrapper">
        
        <ContentPage />
-       <CoreValuesSection />
        <AboutHighlight />
+       <OurStorySection/>
+       <CoreValuesSection />
+    
        <GrowTogetherSection />
        <DesignHeroSection />
+       
+
         </main>
-        
+        <Footer/>
       </div>
     </>
   );
