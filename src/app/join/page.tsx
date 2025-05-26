@@ -4,6 +4,7 @@ import JoinPage from './JoinPageContent';
 import Navbar from '../Navbar';
 import LifeAtNerdience from './LifeAtNerdience';
 import Roles from './roles';
+import Footer from '../Footer';
 
 
 export default function Join() {
@@ -21,6 +22,7 @@ export default function Join() {
        <LifeAtNerdience />
       <Roles />
         </main>
+        <Footer />
         
       </div>
     </>

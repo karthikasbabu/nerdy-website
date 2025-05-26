@@ -210,6 +210,9 @@ input, select {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.joinpage{
+  margin-bottom: 24rem;
+}
 @keyframes bounceSmooth {
   0%, 100% {
     transform: translateY(0);
@@ -276,7 +279,7 @@ input, select {
 @media (max-width: 1024px) {
   
   .contact-button { width: 130px; height: 45px; }
-  .explore-button { width: 220px; height: 45px; font-size: 16px; }
+  .explore-button { width: 220px; height: 45px; font-size: 16px; text-align: center; align-items: center; padding-bottom: .5rem; padding-top: .5rem;}
 
 }
 

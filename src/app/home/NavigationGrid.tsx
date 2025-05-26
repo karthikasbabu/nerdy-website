@@ -350,7 +350,7 @@ const NavigationGrid: React.FC = () => {
       bgColor: "#FFD400",
       textColor: "#000",
       isStable: true,
-      path: "/project-plan",
+      
     },
   ];
 
