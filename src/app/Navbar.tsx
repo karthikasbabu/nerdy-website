@@ -30,7 +30,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav className="desktop-nav">
             <Link href="/" className="nav-link">Home</Link>
-            <Link href="/about" className="nav-link">About</Link>
+            <Link href="/aboutus" className="nav-link">About</Link>
             <Link href="/solutions" className="nav-link">Solutions</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
             <Link href="/join" className="nav-link">Join</Link>
