@@ -1,0 +1,65 @@
+.about-highlight-section {
+    position: relative;
+    min-height: 80vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+  
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 1;
+  }
+  
+  .highlight-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  
+  .text-left {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  .highlight-title {
+    font-size: 3rem;
+    color: #f7c600;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  
+  .highlight-description {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  .text-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    min-width: 200px;
+  }
+  
+  .support-text {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
