@@ -49,38 +49,44 @@ const ProjectPlanCard: React.FC = () => {
   };
 
   const handleBudgetSubmit = async () => {
-    if (!budget) {
-      setError("Budget is required.");
-      return;
+  if (!budget) {
+    setError("Budget is required.");
+    return;
+  }
+
+  setError("");
+  setSuccessMessage(""); // Clear any previous success messages
+
+  try {
+    console.log("Submitting data:", { email, problemStatement, budget }); // Debugging input
+    const response = await fetch("/api/send-email", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        type: "projectPlan",
+        email,
+        problemStatement,
+        budget,
+      }),
+    });
+
+    const data = await response.json();
+    console.log("Response status:", response.status, "Response data:", data); // Debugging response
+
+    if (response.ok) {
+      setSuccessMessage("We have received your response. We will get back to you soon.");
+    } else {
+      setError(data.message || "Failed to send email. Please try again.");
     }
+  } catch (err) {
+    console.error("An error occurred:", err);
+    setError("An error occurred. Please try again.");
+  }
+};
 
-    setError("");
-    
-    // Sending email to backend for email integration
-    try {
-      const response = await fetch("http://localhost:3001/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          problemStatement,
-          budget,
-        }),
-      });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        setSuccessMessage("We have received your response, we will get back to you soon.");
-      } else {
-        setError(data.message || "Failed to send email. Please try again.");
-      }
-    } catch (err) {
-      setError("An error occurred. Please try again.");
-    }
-  };
 
   return (
     <div
@@ -342,7 +348,7 @@ const NavigationGrid: React.FC = () => {
   const cards = [
     { title: "About", bgColor: "#FFDB29", textColor: "#000", path: "/about" },
     { title: "Solution", bgColor: "#FFD400", textColor: "#000", path: "/solutions" },
-    { title: "Case Studies", bgColor: "#FFDB29", textColor: "#000", path: "/case-studies" },
+    { title: "Case Studies", bgColor: "#FFDB29", textColor: "#000", path: "/CaseStudies" },
     { title: "Join", bgColor: "#FFD400", textColor: "#000", path: "/join" },
     { title: "Contact", bgColor: "#FFDB29", textColor: "#000", path: "/contactus" },
     {
@@ -364,21 +370,22 @@ const NavigationGrid: React.FC = () => {
     <div className="grid grid-cols-3 grid-rows-2 h-screen font-poppins gap-4">
       {cards.map((card, index) => (
         <motion.div
-          key={index}
-          onClick={() => handleCardClick(card.path)}
-          className={`flex items-center justify-center p-4 rounded-lg cursor-pointer ${
-            card.isStable ? "" : "hover:shadow-lg"
-          }`}
-          initial={card.isStable ? {} : { opacity: 0, y: 20 }}
-          animate={card.isStable ? {} : { opacity: 1, y: 0 }}
-          whileHover={card.isStable ? {} : { scale: 1.05 }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
-          style={{
-            backgroundColor: card.bgColor,
-            color: card.textColor,
-            boxShadow: card.isStable ? "none" : "0 4px 10px rgba(0,0,0,0.1)",
-          }}
-        >
+  key={index}
+  onClick={() => handleCardClick(card.path)}
+  className={`flex items-center justify-center p-4 cursor-pointer ${
+    card.isStable ? "" : "hover:shadow-lg"
+  }`}
+  initial={card.isStable ? {} : { opacity: 0, y: 20 }}
+  animate={card.isStable ? {} : { opacity: 1, y: 0 }}
+  whileHover={card.isStable ? {} : { scale: 1.05 }}
+  transition={{ duration: 0.5, delay: index * 0.1 }}
+  style={{
+    backgroundColor: card.bgColor,
+    color: card.textColor,
+    boxShadow: card.isStable ? "none" : "0 4px 10px rgba(0,0,0,0.1)",
+  }}
+>
+
           {card.isStable ? (
             <ProjectPlanCard />
           ) : (

@@ -32,7 +32,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             <Link href="/" className="nav-link">Home</Link>
             <Link href="/aboutus" className="nav-link">About</Link>
             <Link href="/solutions" className="nav-link">Solutions</Link>
-            <Link href="/case-studies" className="nav-link">Case Studies</Link>
+            <Link href="/CaseStudies" className="nav-link">Case Studies</Link>
             <Link href="/join" className="nav-link">Join</Link>
             <Link href="/contactus" className="nav-link">Contact</Link>
           </nav>
@@ -52,11 +52,11 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <nav className={`mobile-nav ${menuOpen ? "active" : ""}`}>
           <div className="mobile-nav-list">
             <Link href="/" className="mobile-nav-link">Home</Link>
-            <Link href="/about" className="mobile-nav-link">About</Link>
+            <Link href="/aboutus" className="mobile-nav-link">About</Link>
             <Link href="/solutions" className="mobile-nav-link">Solutions</Link>
-            <Link href="/case-studies" className="mobile-nav-link">Case Studies</Link>
+            <Link href="/CaseStudies" className="mobile-nav-link">Case Studies</Link>
             <Link href="/join" className="mobile-nav-link">Join</Link>
-            <Link href="/contact" className="mobile-nav-link">Contact</Link>
+            <Link href="/contactus" className="mobile-nav-link">Contact</Link>
           </div>
         </nav>
       </header>

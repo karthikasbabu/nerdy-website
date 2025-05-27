@@ -2,17 +2,21 @@
 import React, { useEffect, useState } from "react";
 import '../../styles/globals.css';
 import joinbg from "@/images/join.png"; // Replace with your image path
-import { useRouter } from 'next/router';
+
 
 
 const JoinPage: React.FC = () => {
-  const router = useRouter();
+  
   const handleViewRolesClick = () => {
-    router.push('./roles'); // Relative path for navigation
-  };
+  const rolesSection = document.getElementById('roles');
+  if (rolesSection) {
+    rolesSection.scrollIntoView({ behavior: 'smooth' });
+  }
+};
+
 
  const [isBottom, setIsBottom] = useState(false);
-  
+   
    const handleScrollToNext = () => {
        if (isBottom) {
          window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
@@ -30,6 +34,7 @@ const JoinPage: React.FC = () => {
        window.addEventListener("scroll", checkIfBottom);
        return () => window.removeEventListener("scroll", checkIfBottom);
      }, []);
+     
 
   return (
     <section

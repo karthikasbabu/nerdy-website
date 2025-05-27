@@ -1,8 +1,10 @@
+'use client';
 import React from "react";
 import "../../styles/roles.css";
 
 
 const Roles = () => {
+  
   const jobTitles = [
     "UI/UX Designer",
     "Frontend Developer",
@@ -11,7 +13,7 @@ const Roles = () => {
   ];
 
   return (
-    <div className="container">
+     <div id="roles" className="container">
       <h1 className="heading">Open Positions</h1>
       <div className="grid">
         {jobTitles.map((title, index) => (
