@@ -1,17 +1,44 @@
 'use client';
 
-import React from 'react';
-import backgroundImage from '@/images/subcontent.png'; // Replace with your actual background
-
+import React, { useState, useEffect } from 'react';
+import backgroundImage from '@/images/subcontent.png';
 import '@/styles/SubContent.css';
 
+const blocks = {
+  textRight1: (
+    <>
+      <h3 className="support-text">24x7</h3>
+      <h3 className="support-text">Support</h3>
+    </>
+  ),
+  textRight2: (
+    <>
+      <h3 className="support-text">100%</h3>
+      <h3 className="support-text">Professional</h3>
+    </>
+  ),
+};
+
 const AboutHighlight: React.FC = () => {
+  const [currentBlock, setCurrentBlock] = useState<'textRight1' | 'textRight2'>('textRight1');
+  const [animatingOut, setAnimatingOut] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAnimatingOut(true);
+      setTimeout(() => {
+        setCurrentBlock(currentBlock === 'textRight1' ? 'textRight2' : 'textRight1');
+        setAnimatingOut(false);
+      }, 600); // Must match CSS animation duration for out animation
+    }, 3000); // Show each block for 3s
+
+    return () => clearTimeout(timer);
+  }, [currentBlock]);
+
   return (
     <section
       className="about-highlight-section"
-      style={{
-        backgroundImage: `url(${backgroundImage.src})`,
-      }}
+      style={{ backgroundImage: `url(${backgroundImage.src})` }}
     >
       <div className="overlay"></div>
 
@@ -25,9 +52,15 @@ const AboutHighlight: React.FC = () => {
             SRE practices and principles are often implemented in cloud environments.
           </p>
         </div>
-        <div className="text-right">
-          <h3 className="support-text">24x7</h3>
-          <h3 className="support-text">Support</h3>
+
+        <div className="right-container">
+          <div
+            className={`text-block ${
+              animatingOut ? 'animated-out' : 'animated-in'
+            }`}
+          >
+            {blocks[currentBlock]}
+          </div>
         </div>
       </div>
     </section>

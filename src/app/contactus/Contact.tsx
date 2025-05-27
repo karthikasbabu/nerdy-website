@@ -7,15 +7,34 @@ import { useSearchParams } from "next/navigation";
 import '../Navbar';
 import { useRouter } from "next/navigation";
 
+// Define the type for form data and errors
+type FormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+};
+
+type Errors = {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  subject?: string;
+  message?: string;
+};
+
 export default function Contact() {
-   const router = useRouter();
-    const [isBottom, setIsBottom] = useState(false);
-  
+  const router = useRouter();
+  const [isBottom, setIsBottom] = useState(false);
+
   const searchParams = useSearchParams();
   const defaultTab = searchParams.get("tab") || "connect"; // Default to "connect" if no query parameter
   const [selectedTab, setSelectedTab] = useState(defaultTab);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     firstName: '',
     lastName: '',
     email: '',
@@ -24,7 +43,7 @@ export default function Contact() {
     message: '',
   });
 
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors, setErrors] = useState<Errors>({});
 
   const handleTabChange = (tab: string) => {
     setSelectedTab(tab);
@@ -40,7 +59,7 @@ export default function Contact() {
   };
 
   const validate = () => {
-    const newErrors: { [key: string]: string } = {};
+    const newErrors: Errors = {};
     if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
@@ -50,29 +69,52 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (validate()) {
-      alert('Form submitted successfully!');
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (validate()) {
+    const response = await fetch("/api/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "contact", // Specify the type
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+      }),
+    });
+
+    const result = await response.json();
+    if (response.ok) {
+      alert(result.message);
+    } else {
+      alert(`Error: ${result.message}`);
+    }
+  }
+};
+
+
+
+  const handleScrollToNext = () => {
+    if (isBottom) {
+      window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
+    } else {
+      window.scrollBy({ top: window.innerHeight, behavior: "smooth" }); // Scroll to next section
     }
   };
-  const handleScrollToNext = () => {
-      if (isBottom) {
-        window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
-      } else {
-        window.scrollBy({ top: window.innerHeight, behavior: "smooth" }); // Scroll to next section
-      }
+
+  useEffect(() => {
+    const checkIfBottom = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10); // Adjust threshold as needed
     };
-  
-    useEffect(() => {
-      const checkIfBottom = () => {
-        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-        setIsBottom(scrollTop + clientHeight >= scrollHeight - 10); // Adjust threshold as needed
-      };
-  
-      window.addEventListener("scroll", checkIfBottom);
-      return () => window.removeEventListener("scroll", checkIfBottom);
-    }, []);
+
+    window.addEventListener("scroll", checkIfBottom);
+    return () => window.removeEventListener("scroll", checkIfBottom);
+  }, []);
 
   return (
     <section className="contact-section">
@@ -149,7 +191,7 @@ export default function Contact() {
                 {errors.email && <p className="error">{errors.email}</p>}
               </div>
               <div className="field-group">
-                 <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
+                <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
                 <PhoneInput
                   country={'in'}
                   value={formData.phone}
@@ -200,65 +242,66 @@ export default function Contact() {
           </form>
         </div>
       </div>
+
       {/* Scroll Button */}
       <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
-  <span
-    className="scroll-text text-white text-sm font-semibold mb-2"
-    style={{
-      animation: "fadeSlide 2s ease-in-out infinite", // Updated animation
-      writingMode: "vertical-rl",
-      textOrientation: "upright",
-      letterSpacing: "0",
-      lineHeight: "1",
-      userSelect: "none",
-      cursor: "default",
-    }}
-  >
-    {isBottom ? "Top" : "Scroll"}
-  </span>
+        <span
+          className="scroll-text text-white text-sm font-semibold mb-2"
+          style={{
+            animation: "fadeSlide 2s ease-in-out infinite",
+            writingMode: "vertical-rl",
+            textOrientation: "upright",
+            letterSpacing: "0",
+            lineHeight: "1",
+            userSelect: "none",
+            cursor: "default",
+          }}
+        >
+          {isBottom ? "Top" : "Scroll"}
+        </span>
 
-  <button
-    onClick={handleScrollToNext}
-    aria-label={isBottom ? "Scroll to top" : "Scroll to next section"}
-    className="scroll-button text-black rounded-full p-3"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 16 25"
-      stroke="white"
-      className="w-6 h-16"
-      strokeWidth={0.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{
-        transform: isBottom ? "rotate(180deg)" : "none",
-        transition: "transform 0.3s ease",
-      }}
-    >
-      <path d="M8 2v18m-3-4l3 4 3-4" />
-    </svg>
-  </button>
+        <button
+          onClick={handleScrollToNext}
+          aria-label={isBottom ? "Scroll to top" : "Scroll to next section"}
+          className="scroll-button text-black rounded-full p-3"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 16 25"
+            stroke="white"
+            className="w-6 h-16"
+            strokeWidth={0.8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{
+              transform: isBottom ? "rotate(180deg)" : "none",
+              transition: "transform 0.3s ease",
+            }}
+          >
+            <path d="M8 2v18m-3-4l3 4 3-4" />
+          </svg>
+        </button>
 
-  <style jsx>
-    {`
-      @keyframes fadeSlide {
-        0% {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        50% {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        100% {
-          opacity: 0;
-          transform: translateY(-10px);
-        }
-      }
-    `}
-  </style>
-</div>
+        <style jsx>
+          {`
+            @keyframes fadeSlide {
+              0% {
+                opacity: 0;
+                transform: translateY(10px);
+              }
+              50% {
+                opacity: 1;
+                transform: translateY(0);
+              }
+              100% {
+                opacity: 0;
+                transform: translateY(-10px);
+              }
+            }
+          `}
+        </style>
+      </div>
     </section>
   );
 }
