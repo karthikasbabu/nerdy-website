@@ -20,7 +20,34 @@ const Roles = () => {
             <p>Location: Remote</p>
             <p>Type: Full-Time</p>
             <p>Experience: 2+ years</p>
-            <button className="button">Apply Now</button>
+            <button className="button">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    className="icon"
+  >
+    <path
+      d="M15.75 13.802V8.25M15.75 8.25H10.198M15.75 8.25L8.25 15.75"
+      stroke="#FFFAEC"
+      strokeWidth="0.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75Z"
+      stroke="#FFFAEC"
+      strokeWidth="0.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+  Apply Now
+</button>
+
+
           </div>
         ))}
       </div>

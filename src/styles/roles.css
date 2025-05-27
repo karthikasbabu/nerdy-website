@@ -1,75 +1,225 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
 .container {
   text-align: center;
   padding-top: 162px;
   padding-bottom: 162px;
   padding-left: 160px;
   padding-right: 160px;
-  background: linear-gradient(to bottom, #fff9e6, #ffe6a1);
+  background: linear-gradient(
+    to bottom,
+    #FEFEFE 0%,
+    #FFE97F 50%,
+    rgba(255, 212, 0, 0.60) 100%
+  );
   min-height: 100vh;
+   box-sizing: border-box; /* Include padding and border in width/height calculation */
+  max-width: 100%; /* Prevent exceeding screen width */
+  overflow-x: hidden; /* Avoid horizontal overflow */
 }
 
+
 .heading {
-color: #000;
-font-family: Poppins;
-font-size: 60px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
-text-align: left;
-padding-bottom: 1rem;
+  color: #000;
+  font-family: Poppins;
+  font-size: 60px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+  padding-bottom: 1rem;
+  padding-left: 16px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  justify-content: center;
+  gap: 3px;
+  justify-content: start; /* Ensure the entire grid aligns to the left */
   padding: 0 1rem;
-  align-items: left;
-  text-align: left;
 }
 
 .card {
-  background: linear-gradient(to bottom, #fff9e6, #ffe600);
-  border-radius: 10px;
-  padding: 32px;
+  background: linear-gradient(180deg, #FEFEFE 0%, #FFD400 100%);
+  border-radius: 20px;
+  padding: 32px 32px 42px 72px; /* Adjusted padding-left for more space */
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  text-align: center; /* Center-align text */
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start; /* Align all contents inside the card to the left */
+  text-align: left; /* Align text to the left */
   height: 100%; /* Ensure equal height for all cards */
 }
 
+
+
 .title {
   color: #0D0D0D;
-font-family: Poppins;
-font-size: 36px;
-font-style: normal;
-font-weight: 600;
-line-height: normal;
+  font-family: Poppins;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
   margin-bottom: 1rem;
 }
 
 .card p {
   margin: 0.5rem 0;
-  font-size: 1rem;
+  font-size: 20px;
   color: #333;
+  text-align: left; /* Ensure paragraph text aligns left */
+  color: rgba(13, 13, 13, 0.70);
+font-family: Poppins;
+font-size: 20px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
 }
 
 .button {
+  display: flex;
+  align-items: center; /* Centers items vertically */
+  justify-content: center; /* Centers items horizontally */
   background-color: #000;
   color: #fff;
   border: none;
-  border-radius: 5px;
+  border-radius: 20px;
   padding: 0.5rem 1rem;
-  font-size: 1rem;
+  font-size: 20px;
   cursor: pointer;
   margin-top: 1rem;
   transition: transform 0.2s ease-in-out;
-  align-self: center; /* Align button in the center horizontally */
+  gap: 6px; /* Balanced gap between icon and text */
+  width: 414px;
+  height: 52px;
+  text-align: center;
+}
+
+.icon {
+  width: 26px; /* Adjusted to better fit inside the button */
+  height: 26px;
+  stroke: #fffaec; /* Matches the color from the SVG */
+  display: inline-block;
 }
 
 .button:hover {
   transform: scale(1.05);
+ 
+}
+
+/* Responsive styles */
+
+@media (max-width: 1200px) {
+  .container {
+    padding-top: 170px;
+    padding-bottom: 50px;
+    padding-left: 100px;
+    padding-right: 100px;
+    box-sizing: border-box; /* Include padding and border in width/height calculation */
+    max-width: 100%; /* Prevent exceeding screen width */
+    overflow-x: hidden; /* Avoid horizontal overflow */
+  }
+
+  .heading {
+    font-size: 48px;
+    padding-left: 28px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 10px; /* Adjust row gap */
+    column-gap: 1px; /* Reduced column gap between cards */
+    padding: 0;
+  }
+
+  .card {
+    padding: 54px 14px 36px 56px;
+  }
+
+  .button {
+    width: 240px;
+    height: 48px;
+    font-size: 18px;
+    overflow: hidden;
+  }
+}
+
+
+
+@media (max-width: 991px) {
+  .container {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .heading {
+    font-size: 36px;
+    padding-left: 8px;
+    text-align: center; /* Center-align heading for smaller screens */
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* Single-column layout for smaller screens */
+    gap: 20px;
+  }
+
+  .card {
+    padding: 20px 20px 30px 40px;
+  }
+
+  .button {
+    width: 100%; /* Full-width buttons for smaller screens */
+    max-width: 300px;
+    height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .heading {
+    font-size: 32px;
+    padding-left: 4px;
+    text-align: center;
+  }
+  .title{
+    font-size: 25px;
+  }
+  .card p{
+    font-size: 16px;
+  }
+
+  .grid {
+    gap: 15px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .button {
+    font-size: 14px;
+    height: 40px;
+    gap: 4px;
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
 }

@@ -43,9 +43,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           </button>
 
           {/* Get in Touch Button */}
-          <Link href="/contactus">
-            <button className="get-in-touch-btn">Get in Touch</button>
-          </Link>
+          <Link href="/contactus?tab=enquiry">
+  <button className="get-in-touch-btn">Get in Touch</button>
+</Link>
         </div>
 
         {/* Mobile Navigation */}
