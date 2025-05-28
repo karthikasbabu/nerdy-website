@@ -37,7 +37,7 @@ body {
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 3px;
+  gap: 30px;
   justify-content: start; /* Ensure the entire grid aligns to the left */
   padding: 0 1rem;
 }
@@ -45,14 +45,22 @@ body {
 .card {
   background: linear-gradient(180deg, #FEFEFE 0%, #FFD400 100%);
   border-radius: 20px;
-  padding: 32px 32px 42px 72px; /* Adjusted padding-left for more space */
+  padding: 32px 32px 42px 72px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Align all contents inside the card to the left */
-  text-align: left; /* Align text to the left */
-  height: 100%; /* Ensure equal height for all cards */
+  align-items: flex-start;
+  text-align: left;
+  height: 100%;
+  transition: none; /* Remove any hover transitions */
 }
+
+.card:hover {
+  transform: none; /* Ensure no transform effect */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Maintain the default shadow */
+  background: linear-gradient(180deg, #FEFEFE 0%, #FFD400 100%); /* Keep default background */
+}
+
 
 
 

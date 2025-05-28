@@ -140,6 +140,19 @@
   transition: background-color 0.3s ease;
 }
 
+/* Highlight active link */
+.nav-link.active, 
+.mobile-nav-link.active {
+  color: #ffd700; /* Gold color for active link */
+  font-weight: bold; /* Optional: Make the active link bold */
+  border-bottom: 2px solid #ffd700; /* Add underline for the active tab */
+}
+
+.mobile-nav-link.active {
+  border-bottom: none; /* Optional: Skip underline for mobile */
+}
+
+
 /* Tablet and Small Desktop (800px - 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
   .navbar-container {
@@ -244,7 +257,9 @@
 
   .logo {
     height: auto;
-    width: 120px;
+    width: 100px;
+    padding-top: 9px;
+    margin-left: -25px;
   }
 
   .nav-link,

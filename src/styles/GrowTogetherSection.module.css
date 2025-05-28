@@ -1,0 +1,156 @@
+.section {
+  background: linear-gradient(180deg, rgba(255, 212, 0, 0.6) 0%, #FFF 47.19%);
+  padding: 2rem 3rem 2.5rem; /* smaller padding on mobile */
+  margin: 0 auto;
+}
+
+/* Container Layout */
+.container {
+  max-width: 72rem; /* 1152px */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* stacked on small screens */
+  align-items: flex-start;
+  gap: 1.5rem; /* smaller gap on mobile */
+}
+
+/* Text Section */
+.textSection {
+  flex: 1;
+  text-align: left;
+}
+
+/* Heading */
+.heading {
+  font-weight: 400;
+  color: black;
+  margin-bottom: 1rem;
+  font-size: 1.8rem; /* smaller on very small mobile */
+  line-height: 1.2;
+}
+
+/* Paragraph */
+.paragraph {
+  font-size: 1rem; /* smaller on mobile */
+  font-weight: 400;
+  color: black;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid black;
+  border-radius: 9999px;
+  color: black;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: black;
+  color: white;
+}
+
+.button svg {
+  margin-left: 0.4rem;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Image Section */
+.imageSection {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.image {
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 300px; /* smaller max-width on mobile */
+  height: auto;
+}
+/* Responsive Styles */
+
+/* Medium devices (tablets) */
+@media (min-width: 600px) {
+  .container {
+    flex-direction: column; /* Keep stacked for medium devices */
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .section {
+    padding: 2rem 6rem 2.5rem;
+  }
+
+  .heading {
+    font-size: 2.6rem;
+  }
+
+  .paragraph {
+    font-size: 1.3rem;
+  }
+
+  .imageSection {
+    justify-content: center; /* Center the image below the text */
+    margin-top: 2rem; /* Add spacing between text and image */
+  }
+}
+
+
+/* Large devices (desktops) */
+@media (min-width: 1024px) {
+  .heading {
+    font-size: 64px;
+  }
+
+  .paragraph {
+    font-size: 24px;
+  }
+
+  .image {
+    max-width: 400px;
+  }
+}
+
+/* Extra large devices */
+@media (min-width: 1440px) {
+    .section{
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+  .container {
+    flex-direction: row; /* Side-by-side layout */
+    align-items: center; /* Vertically align content */
+    justify-content: space-between; /* Distribute space between text and image */
+    gap: 3rem;
+  }
+
+  .textSection {
+    text-align: left; /* Ensure text stays aligned to the left */
+    flex: 1; /* Allow the text section to take up equal space */
+  }
+
+  .imageSection {
+    justify-content: flex-end; /* Push image to the right */
+    flex: 1; /* Allow the image section to take up equal space */
+  }
+
+  .heading {
+    font-size: 64px;
+  }
+
+  .paragraph {
+    font-size: 24px;
+  }
+}
+

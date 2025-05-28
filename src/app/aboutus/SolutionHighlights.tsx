@@ -1,29 +1,38 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import React from "react";
 import bgImage from "@/images/soluhigh.png"; // Replace with your actual path
 
 const DesignHeroSection = () => {
+  const router = useRouter();
+
+  const navigateToSolutions = () => {
+    router.push("/solutions"); // Redirect to the Solutions page
+  };
+
   return (
     <section
-      className="bg-cover bg-center text-white py-32 px-6"
+      className="bg-cover bg-center text-white py-16 md:py-24 lg:py-32 px-6 sm:px-8 md:px-10 lg:px-20"
       style={{
         backgroundImage: `url(${bgImage.src})`,
       }}
     >
       <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-5xl md:text-6xl font-light mb-6 flex flex-wrap justify-center gap-x-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-6 flex flex-wrap justify-center gap-x-4">
           <span className="animated-text">DESIGN</span>
           <span className="animated-text">DEVELOP</span>
           <span className="animated-text">DELIVER</span>
         </h1>
-        <p className="text-lg md:text-xl text-gray-200 mb-10">
+        <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8 md:mb-10 px-4 sm:px-6">
           From Vision to Reality is a concise and engaging phrase that highlights the transformation from an idea to a finished product.
         </p>
-        <button className="inline-flex items-center px-6 py-3 border border-white rounded-full text-white font-medium hover:bg-white hover:text-black transition">
+        <button
+          className="inline-flex items-center px-6 sm:px-8 md:px-10 py-2 border border-white rounded-full text-white font-medium hover:bg-yellow-400 hover:text-black transition"
+          onClick={navigateToSolutions}
+        >
           Our Solutions
           <svg
-            className="ml-2 w-5 h-5"
+            className="ml-2 w-4 sm:w-5 h-4 sm:h-5"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -37,14 +46,14 @@ const DesignHeroSection = () => {
       {/* Tailwind extension styles */}
       <style jsx>{`
         .animated-text {
-          background: linear-gradient(270deg, #fbbf24, #f97316, #f43f5e, #3b82f6, #10b981);
-          background-size: 1000% 1000%;
+          background: linear-gradient(90deg, #fefefe 0%, #ffd400 50%, #fc825e 100%);
+          background-size: 300% 300%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          animation: textFlow 8s ease infinite;
+          animation: gradientShift 5s ease infinite;
         }
 
-        @keyframes textFlow {
+        @keyframes gradientShift {
           0% {
             background-position: 0% 50%;
           }

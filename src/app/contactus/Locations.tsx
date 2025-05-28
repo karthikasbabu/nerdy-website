@@ -5,7 +5,12 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Locations() {
   return (
-    <section className="bg-[linear-gradient(to_bottom,_#FEFEFE,_#FFD400)] px-4 md:px-[160px] py-[50px] md:py-[111px]">
+    <section
+  className="px-4 md:px-[160px] py-[50px] md:py-[111px]"
+  style={{
+    background: "linear-gradient(180deg, #FEFEFE 0%, rgba(255, 212, 0, 0.60) 100%)",
+  }}
+>
       <h1 className="text-3xl md:text-5xl font-semibold mb-8 md:mb-12 text-center md:text-left">
         Our Locations
       </h1>

@@ -1,41 +1,58 @@
 "use client";
 
 import React from "react";
-import growImage from "@/images/growtogether.png"; // Replace with your actual image path
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import growImage from "@/images/growtogether.jpg";
+import styles from "@/styles/GrowTogetherSection.module.css";
+
 
 const GrowTogetherSection = () => {
+  const router = useRouter();
+
+  const handleNavigation = () => {
+    router.push("/join");
+  };
+
   return (
-    <section className="bg-gradient-to-b from-yellow-300 to-white py-20 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
-        
+    <section className={styles.section}>
+      <div className={styles.container}>
         {/* Text Section */}
-        <div className="flex-1">
-          <h2 className="text-5xl font-semibold text-black mb-6">
+        <div className={styles.textSection}>
+          <h2 className={styles.heading}>
             Let’s Grow <br /> Together!
           </h2>
-          <p className="text-lg text-black mb-8">
+
+          <p className={styles.paragraph}>
             At Nerdience, we are all about creating a habitat that lets you grow stronger roots and larger branches. Together let’s make a fruitful journey!
           </p>
-          <button className="inline-flex items-center px-6 py-3 border border-black rounded-full text-black font-medium hover:bg-black hover:text-white transition">
+
+          <button onClick={handleNavigation} className={styles.button}>
             Explore opportunities
             <svg
-              className="ml-2 w-5 h-5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 5l7 7-7 7"
+              />
             </svg>
           </button>
         </div>
 
         {/* Image Section */}
-        <div className="flex-1">
-          <img
-            src={growImage.src}
+        <div className={styles.imageSection}>
+          <Image
+            src={growImage}
             alt="Happy team member"
-            className="w-full max-w-sm rounded-2xl shadow-lg"
+            width={240}
+            height={360}
+            className={styles.image}
+            priority
           />
         </div>
       </div>

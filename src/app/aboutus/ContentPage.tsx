@@ -7,6 +7,12 @@ import aboutimage from "@/images/aboutbg.png"; // Replace with your image path
 
 const ContentPage: React.FC = () => {
   const [isBottom, setIsBottom] = useState(false);
+  const handleViewStoryClick = () => {
+  const rolesSection = document.getElementById('story');
+  if (rolesSection) {
+    rolesSection.scrollIntoView({ behavior: 'smooth' });
+  }
+};
 const handleScrollToNext = () => {
     if (isBottom) {
       window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
@@ -44,7 +50,7 @@ const handleScrollToNext = () => {
         <p className="hero-subtitle">
         “Driving innovation through intelligence, experience, and engineering.”        </p>
 
-        <button className="explore-button">
+        <button className="explore-button" onClick={handleViewStoryClick}>
         Get to Know Us        </button>
       </div>
         {/* Scroll Button */}

@@ -13,7 +13,7 @@ router.push("/contactus?tab=enquiry");
 return (
 <section className={styles.container}>
 <h1 className={styles.title}>
-Case Studies Coming Soon
+Coming Soon...
 </h1>
  
 <p className={styles.description}>

@@ -2,6 +2,7 @@ import Contact from "./Contact"; // Should point to /app/contactus/Contact.tsx
 import Locations from "./Locations"; // Should point to /app/contactus/Locations.tsx
 import Footer from "../Footer"; // Should point to /app/Footer.tsx
 import Navbar from "../Navbar"; // Should point to /app/Navbar.tsx
+import GrowTogetherSection from "../aboutus/GrowTogether";
 
 
 
@@ -13,6 +14,7 @@ export default function ContactPage() {
      <main>
       <Contact />
       <Locations/>
+      <GrowTogetherSection />
       </main>
       <Footer/>
     </div>

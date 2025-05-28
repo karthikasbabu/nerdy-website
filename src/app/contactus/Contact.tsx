@@ -193,17 +193,25 @@ export default function Contact() {
               <div className="field-group">
                 <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
                 <PhoneInput
-                  country={'in'}
-                  value={formData.phone}
-                  onChange={(value) => setFormData({ ...formData, phone: value })}
-                  inputStyle={{
-                    width: '100%',
-                    height: '48px',
-                    borderRadius: '6px',
-                    border: '1px solid #d1d5db',
-                    paddingLeft: '48px',
-                  }}
-                />
+  country={'in'}
+  value={formData.phone}
+  onChange={(value) => setFormData({ ...formData, phone: value })}
+  inputStyle={{
+    width: '100%',
+    height: '48px',
+    borderRadius: '6px',
+    border: '1px solid #000',
+    backgroundColor: 'inherit', // Match the background color of the section
+    color: '#444', // Text color
+    paddingLeft: '48px',
+  }}
+  buttonStyle={{
+    borderRadius: '6px 0 0 6px', // Match border radius
+    border: '1px solid #000', // Match border color
+    backgroundColor: 'inherit', // Match the background color of the section
+  }}
+/>
+
                 {errors.phone && <p className="error">{errors.phone}</p>}
               </div>
               <div className="field-group full-width">
