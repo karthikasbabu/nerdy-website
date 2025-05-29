@@ -145,7 +145,7 @@
 .mobile-nav-link.active {
   color: #ffd700; /* Gold color for active link */
   font-weight: bold; /* Optional: Make the active link bold */
-  border-bottom: 2px solid #ffd700; /* Add underline for the active tab */
+  
 }
 
 .mobile-nav-link.active {

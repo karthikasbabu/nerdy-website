@@ -1,7 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import "../../styles/ServicesPage.css"; // Ensure the CSS file path is correct
-import serviceImg from "../../images/serviceImage.jpg"; // Static import for the image
+import cloudImg from "../../images/cloud_image.jpg"; // Static import for the image
+import dataImg from "../../images/Data_ai.jpg";
+import digitalImg from "../../images/Digital_products.jpg";
 
 const ServicesPage: React.FC = () => {
   return (
@@ -22,13 +24,13 @@ const ServicesPage: React.FC = () => {
           <a href="#">Explore Cloud Platforms & Managed Services</a>
         </div>
         <div className="image-container">
-          <Image src={serviceImg} alt="Cloud Platforms" layout="responsive" />
+          <Image src={cloudImg} alt="Cloud Platforms" layout="responsive" />
         </div>
       </section>
 
       <section className="service-section">
         <div className="image-container">
-          <Image src={serviceImg} alt="Data & AI" layout="responsive" />
+          <Image src={dataImg} alt="Data & AI" layout="responsive" />
         </div>
         <div className="text-container">
           <h2>Data & AI</h2>
@@ -88,7 +90,7 @@ const ServicesPage: React.FC = () => {
           <a href="#">Explore Digital Products</a>
         </div>
         <div className="image-container">
-          <Image src={serviceImg} alt="Digital Products" layout="responsive" />
+          <Image src={digitalImg} alt="Digital Products" layout="responsive" />
         </div>
       </section>
     </div>
