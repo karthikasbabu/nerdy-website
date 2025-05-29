@@ -87,6 +87,7 @@
   
 }
 
+
 /* For full-width fields (like message textarea and subject), override */
 .field-group.full-width {
   flex-basis: 100%;

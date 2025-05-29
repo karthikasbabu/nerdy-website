@@ -48,7 +48,7 @@ ABAD Nucleus Mall, 682304,<br /> Cochin, Kerala, India
 {/* Second Contact Info */}
 <div>
 <h3>HR Related Queries</h3>
-<p><a href="tel:+917736774080">+91 7736774080</a></p>
+<p><a href="tel:+917356134080">+91 7356134080</a></p>
 <p><a href="hr@nerdience.com">hr@nerdience.com</a></p>
 </div>
  
