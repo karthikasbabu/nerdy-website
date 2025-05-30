@@ -70,31 +70,31 @@ export default function Contact() {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (validate()) {
-    const response = await fetch("/api/send-email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "contact", // Specify the type
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phone: formData.phone,
-        subject: formData.subject,
-        message: formData.message,
-      }),
-    });
+    if (validate()) {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact", // Specify the type
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          phone: formData.phone,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
 
-    const result = await response.json();
-    if (response.ok) {
-      alert(result.message);
-    } else {
-      alert(`Error: ${result.message}`);
+      const result = await response.json();
+      if (response.ok) {
+        alert(result.message);
+      } else {
+        alert(`Error: ${result.message}`);
+      }
     }
-  }
-};
+  };
 
 
 
@@ -123,7 +123,11 @@ export default function Contact() {
           <h1 className="contact-heading">
             {selectedTab === 'connect' ? (
               <>
-                "Let’s Build <br /> Something <br /> Brilliant Together"
+                <span>
+                  Let&apos;s Build <br />
+                  Something <br />
+                  Brilliant Together
+                </span>
               </>
             ) : (
               <>
@@ -193,24 +197,24 @@ export default function Contact() {
               <div className="field-group">
                 <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
                 <PhoneInput
-  country={'in'}
-  value={formData.phone}
-  onChange={(value) => setFormData({ ...formData, phone: value })}
-  inputStyle={{
-    width: '100%',
-    height: '48px',
-    borderRadius: '6px',
-    border: '1px solid #000',
-    backgroundColor: 'inherit', // Match the background color of the section
-    color: '#444', // Text color
-    paddingLeft: '48px',
-  }}
-  buttonStyle={{
-    borderRadius: '6px 0 0 6px', // Match border radius
-    border: '1px solid #000', // Match border color
-    backgroundColor: 'inherit', // Match the background color of the section
-  }}
-/>
+                  country={'in'}
+                  value={formData.phone}
+                  onChange={(value) => setFormData({ ...formData, phone: value })}
+                  inputStyle={{
+                    width: '100%',
+                    height: '48px',
+                    borderRadius: '6px',
+                    border: '1px solid #000',
+                    backgroundColor: 'inherit', // Match the background color of the section
+                    color: '#444', // Text color
+                    paddingLeft: '48px',
+                  }}
+                  buttonStyle={{
+                    borderRadius: '6px 0 0 6px', // Match border radius
+                    border: '1px solid #000', // Match border color
+                    backgroundColor: 'inherit', // Match the background color of the section
+                  }}
+                />
 
                 {errors.phone && <p className="error">{errors.phone}</p>}
               </div>

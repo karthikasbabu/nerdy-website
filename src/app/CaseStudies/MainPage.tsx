@@ -17,7 +17,7 @@ Coming Soon...
 </h1>
  
 <p className={styles.description}>
-We're preparing an in-depth showcase of our best work — highlighting how we transformed real-world challenges into powerful digital solutions.
+We are preparing an in-depth showcase of our best work — highlighting how we transformed real-world challenges into powerful digital solutions.
 Stay tuned as we put the final touches on inspiring stories of innovation and impact.
 </p>
  

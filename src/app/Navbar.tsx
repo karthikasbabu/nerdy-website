@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import '../styles/navbar.css';
@@ -32,7 +33,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <div className="navbar-container">
           {/* Logo */}
           <div className="logo-wrapper">
-            <img src={logo.src} alt="NERDIENCE Logo" className="logo" />
+            <Image src={logo} alt="NERDIENCE Logo" className="logo" />
           </div>
 
           {/* Desktop Navigation */}
