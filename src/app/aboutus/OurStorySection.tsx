@@ -49,6 +49,7 @@ const OurStory: React.FC = () => {
                 <h3 className="card-heading">Our Mission</h3>
                 <p className="card-description">
                   To empower our clients success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
+
                 </p>
               </div>
             </SwiperSlide>

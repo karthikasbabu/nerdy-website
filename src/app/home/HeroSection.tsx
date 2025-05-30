@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import heroImage from "@/images/herosection.png"; // Replace with your image path
 import logo from "@/images/nerdwhite.png"; // Replace with your logo path
 import "../../styles/globals.css";
 
@@ -39,27 +38,34 @@ const HeroSection: React.FC = () => {
     return () => window.removeEventListener("scroll", checkIfBottom);
   }, []);
 
+  const videoSource = "/videos/home_bg_video.mp4"; // Path relative to the public folder
+
   return (
     <>
-      <section
-        className="hero-section relative bg-black text-white min-h-[120vh] flex items-center justify-center"
-        style={{
-          backgroundImage: `url(${heroImage.src})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      >
-        {/* Get in Touch Button */}
-        <div className="contact-button-wrapper">
-          <Link href="/contactus?tab=enquiry">
+      <section className="hero-section relative bg-black text-white min-h-[120vh] flex items-center justify-center">
+        {/* Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src={videoSource} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+         {/* Black Overlay */}
+      <div className="absolute inset-0 bg-black/50 z-0"></div>
 
-  <button className="contact-button">Get in Touch</button>
-</Link>
+        {/* Get in Touch Button */}
+        <div className="contact-button-wrapper z-10">
+          <Link href="/contactus?tab=enquiry">
+            <button className="contact-button">Get in Touch</button>
+          </Link>
         </div>
 
         {/* Logo */}
-        <div className="logo-wrapper" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
+        <div className="logo-wrapper z-10" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
           <img src={logo.src} alt="NERDIENCE Logo" className="logo" />
         </div>
 
@@ -78,20 +84,22 @@ const HeroSection: React.FC = () => {
 
       {/* Scroll Button */}
       <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
-  <span
-    className="scroll-text text-white text-sm mb-2"
-    style={{
-      animation: "fadeSlide 2s ease-in-out infinite", // Updated animation
-      writingMode: "vertical-rl",
-      textOrientation: "upright",
-      letterSpacing: "0",
-      lineHeight: "1",
-      userSelect: "none",
-      cursor: "default",
-    }}
-  >
-    {isBottom ? "Top" : "Scroll"}
-  </span>
+<span
+  className="scroll-text text-white text-sm mb-2"
+  style={{
+    animation: "fadeSlide 2s ease-in-out infinite",
+    writingMode: "vertical-lr", // Align text vertically from bottom to top
+    transform: "rotate(180deg)", // Flip the orientation for the desired flow
+    letterSpacing: "0",
+    lineHeight: "1",
+    userSelect: "none",
+    cursor: "default",
+  }}
+>
+  {isBottom ? "Top" : "Scroll"}
+</span>
+
+
 
   <button
     onClick={handleScrollToNext}
@@ -135,6 +143,8 @@ const HeroSection: React.FC = () => {
     `}
   </style>
 </div>
+
+
 
     </>
   );

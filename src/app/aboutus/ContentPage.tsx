@@ -55,20 +55,20 @@ const handleScrollToNext = () => {
       </div>
         {/* Scroll Button */}
       <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
-  <span
-    className="scroll-text text-white text-sm mb-2"
-    style={{
-      animation: "fadeSlide 2s ease-in-out infinite", // Updated animation
-      writingMode: "vertical-rl",
-      textOrientation: "upright",
-      letterSpacing: "0",
-      lineHeight: "1",
-      userSelect: "none",
-      cursor: "default",
-    }}
-  >
-    {isBottom ? "Top" : "Scroll"}
-  </span>
+<span
+  className="scroll-text text-white text-sm mb-2"
+  style={{
+    animation: "fadeSlide 2s ease-in-out infinite",
+    writingMode: "vertical-lr", // Align text vertically from bottom to top
+    transform: "rotate(180deg)", // Flip the orientation for the desired flow
+    letterSpacing: "0",
+    lineHeight: "1",
+    userSelect: "none",
+    cursor: "default",
+  }}
+>
+  {isBottom ? "Top" : "Scroll"}
+</span>
 
   <button
     onClick={handleScrollToNext}
