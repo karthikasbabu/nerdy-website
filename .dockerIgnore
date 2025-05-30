@@ -1,0 +1,41 @@
+# Node modules (we install fresh in Docker)
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Logs
+logs
+*.log
+*.log.*
+
+# Next.js build output (will be generated in container)
+.next
+
+# Environment files (copy selectively via Dockerfile)
+.env
+.env.local
+.env.development
+.env.production
+
+# Git files
+.git
+.gitignore
+
+# IDE/editor config
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files (ignore own dockerignore & docker-compose override files)
+.dockerignore
+docker-compose.override.yml
+
+# Test output
+coverage

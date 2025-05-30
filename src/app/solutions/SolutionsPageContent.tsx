@@ -56,7 +56,7 @@ const SolutionPage: React.FC = () => {
             Talk to Us
           </button>
       </div>
-      <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
+      {/* <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
   <span
   className="scroll-text text-white text-sm mb-2"
   style={{
@@ -113,7 +113,7 @@ const SolutionPage: React.FC = () => {
       }
     `}
   </style>
-</div>
+</div> */}
 
     </section>
   );
