@@ -48,7 +48,7 @@ const OurStory: React.FC = () => {
                 <Image src={missionImage} alt="Our Mission" className="card-image" />
                 <h3 className="card-heading">Our Mission</h3>
                 <p className="card-description">
-                  To empower our client&apos;s success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
+                  To empower our client's success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
                 </p>
               </div>
             </SwiperSlide>
@@ -95,7 +95,7 @@ const OurStory: React.FC = () => {
                   <Image src={missionImage} alt="Our Mission" className="card-image" />
                   <h3 className="card-heading">Our Mission</h3>
                   <p className="card-description">
-                    To empower our client&apos;s success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
+                    To empower our client's success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
                   </p>
                 </div>
                 <div className="card" style={{ width: "50%" }}>
