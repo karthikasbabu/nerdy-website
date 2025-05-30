@@ -22,7 +22,7 @@ export default function Locations() {
           <div className="flex flex-col items-center text-center md:flex-row md:items-start md:text-left gap-3">
             <MapPin className="w-4 md:w-5 h-4 md:h-5 mt-1" />
             <div>
-              <p>Level 2, Neucleus Mall</p>
+              <p>Level 2, ABAD Neucleus</p>
               <p>Maradu, Cochin</p>
             </div>
           </div>

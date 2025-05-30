@@ -1,6 +1,6 @@
 import React from "react";
 import styles from '../styles/Footer.module.css';
- 
+import Image from "next/image";
 import logo from "@/images/nerdyblack.png";
 import '../styles/globals.css';
 import { FaLinkedinIn } from "react-icons/fa";
@@ -11,8 +11,8 @@ return (
 <div className={styles.container}>
 {/* Logo Section */}
 <div className={styles.logoSection}>
-<img
-src={logo.src}
+<Image
+src={logo}
 alt="NERDIENCE Logo"
 className={styles.logo}
 />
@@ -35,14 +35,14 @@ businesses to grow fearlessly.
 <h3>Contact Info</h3>
 <p><a href="tel:+917736774080">+91 7736774080</a></p>
 <p><a href="mailto:info@nerdience.com">info@nerdience.com</a></p>
-<p>
+{/* <p>
 <a
 href="https://www.google.com/maps?q=ABAD+Nucleus+Mall,+682304,+Cochin,+Kerala,+India"
 target="_blank"
 >
 ABAD Nucleus Mall, 682304,<br /> Cochin, Kerala, India
 </a>
-</p>
+</p> */}
 </div>
  
 {/* Second Contact Info */}

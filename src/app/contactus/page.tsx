@@ -1,3 +1,4 @@
+import React, { Suspense } from 'react';
 import Contact from "./Contact"; // Should point to /app/contactus/Contact.tsx
 import Locations from "./Locations"; // Should point to /app/contactus/Locations.tsx
 import Footer from "../Footer"; // Should point to /app/Footer.tsx
@@ -12,7 +13,9 @@ export default function ContactPage() {
       
      <Navbar />
      <main>
+     <Suspense fallback={<div>Loading...</div>}>
       <Contact />
+    </Suspense>
       <Locations/>
       <GrowTogetherSection />
       </main>
