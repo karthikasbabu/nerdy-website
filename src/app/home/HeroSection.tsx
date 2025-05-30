@@ -38,7 +38,7 @@ const HeroSection: React.FC = () => {
     return () => window.removeEventListener("scroll", checkIfBottom);
   }, []);
 
-  const videoSource = "/videos/home_bg_video.mp4"; // Path relative to the public folder
+  const videoSource = "/videos/banner_4.mp4"; // Path relative to the public folder
 
   return (
     <>
@@ -70,12 +70,12 @@ const HeroSection: React.FC = () => {
         </div>
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/70"></div>
+        <div className="absolute inset-0 bg-black/0"></div>
 
         {/* Content */}
         <div className="relative z-10 text-center px-6">
-          <h1 className="hero-title">Innovating the Future Technology</h1>
-          <p className="hero-subtitle">“Next-Gen Solutions for a Connected World”</p>
+          <h1 className="hero-title">Connected Future, Powered by Innovation.</h1>
+          <p className="hero-subtitle">“Solving tomorrow’s challenges, today."</p>
           <button className="explore-button" onClick={handleExploreClick}>
             Explore Our Solutions
           </button>
@@ -83,7 +83,7 @@ const HeroSection: React.FC = () => {
       </section>
 
       {/* Scroll Button */}
-      <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
+      {/* <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
 <span
   className="scroll-text text-white text-sm mb-2"
   style={{
@@ -98,8 +98,6 @@ const HeroSection: React.FC = () => {
 >
   {isBottom ? "Top" : "Scroll"}
 </span>
-
-
 
   <button
     onClick={handleScrollToNext}
@@ -142,7 +140,7 @@ const HeroSection: React.FC = () => {
       }
     `}
   </style>
-</div>
+</div> */}
 
 
 
