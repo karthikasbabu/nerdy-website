@@ -16,7 +16,7 @@ const LifeAtNerdience: React.FC = () => {
           Life at Nerdience is driven by innovation, collaboration, and purpose.
           We foster a culture where creativity thrives, ideas are valued, and
           people feel empowered. With flexible work, continuous learning, and a
-          supportive team, it's a space to grow, build meaningful tech, and
+          supportive team, it&apos;s a space to grow, build meaningful tech, and
           enjoy the journey together.
         </p>
       </div>

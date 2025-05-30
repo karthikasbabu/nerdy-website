@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import PhoneInput from 'react-phone-input-2';
 import '../../styles/contact.css';
 import { useSearchParams } from "next/navigation";
-import '../Navbar';
 import { useRouter } from "next/navigation";
 
 // Define the type for form data and errors
@@ -26,12 +25,18 @@ type Errors = {
   message?: string;
 };
 
+declare global {
+  interface Window {
+    grecaptcha: any;
+  }
+}
+
 export default function Contact() {
   const router = useRouter();
   const [isBottom, setIsBottom] = useState(false);
 
   const searchParams = useSearchParams();
-  const defaultTab = searchParams.get("tab") || "connect"; // Default to "connect" if no query parameter
+  const defaultTab = searchParams.get("tab") || "connect";
   const [selectedTab, setSelectedTab] = useState(defaultTab);
 
   const [formData, setFormData] = useState<FormData>({
@@ -69,51 +74,72 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  if (validate()) {
-    const response = await fetch("/api/send-email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "contact", // Specify the type
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phone: formData.phone,
-        subject: formData.subject,
-        message: formData.message,
-      }),
-    });
+    if (validate()) {
+      try {
+        // Execute reCAPTCHA
+        const recaptchaToken = await window.grecaptcha.execute('YOUR_SITE_KEY', { action: 'submit' });
 
-    const result = await response.json();
-    if (response.ok) {
-      alert(result.message);
-    } else {
-      alert(`Error: ${result.message}`);
+        // Send form data along with the reCAPTCHA token
+        const response = await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'contact',
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            phone: formData.phone,
+            subject: formData.subject,
+            message: formData.message,
+            recaptchaToken,
+          }),
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert(result.message);
+        } else {
+          alert(`Error: ${result.message}`);
+        }
+      } catch (error) {
+        console.error('reCAPTCHA failed', error);
+        alert('reCAPTCHA validation failed. Please try again.');
+      }
     }
-  }
-};
-
-
+  };
 
   const handleScrollToNext = () => {
     if (isBottom) {
-      window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      window.scrollBy({ top: window.innerHeight, behavior: "smooth" }); // Scroll to next section
+      window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
     }
   };
 
   useEffect(() => {
     const checkIfBottom = () => {
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10); // Adjust threshold as needed
+      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10);
     };
 
     window.addEventListener("scroll", checkIfBottom);
     return () => window.removeEventListener("scroll", checkIfBottom);
+  }, []);
+
+  useEffect(() => {
+    // Load reCAPTCHA script
+    const script = document.createElement('script');
+    script.src = `https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY`;
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
   }, []);
 
   return (
@@ -123,7 +149,7 @@ export default function Contact() {
           <h1 className="contact-heading">
             {selectedTab === 'connect' ? (
               <>
-                "Let’s Build <br /> Something <br /> Brilliant Together"
+                "Let&apos;s Build <br /> Something <br /> Brilliant Together"
               </>
             ) : (
               <>
@@ -146,7 +172,7 @@ export default function Contact() {
                 onClick={() => handleTabChange('connect')}
                 className={`contact-tab ${selectedTab === 'connect' ? 'active' : ''}`}
               >
-                Let’s Connect Here
+                Let&apos;s Connect Here
               </button>
               <button
                 type="button"
@@ -254,19 +280,19 @@ export default function Contact() {
       {/* Scroll Button */}
       <div className="fixed right-4 top-4/5 transform -translate-y-1/2 z-50 flex flex-col items-center">
         <span
-          className="scroll-text text-white text-sm mb-2"
-          style={{
-            animation: "fadeSlide 2s ease-in-out infinite",
-            writingMode: "vertical-rl",
-            textOrientation: "upright",
-            letterSpacing: "0",
-            lineHeight: "1",
-            userSelect: "none",
-            cursor: "default",
-          }}
-        >
-          {isBottom ? "Top" : "Scroll"}
-        </span>
+  className="scroll-text text-white text-sm mb-2"
+  style={{
+    animation: "fadeSlide 2s ease-in-out infinite",
+    writingMode: "vertical-lr", // Align text vertically from bottom to top
+    transform: "rotate(180deg)", // Flip the orientation for the desired flow
+    letterSpacing: "0",
+    lineHeight: "1",
+    userSelect: "none",
+    cursor: "default",
+  }}
+>
+  {isBottom ? "Top" : "Scroll"}
+</span>
 
         <button
           onClick={handleScrollToNext}

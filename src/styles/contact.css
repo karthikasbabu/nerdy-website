@@ -130,6 +130,16 @@
  
   cursor: pointer;
 }
+.grecaptcha-badge {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 9999;
+}
+
 
 
 /* 1. Make container stack vertically on small screens */
