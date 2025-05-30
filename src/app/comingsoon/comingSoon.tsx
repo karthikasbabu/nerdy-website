@@ -1,17 +1,18 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import styles from "../../styles/comingSoon.module.css";
 import logo from "@/images/nerdwhite.png";
 import maintenance from "@/images/maintanence.png";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 const LaunchingSoonPage = () => {
-  const launchDate = new Date("2025-06-01T00:00:00");
+  const launchDate = React.useMemo(() => new Date("2025-06-01T00:00:00"), []);
 
-  const calculateTimeLeft = () => {
+  const calculateTimeLeft = useCallback(() => {
     const now = new Date();
     const difference = launchDate.getTime() - now.getTime();
-
+  
     if (difference <= 0) {
       return {
         days: 0,
@@ -20,14 +21,14 @@ const LaunchingSoonPage = () => {
         seconds: 0,
       };
     }
-
+  
     return {
       days: Math.floor(difference / (1000 * 60 * 60 * 24)),
       hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
       minutes: Math.floor((difference / 1000 / 60) % 60),
       seconds: Math.floor((difference / 1000) % 60),
     };
-  };
+  }, [launchDate]);
 
   const [timeLeft, setTimeLeft] = useState(null);
   const [userEmail, setUserEmail] = useState("");
@@ -74,7 +75,7 @@ const LaunchingSoonPage = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [calculateTimeLeft]);
 
   return (
     <section
@@ -88,7 +89,7 @@ const LaunchingSoonPage = () => {
           </a>
         </div>
         <div className={styles["logo-wrapper"]}>
-          <img src={logo.src} alt="NERDIENCE Logo" className={styles.logo} />
+          <Image src={logo} alt="NERDIENCE Logo" className={styles.logo} />
         </div>
       </header>
 
@@ -105,7 +106,7 @@ const LaunchingSoonPage = () => {
         )}
         <div className={styles.description}>
           <p className={styles.tagline}>Innovating the Future Technology</p>
-          <p className={styles.subtext}>"Next-Gen Solutions for a Connected World"</p>
+          <p className={styles.subtext}>&quot;Next-Gen Solutions for a Connected World&quot;</p>
         </div>
         <button className={styles.waitbutton}>Wait for it</button>
 
@@ -136,10 +137,9 @@ const LaunchingSoonPage = () => {
           )}
         </div>
 
-
         <footer className={styles.footer}>
           <div className={styles["logo-wrapper2"]}>
-            <img src={logo.src} alt="NERDIENCE Logo" className={styles.logo} />
+            <Image src={logo} alt="NERDIENCE Logo" className={styles.logo} />
           </div>
 
           <a href="mailto:info@nerdience.com" className={styles.footerItem}>
