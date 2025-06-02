@@ -211,9 +211,7 @@ input, select {
   grid-template-columns: repeat(3, 1fr);
 }
 
-.joinpage{
-  margin-bottom: 24rem;
-}
+
 @keyframes bounceSmooth {
   0%, 100% {
     transform: translateY(0);
@@ -348,7 +346,7 @@ input, select {
   .card {
     width: 90%; /* Reduce card width to fit within smaller screens */
     margin: 0 auto; /* Center cards in view */
-    padding: 1rem;
+    
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     font-size: 24px;
   }
@@ -430,7 +428,7 @@ input, select {
   .card {
     width: 90%; /* Reduce card width to fit within smaller screens */
     margin: 0 auto; /* Center cards in view */
-    padding: 1rem;
+   
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
@@ -451,7 +449,7 @@ input, select {
 
   .navigation-title {
     font-size: 1.5rem; /* Slightly smaller titles */
-    margin: 0.5rem 0;
+    
   }
 
   .grid-cols-3 {

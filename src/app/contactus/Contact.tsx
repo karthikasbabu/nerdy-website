@@ -1,13 +1,11 @@
-'use client';
-import 'react-phone-input-2/lib/style.css';
-import React, { useEffect, useState } from "react";
-import PhoneInput from 'react-phone-input-2';
-import '../../styles/contact.css';
-import { useSearchParams } from "next/navigation";
-import '../Navbar';
+"use client";
 import { useRouter } from "next/navigation";
+import "react-phone-input-2/lib/style.css";
+import React, { useEffect, useState } from "react";
+import PhoneInput from "react-phone-input-2";
+import "../../styles/contact.css";
+import { useSearchParams } from "next/navigation";
 
-// Define the type for form data and errors
 type FormData = {
   firstName: string;
   lastName: string;
@@ -27,33 +25,36 @@ type Errors = {
 };
 
 export default function Contact() {
-  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [selectedTab, setSelectedTab] = useState(searchParams.get("tab") || "connect");
+    const router = useRouter();
   const [isBottom, setIsBottom] = useState(false);
 
-  const searchParams = useSearchParams();
-  const defaultTab = searchParams.get("tab") || "connect"; // Default to "connect" if no query parameter
-  const [selectedTab, setSelectedTab] = useState(defaultTab);
-
   const [formData, setFormData] = useState<FormData>({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
   });
 
   const [errors, setErrors] = useState<Errors>({});
 
+  useEffect(() => {
+    const tab = searchParams.get("tab") || "connect";
+    setSelectedTab(tab);
+  }, [searchParams]);
+
   const handleTabChange = (tab: string) => {
     setSelectedTab(tab);
     setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: '',
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: "",
     });
     setErrors({});
   };
@@ -196,38 +197,43 @@ export default function Contact() {
               </div>
               <div className="field-group">
                 <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
-                <PhoneInput
-                  country={'in'}
-                  value={formData.phone}
-                  onChange={(value) => setFormData({ ...formData, phone: value })}
-                  inputStyle={{
-                    width: '100%',
-                    height: '48px',
-                    borderRadius: '6px',
-                    border: '1px solid #000',
-                    backgroundColor: 'inherit', // Match the background color of the section
-                    color: '#444', // Text color
-                    paddingLeft: '48px',
-                  }}
-                  buttonStyle={{
-                    borderRadius: '6px 0 0 6px', // Match border radius
-                    border: '1px solid #000', // Match border color
-                    backgroundColor: 'inherit', // Match the background color of the section
-                  }}
-                />
+                <div className="phone-container">
+  <PhoneInput
+  country={'in'}
+  value={formData.phone}
+  onChange={(value) => setFormData({ ...formData, phone: value })}
+  inputStyle={{
+    width: '100%',
+    height: '48px',
+    borderRadius: '6px',
+    border: '1px solid #000',
+    backgroundColor: 'inherit', // Yellow background
+    color: '#444',
+    paddingLeft: '48px',
+  }}
+  buttonStyle={{
+    borderRadius: '6px 0 0 6px',
+    border: '1px solid #000',
+    backgroundColor: 'inherit', // Match yellow color
+  }}
+/>
+
+</div>
+
 
                 {errors.phone && <p className="error">{errors.phone}</p>}
               </div>
-              <div className="field-group full-width">
-                <label>Subject*</label>
-                <input
-                  type="text"
-                  placeholder="Enter subject"
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                />
-                {errors.subject && <p className="error">{errors.subject}</p>}
-              </div>
+              <div className="field-group full-width subject-field">
+  <label>Subject*</label>
+  <input
+    type="text"
+    placeholder="Enter subject"
+    value={formData.subject}
+    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+  />
+  {errors.subject && <p className="error">{errors.subject}</p>}
+</div>
+
               <div className="field-group full-width">
                 <label>
                   {selectedTab === 'connect' ? "What’s on your mind?*" : "Your Doubts*"}

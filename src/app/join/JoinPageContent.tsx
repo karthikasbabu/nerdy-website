@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from "react";
-import '../../styles/globals.css';
+
 import joinbg from "@/images/join.png"; // Replace with your image path
 
 
