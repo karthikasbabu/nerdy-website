@@ -26,8 +26,13 @@ type Errors = {
 
 export default function Contact() {
   const searchParams = useSearchParams();
-  const [selectedTab, setSelectedTab] = useState(searchParams.get("tab") || "connect");
-    const router = useRouter();
+  const router = useRouter();
+
+  // Instead of useState, derive selectedTab directly from URL param on each render
+  const tabFromUrl = searchParams.get("tab") || "connect";
+
+  // Use local state only for form data & errors
+  const [selectedTab, setSelectedTab] = useState(tabFromUrl);
   const [isBottom, setIsBottom] = useState(false);
 
   const [formData, setFormData] = useState<FormData>({
@@ -41,22 +46,25 @@ export default function Contact() {
 
   const [errors, setErrors] = useState<Errors>({});
 
+  // Sync selectedTab state with URL param whenever it changes
   useEffect(() => {
-    const tab = searchParams.get("tab") || "connect";
-    setSelectedTab(tab);
-  }, [searchParams]);
+    if (tabFromUrl !== selectedTab) {
+      setSelectedTab(tabFromUrl);
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+      setErrors({});
+    }
+  }, [tabFromUrl, selectedTab]);
 
-  const handleTabChange = (tab: string) => {
-    setSelectedTab(tab);
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
-    setErrors({});
+    const handleTabChange = (tab: string) => {
+    // No shallow routing here, just push to URL with tab param
+    router.push(`/contactus?tab=${tab}`);
   };
 
   const validate = () => {
@@ -146,21 +154,21 @@ export default function Contact() {
         <div className="contact-container">
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="contact-tabs">
-              <button
-                type="button"
-                onClick={() => handleTabChange('connect')}
-                className={`contact-tab ${selectedTab === 'connect' ? 'active' : ''}`}
-              >
-                Let’s Connect Here
-              </button>
-              <button
-                type="button"
-                onClick={() => handleTabChange('enquiry')}
-                className={`contact-tab ${selectedTab === 'enquiry' ? 'active' : ''}`}
-              >
-                General Enquiry
-              </button>
-            </div>
+        <button
+          type="button"
+          onClick={() => handleTabChange("connect")}
+          className={`contact-tab ${selectedTab === "connect" ? "active" : ""}`}
+        >
+          Let’s Connect Here
+        </button>
+        <button
+          type="button"
+          onClick={() => handleTabChange("enquiry")}
+          className={`contact-tab ${selectedTab === "enquiry" ? "active" : ""}`}
+        >
+          General Enquiry
+        </button>
+      </div>
 
             {/* Inputs */}
             <div className="contact-fields">
@@ -196,33 +204,41 @@ export default function Contact() {
                 {errors.email && <p className="error">{errors.email}</p>}
               </div>
               <div className="field-group">
-                <label style={{ display: 'block', marginBottom: '8px', marginTop: '8px' }}>Phone*</label>
-                <div className="phone-container">
-  <PhoneInput
-  country={'in'}
-  value={formData.phone}
-  onChange={(value) => setFormData({ ...formData, phone: value })}
-  inputStyle={{
-    width: '100%',
-    height: '48px',
-    borderRadius: '6px',
-    border: '1px solid #000',
-    backgroundColor: 'inherit', // Yellow background
-    color: '#444',
-    paddingLeft: '48px',
-  }}
-  buttonStyle={{
-    borderRadius: '6px 0 0 6px',
-    border: '1px solid #000',
-    backgroundColor: 'inherit', // Match yellow color
-  }}
-/>
-
+  <label
+    style={{
+      display: "block",
+      marginBottom: "10px", // Increased to add more gap
+      marginTop: "-1px",
+      paddingBottom: "7px",
+    }}
+  >
+    Phone*
+  </label>
+  <div className="phone-container">
+    <PhoneInput
+      country={"in"}
+      value={formData.phone}
+      onChange={(value) => setFormData({ ...formData, phone: value })}
+      inputStyle={{
+        width: "100%",
+        height: "49.2px",
+        borderRadius: "6px",
+        border: "1px solid #000",
+        backgroundColor: "inherit",
+        color: "#444",
+        paddingLeft: "48px",
+      }}
+      buttonStyle={{
+        borderRadius: "6px 0 0 6px",
+        border: "0px solid #000",
+        backgroundColor: "inherit",
+      }}
+      containerClass="custom-phone-input"
+    />
+  </div>
+  {errors.phone && <p className="error">{errors.phone}</p>}
 </div>
 
-
-                {errors.phone && <p className="error">{errors.phone}</p>}
-              </div>
               <div className="field-group full-width subject-field">
   <label>Subject*</label>
   <input
