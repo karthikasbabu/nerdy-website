@@ -1,10 +1,9 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { useRouter } from "next/router";
 import Link from "next/link";
-import '../styles/navbar.css';
+import { useRouter } from "next/navigation";
+import "../styles/navbar.css";
 import logo from "@/images/nerdwhite.png";
 
 interface NavbarProps {
@@ -13,19 +12,13 @@ interface NavbarProps {
 
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currentPath, setCurrentPath] = useState("");
-
-  useEffect(() => {
-    // Access router only on the client
-    if (typeof window !== "undefined") {
-      const { pathname } = window.location;
-      setCurrentPath(pathname);
-    }
-  }, []);
+  const router = useRouter();
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
-  const isActive = (path: string) => currentPath === path;
+  const navigateToEnquiry = () => {
+    router.push("/contactus?tab=enquiry");
+  };
 
   return (
     <>
@@ -33,17 +26,19 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <div className="navbar-container">
           {/* Logo */}
           <div className="logo-wrapper">
-            <Image src={logo} alt="NERDIENCE Logo" className="logo" />
+            <Link href="/" passHref>
+              <Image src={logo} alt="NERDIENCE Logo" className="logo" />
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="desktop-nav">
-            <Link href="/" className={`nav-link ${isActive("/") ? "active" : ""}`}>Home</Link>
-            <Link href="/aboutus" className={`nav-link ${isActive("/aboutus") ? "active" : ""}`}>About</Link>
-            <Link href="/solutions" className={`nav-link ${isActive("/solutions") ? "active" : ""}`}>Solutions</Link>
-            <Link href="/CaseStudies" className={`nav-link ${isActive("/CaseStudies") ? "active" : ""}`}>Case Studies</Link>
-            <Link href="/join" className={`nav-link ${isActive("/join") ? "active" : ""}`}>Join</Link>
-            <Link href="/contactus" className={`nav-link ${isActive("/contactus") ? "active" : ""}`}>Contact</Link>
+            <Link href="/" className="nav-link">Home</Link>
+            <Link href="/aboutus" className="nav-link">About</Link>
+            <Link href="/solutions" className="nav-link">Solutions</Link>
+            <Link href="/CaseStudies" className="nav-link">Case Studies</Link>
+            <Link href="/join" className="nav-link">Join</Link>
+            <Link href="/contactus" className="nav-link">Contact</Link>
           </nav>
 
           {/* Mobile Toggle Button */}
@@ -52,20 +47,20 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           </button>
 
           {/* Get in Touch Button */}
-          <Link href="/contactus?tab=enquiry">
-            <button className="get-in-touch-btn">Get in Touch</button>
-          </Link>
+          <button className="get-in-touch-btn" onClick={navigateToEnquiry}>
+            Get in Touch
+          </button>
         </div>
 
         {/* Mobile Navigation */}
         <nav className={`mobile-nav ${menuOpen ? "active" : ""}`}>
           <div className="mobile-nav-list">
-            <Link href="/" className={`mobile-nav-link ${isActive("/") ? "active" : ""}`}>Home</Link>
-            <Link href="/aboutus" className={`mobile-nav-link ${isActive("/aboutus") ? "active" : ""}`}>About</Link>
-            <Link href="/solutions" className={`mobile-nav-link ${isActive("/solutions") ? "active" : ""}`}>Solutions</Link>
-            <Link href="/CaseStudies" className={`mobile-nav-link ${isActive("/CaseStudies") ? "active" : ""}`}>Case Studies</Link>
-            <Link href="/join" className={`mobile-nav-link ${isActive("/join") ? "active" : ""}`}>Join</Link>
-            <Link href="/contactus" className={`mobile-nav-link ${isActive("/contactus") ? "active" : ""}`}>Contact</Link>
+            <Link href="/" className="mobile-nav-link">Home</Link>
+            <Link href="/aboutus" className="mobile-nav-link">About</Link>
+            <Link href="/solutions" className="mobile-nav-link">Solutions</Link>
+            <Link href="/CaseStudies" className="mobile-nav-link">Case Studies</Link>
+            <Link href="/join" className="mobile-nav-link">Join</Link>
+            <Link href="/contactus" className="mobile-nav-link">Contact</Link>
           </div>
         </nav>
       </header>

@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import '../../styles/globals.css';
 
@@ -88,9 +89,11 @@ const ProjectPlanCard: React.FC = () => {
 
 
 
+
+
   return (
     <div
-      className="flex flex-col items-center justify-center h-full"
+      className="flex flex-col items-center justify-center "
       style={{ backgroundColor: "#FFD400", padding: "20px" }}
     >
       {/* Conditionally render the headings only when there is no success message */}

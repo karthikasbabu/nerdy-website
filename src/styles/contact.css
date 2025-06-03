@@ -114,6 +114,14 @@
 .field-group.full-width {
   width: 100%;
 }
+.field-group.full-width.subject-field input {
+  width: 100%; /* Full width of the container */
+  max-width: 600px; /* Custom width */
+}
+
+.react-tel-input .flag-dropdown:hover {
+  background-color: inherit !important;/* Slightly darker yellow */
+}
 
 .error {
   color: #e53e3e;
