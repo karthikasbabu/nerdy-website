@@ -1,5 +1,8 @@
 # Node modules (we install fresh in Docker)
 node_modules
+.npm 
+.pnp
+.pnp.js
 npm-debug.log
 yarn-error.log
 
@@ -10,6 +13,8 @@ logs
 
 # Next.js build output (will be generated in container)
 .next
+out
+dist
 
 # Environment files (copy selectively via Dockerfile)
 .env
@@ -20,6 +25,8 @@ logs
 # Git files
 .git
 .gitignore
+Dockerfile
+.dockerignore
 
 # IDE/editor config
 .vscode
