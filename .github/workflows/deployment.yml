@@ -1,0 +1,53 @@
+name: simple pipeline
+
+on:
+  push:
+    branches: 
+        - develop
+
+jobs:
+  lintTest:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v2
+
+      - name: Install Dependencies
+        run: |
+          echo "Running and Installing Dependencies ..."
+          npm install
+
+      - name: Run Linting
+        run: |
+          echo "Running Linting tests .."
+          npm run lint
+        env:
+          CI: true
+
+  deploy: #onto the droplet 
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to VM
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            set -e
+
+            APP_DIR="/NI/nerdy-website"
+
+            if [ -d "$APP_DIR" ]; then
+              echo "🔄 Repo exists, pulling latest changes..."
+              cd "$APP_DIR"
+              git pull origin develop
+            else
+              exit 1
+            fi
+            
+            echo "🚀 Running deploy.sh..."
+            chmod +x ./deploy.sh
+            ./deploy.sh
+          EOF
