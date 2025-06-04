@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Set variables
-IMAGE_NAME="nerdy-app"
+IMAGE_NAME="nerdy-website"
 IMAGE_TAG="latest"
 DOCKERFILE_PATH="./Dockerfile"
 
