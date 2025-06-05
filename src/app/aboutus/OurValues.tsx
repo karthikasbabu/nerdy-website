@@ -5,34 +5,34 @@ import '@/styles/OurValues.css'; // import extracted styles
 
 const coreValues = [
   {
-    title: 'Integrity and Trust',
+    title: 'Integrity First',
     description:
-      'We are dedicated to understanding and exceeding client expectations, prioritizing exceptional service delivery and achieving maximum client satisfaction in every endeavor.',
+      'We uphold honesty, transparency, and accountability in everything we do building lasting relationships rooted in trust and respect.',
   },
   {
-    title: 'Client-Centric Excellence',
+    title: 'Relentless Excellence',
     description:
-      'We are dedicated to understanding and exceeding client expectations, prioritizing exceptional service delivery and achieving maximum client satisfaction in every endeavor.',
+      'We hold ourselves to the highest standards, constantly refining our processes and outcomes to deliver best-in-class performance.',
   },
   {
-    title: 'Industry Leadership',
+    title: 'Client Obsession',
     description:
-      'We strive to be innovators and trendsetters, setting high standards and pioneering advancements within our field for the benefit of our peers and the broader industry.',
+      'Our clients success is our success. We go beyond expectations to deliver solutions that solve real business challenges and create measurable value.',
   },
   {
-    title: 'Commitment to Excellence',
+    title: 'Empowered Teams',
     description:
-      'We are driven by a relentless pursuit of continuous improvement and innovation, aiming for the highest standards of quality and performance in every aspect of our work.',
+      'We foster a collaborative, inclusive culture where every individual is encouraged to lead, contribute, and grow without rigid hierarchies.',
+  },
+  {
+    title: 'Innovation with Purpose',
+    description:
+      'We embrace change and pursue cutting-edge technologies not for novelty, but to create meaningful, impactful outcomes for our clients and communities.',
   },
   {
     title: 'Mutual Respect',
     description:
-      'We foster an environment of mutual respect and trust, treating all individuals with dignity and ensuring professional and considerate interactions at all levels.',
-  },
-  {
-    title: 'Empowered Team',
-    description:
-      'We recognize that our people are our most valuable asset. We are committed to supporting our colleagues, fostering a collaborative and inclusive culture, and empowering individuals to contribute their best without rigid hierarchical barriers.',
+      'We believe in the power of diversity and empathy - creating a workplace where ideas thrive, and every voice is heard.',
   },
 ];
 

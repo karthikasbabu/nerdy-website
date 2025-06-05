@@ -66,17 +66,55 @@ export default function Contact() {
     // No shallow routing here, just push to URL with tab param
     router.push(`/contactus?tab=${tab}`);
   };
+  
 
-  const validate = () => {
-    const newErrors: Errors = {};
-    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
-    if (!formData.email.trim()) newErrors.email = 'Email is required';
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
-    if (!formData.subject.trim()) newErrors.subject = 'Subject is required';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+ const validate = () => {
+  const newErrors: Errors = {};
+
+  // Validate first name
+  if (!formData.firstName.trim()) {
+    newErrors.firstName = 'First name is required';
+  } else if (!/^[a-zA-Z]+$/.test(formData.firstName)) {
+    newErrors.firstName = 'First name must contain only letters';
+  }
+
+  // Validate last name
+  if (formData.lastName && !/^[a-zA-Z]+$/.test(formData.lastName)) {
+    newErrors.lastName = 'Last name must contain only letters';
+  }
+
+  // Validate email
+  if (!formData.email.trim()) {
+    newErrors.email = 'Email is required';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    newErrors.email = 'Enter a valid email address';
+  }
+
+  // Validate phone
+  if (!formData.phone.trim()) {
+    newErrors.phone = 'Phone number is required';
+  } else if (!/^\+?[1-9]\d{1,14}$/.test(formData.phone)) {
+    newErrors.phone = 'Enter a valid phone number';
+  }
+
+  // Validate subject
+  if (!formData.subject.trim()) {
+    newErrors.subject = 'Subject is required';
+  } else if (formData.subject.length > 100) {
+    newErrors.subject = 'Subject cannot exceed 100 characters';
+  }
+
+  // Validate message
+  if (!formData.message.trim()) {
+    newErrors.message = 'Message is required';
+  } else if (formData.message.length > 500) {
+    newErrors.message = 'Message cannot exceed 500 characters';
+  }
+
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -207,7 +245,7 @@ export default function Contact() {
   <label
     style={{
       display: "block",
-      marginBottom: "10px", // Increased to add more gap
+      marginBottom: "10px",
       marginTop: "-1px",
       paddingBottom: "7px",
     }}
@@ -219,6 +257,12 @@ export default function Contact() {
       country={"in"}
       value={formData.phone}
       onChange={(value) => setFormData({ ...formData, phone: value })}
+      onBlur={() => {
+        // Validate phone number on blur
+        if (!/^\+?[1-9]\d{1,14}$/.test(formData.phone)) {
+          alert("Please enter a valid phone number.");
+        }
+      }}
       inputStyle={{
         width: "100%",
         height: "49.2px",
@@ -238,6 +282,7 @@ export default function Contact() {
   </div>
   {errors.phone && <p className="error">{errors.phone}</p>}
 </div>
+
 
               <div className="field-group full-width subject-field">
   <label>Subject*</label>
@@ -269,9 +314,13 @@ export default function Contact() {
 
             {/* Submit */}
             <div className="form-actions">
-              <button type="submit" className="submit-button">
-                {selectedTab === 'connect' ? 'Send your thought →' : 'Submit →'}
-              </button>
+              <button 
+  type="submit" 
+  className="submit-button" 
+  disabled={Object.keys(errors).length > 0}>
+  {selectedTab === 'connect' ? 'Send your thought →' : 'Submit →'}
+</button>
+
             </div>
           </form>
         </div>

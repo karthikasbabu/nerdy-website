@@ -13,7 +13,7 @@ const Roles = () => {
   ];
 
   return (
-     <div id="roles" className="container">
+     <div id="roles" className="container" key={location.pathname}>
       <h1 className="heading">Open Positions</h1>
       <div className="grid">
         {jobTitles.map((title, index) => (

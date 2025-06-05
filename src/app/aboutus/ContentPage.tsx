@@ -43,12 +43,12 @@ const handleScrollToNext = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6">
-        <h1 className="hero-title">
+        <h1 className="hero-title1">
         Who We Are
         </h1>
 
-        <p className="hero-subtitle">
-        “Driving innovation through intelligence, experience, and engineering.”        </p>
+        <p className="hero-subtitle1">
+        “We drive innovation through a powerful blend of intelligence, experience, and engineering.Our team leverages deep industry knowledge and cutting-edge technical expertise to deliver intelligent, engineered solutions that push boundaries and create real-world impact. We're committed to transforming challenges into opportunities, building on a foundation of proven experience and a relentless pursuit of excellence.”</p>
 
         <button className="explore-button" onClick={handleViewStoryClick}>
         Get to Know Us        </button>
