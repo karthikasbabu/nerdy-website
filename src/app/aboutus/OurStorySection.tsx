@@ -28,10 +28,10 @@ const OurStory: React.FC = () => {
       <div id="story" className="content-container">
         <h2 className="heading">Our Story</h2>
         <p className="description">
-          Nerdience is a future-forward IT solutions company that bridges intelligence with innovation. From startups to enterprises, we help organizations transform digitally through cutting-edge technologies, seamless cloud solutions, AI-driven insights, and product engineering.
+          Nerdience is a future-forward IT solutions company that bridges intelligence with innovation. We empower organizations, from startups to large enterprises, to achieve digital transformation. We do this by leveraging cutting-edge technologies, seamless cloud solutions, AI-driven insights, and expert product engineering.
         </p>
         <p className="description">
-          Founded by passionate technologists, Nerdience is driven by one mission — to turn complex challenges into scalable, elegant solutions. With a global presence and a commitment to quality, we’re proud to be the tech force behind some of tomorrow’s most impactful platforms.
+          Founded by passionate technologists right here in Kerala, India, Nerdience is driven by one core mission: to turn complex challenges into scalable, elegant solutions. With a growing global presence and an unwavering commitment to quality, we're proud to be the tech force behind some of tomorrow's most impactful platforms.
         </p>
 
         {isMobile ? (
@@ -70,12 +70,12 @@ const OurStory: React.FC = () => {
                 <div className="horizontal-card-content">
                   <h3 className="card-heading">Our Values</h3>
                   <ul className="card-list two-columns">
-                    <li>Integrity and Trust</li>
-                    <li>Client-Centric Excellence</li>
-                    <li>Industry Leadership</li>
-                    <li>Commitment to Excellence</li>
+                    <li>Integrity First</li>
+                    <li>Relentless Excellence</li>
+                    <li>Client Obsession</li>
+                    <li>Empowered Teams</li>
+                    <li>Innovation with Purpose</li>
                     <li>Mutual Respect</li>
-                    <li>Empowered Team</li>
                   </ul>
                 </div>
               </div>
@@ -115,12 +115,12 @@ const OurStory: React.FC = () => {
                 <div className="horizontal-card-content">
                   <h3 className="card-heading">Our Values</h3>
                   <ul className="card-list two-columns">
-                    <li>Integrity and Trust</li>
-                    <li>Client-Centric Excellence</li>
-                    <li>Industry Leadership</li>
-                    <li>Commitment to Excellence</li>
+                    <li>Integrity First</li>
+                    <li>Relentless Excellence</li>
+                    <li>Client Obsession</li>
+                    <li>Empowered Teams</li>
+                    <li>Innovation with Purpose</li>
                     <li>Mutual Respect</li>
-                    <li>Empowered Team</li>
                   </ul>
                 </div>
               </div>

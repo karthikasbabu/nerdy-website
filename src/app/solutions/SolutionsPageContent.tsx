@@ -45,11 +45,11 @@ const SolutionPage: React.FC = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-6">
         <h1 className="hero-title">
-          Smart Solutions, Real Results.
+          Your Vision. Our Smart Solutions. Tangible Results.
         </h1>
 
-        <p className="hero-subtitle">
-          From startups to enterprises, we design, develop, and deliver<br></br>end-to-end tech solutions tailored to business goals.
+        <p className="hero-subtitle2">
+          Partner with us to transform your business. We design, develop, and deliver custom, end-to-end tech solutions specifically crafted to meet the diverse needs of startups and enterprises, turning your strategic goals into reality.
         </p>
 
         <button className="explore-button" onClick={handleContactClick}>

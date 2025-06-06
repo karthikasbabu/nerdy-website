@@ -76,7 +76,7 @@ const HeroSection: React.FC = () => {
         <div className="relative z-10 text-center px-6">
           <h1 className="hero-title">Connected Future, Powered by Innovation.</h1>
           <p className="hero-subtitle">“Solving tomorrow’s challenges, today.“</p>
-          <button className="explore-button" onClick={handleExploreClick}>
+          <button className="explore-button1" onClick={handleExploreClick}>
             Explore Our Solutions
           </button>
         </div>

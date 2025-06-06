@@ -19,12 +19,12 @@ const DesignHeroSection = () => {
     >
       <div className="max-w-4xl mx-auto text-center">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-6 flex flex-wrap justify-center gap-x-4">
-          <span className="animated-text">DESIGN</span>
-          <span className="animated-text">DEVELOP</span>
-          <span className="animated-text">DELIVER</span>
+          <span className="animated-text">WE DESIGN,</span>
+          <span className="animated-text">WE DEVELOP,</span>
+          <span className="animated-text">WE DELIVER</span>
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8 md:mb-10 px-4 sm:px-6">
-          From Vision to Reality is a concise and engaging phrase that highlights the transformation from an idea to a finished product.
+          Transform your ideas into tangible success. From initial concept to final deployment, we're with you every step of the way.
         </p>
         <button
           className="inline-flex items-center px-6 sm:px-8 md:px-10 py-2 border border-white rounded-full text-white font-medium hover:bg-yellow-400 hover:text-black transition"

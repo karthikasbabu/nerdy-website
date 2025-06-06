@@ -2,7 +2,6 @@
 
 import React from "react";
 import Head from 'next/head';
-
 import '../styles/globals.css';
 import Footer from './Footer';
 import HeroSection from "./home/HeroSection";

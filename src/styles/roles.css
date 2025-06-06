@@ -34,7 +34,7 @@ body {
   padding-left: 16px;
 }
 
-.grid {
+#roles .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 30px;
@@ -42,7 +42,7 @@ body {
   padding: 0 1rem;
 }
 
-.card {
+#roles .card {
   background: linear-gradient(180deg, #FEFEFE 0%, #FFD400 100%);
   border-radius: 20px;
   padding: 32px 32px 42px 72px;
@@ -140,9 +140,9 @@ line-height: normal;
     font-size: 30px;
   }
 
-  .grid {
+  .container .grid {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 10px; /* Adjust row gap */
+    row-gap: 20px; /* Adjust row gap */
     column-gap: 1px; /* Reduced column gap between cards */
     padding: 0;
   }
@@ -175,7 +175,7 @@ line-height: normal;
     text-align: center; /* Center-align heading for smaller screens */
   }
 
-  .grid {
+  .container .grid {
     grid-template-columns: 1fr; /* Single-column layout for smaller screens */
     gap: 20px;
   }
@@ -212,7 +212,7 @@ line-height: normal;
     font-size: 16px;
   }
 
-  .grid {
+  .container .grid {
     gap: 15px;
   }
 

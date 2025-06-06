@@ -9,7 +9,7 @@
   z-index: 1000;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
-
+  
 }
 /* Navbar Container */
 .navbar-container {
@@ -77,16 +77,30 @@
 }
 /* Mobile Navigation */
 .mobile-nav {
-  display: none;
+  display: none; /* Initially hidden */
   flex-direction: column;
   align-items: center;
+  width: 100%;
   background-color: black;
   position: absolute;
   top: 100%;
-  width: 100%;
+  left: 0;
+  z-index: 999;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem 0;
-  animation: fadeIn 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+.mobile-nav.active {
+  display: flex; /* Only make visible when active */
+}
+
+.menu-toggle {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #ffd700;
+  cursor: pointer;
+  display: none;
 }
 
 .mobile-nav-list {
@@ -96,30 +110,17 @@
 }
 
 .mobile-nav-link {
-  color: white;
+  padding: 10px 20px;
   text-decoration: none;
-  font-size: 16px;
-  transition: color 0.3s ease;
+  color: white; /* Ensure links are visible against the black background */
+ 
 }
 
 .mobile-nav-link:hover {
   color: #ffd700;
 }
 
-/* Toggle Button */
-.menu-toggle {
-  display: none; /* Hidden by default */
-  background: none;
-  border: none;
-  color: #ffd700;
-  font-size: 24px;
-  cursor: pointer;
-}
 
-/* Show Menu on Active */
-.mobile-nav.active {
-  display: flex;
-}
 
 /* Transparent Navbar */
 /* Navbar with Transparent Background */
@@ -140,21 +141,140 @@
   transition: background-color 0.3s ease;
 }
 
-/* Highlight active link */
-.nav-link.active, 
+.nav-link.active,
 .mobile-nav-link.active {
-  color: #ffd700; /* Gold color for active link */
-  font-weight: bold; /* Optional: Make the active link bold */
+  color: #ffd700; /* Gold color */
+  font-weight: bold; /* Emphasize active tab */
   
 }
 
-.mobile-nav-link.active {
-  border-bottom: none; /* Optional: Skip underline for mobile */
+.nav-link {
+  position: relative; /* Position for the pseudo-element */
+  display: inline-block; /* Restrict underline to text width */
+  color: inherit; /* Keep the original color */
+  text-decoration: none; /* Remove the default underline */
+}
+
+.nav-link::after {
+  content: ""; /* Empty content for the underline */
+  position: absolute;
+  bottom: -2px; /* Adjust as needed to position the underline */
+  left: 50%; /* Start underline from the center */
+  width: 0; /* Initially hidden */
+  height: 1.5px; /* Thickness of the underline */
+  background-color: #ffd700; /* Gold color for the underline */
+  transition: all 0.4s ease-in-out; /* Smooth expansion effect */
+  transform: translateX(-50%); /* Center align the underline */
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Expand to match the text length */
+  left: 0; /* Start from the left edge of the text */
+  transform: translateX(0); /* Remove the center alignment */
+}
+
+
+
+@media (min-width: 1025px) and (max-width: 1500px){
+  .get-in-touch-btn{
+   
+    margin-right: auto;
+  }
+  .desktop-nav{
+    padding-left: 7rem;
+    display: flex !important; /* Ensure desktop navigation is visible */
+  }
+  .mobile-nav {
+    display: none !important; /* Ensure it remains hidden */
+  }
+
+  .menu-toggle {
+    display: none; /* Hide the toggle button */
+  }
+
 }
 
 
 /* Tablet and Small Desktop (800px - 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    
+  }
+
+  .logo {
+    width: 150px;
+    height: auto;
+    margin-top: -0.5rem;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+
+  .nav-link,
+  .mobile-nav-link {
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+  .mobile-nav-link {
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white; /* Ensure links are visible against the black background */
+ 
+}
+
+  .get-in-touch-btn {
+    display: none;
+  }
+
+  .mobile-nav-list {
+    gap: 0.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-toggle {
+    display: block;
+        align-self: center;
+        margin-left: auto;
+        color: #ffd700;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+  }
+
+  .mobile-nav {
+  display: none; /* Initially hidden */
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background-color: black;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 999;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.mobile-nav.active {
+  display: flex; /* Only make visible when active */
+}
+
+}
+
+@media (min-width: 577px) and (max-width: 767px) {
   .navbar-container {
     flex-wrap: wrap;
     justify-content: space-between;
@@ -217,11 +337,10 @@
   }
 
   .mobile-nav.active {
-    display: flex;
+    display: flex !important;
   }
+
 }
-
-
 
 
 

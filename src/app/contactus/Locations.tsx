@@ -2,15 +2,23 @@
 import React from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
-
 export default function Locations() {
   return (
     <section
-  className="px-4 md:px-[160px] py-[50px] md:py-[111px]"
-  style={{
-    background: "linear-gradient(180deg, #FEFEFE 0%, rgba(255, 212, 0, 0.60) 100%)",
-  }}
->
+      className="px-8 md:px-[200px] py-[50px] md:py-[111px] xl:px-[200px] xl:py-[150px]" // Adjust padding for larger screens
+      style={{
+        background: "linear-gradient(180deg, #FEFEFE 0%, rgba(255, 212, 0, 0.60) 100%)",
+      }}
+    >
+      <style jsx>{`
+        @media (min-width: 1800px) {
+          section {
+            padding-left: 400px;
+            padding-right: 400px;
+          }
+        }
+      `}</style>
+
       <h1 className="text-3xl md:text-5xl font-semibold mb-8 md:mb-12 text-center md:text-left">
         Our Locations
       </h1>

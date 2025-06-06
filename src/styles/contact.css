@@ -13,7 +13,8 @@
   display: flex;
   justify-content: space-between; /* Ensures text is on the left and form is on the right */
   align-items: flex-start; /* Aligns both sections at the top */
-  padding-right: 4rem;
+  padding-right: 5.8rem;
+  padding-left: 5rem;
   gap: 7rem; /* Space between left and right */
   overflow: hidden; 
   
@@ -54,6 +55,7 @@
   margin-bottom: 1.5rem;
   justify-content: center; /* Ensures tabs are centered */
   gap: 10px; /* Adds consistent spacing between tabs */
+   flex-wrap: wrap; /* Allow wrapping for smaller screens */
 }
 
 .contact-tab {
@@ -287,12 +289,17 @@
   
  }
   .contact-tabs {
-    flex-direction: column; /* Stack tabs vertically */
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center; /* Center buttons horizontally */
   }
 
   .contact-tab {
     font-size: 0.9rem;
     padding-bottom: 0.5rem;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+     width: 80%; 
   }
 }
 
@@ -354,5 +361,11 @@
     justify-self: center;
     width: auto; /* Allow the button to adapt to content size */
     padding: 1rem 2rem; /* Add padding for better clickability */
+  }
+}
+@media (min-width: 1800px){
+  .contact-container{
+    padding-left: 15rem;
+    padding-right: 10rem;
   }
 }
