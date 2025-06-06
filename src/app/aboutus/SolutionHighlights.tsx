@@ -24,7 +24,7 @@ const DesignHeroSection = () => {
           <span className="animated-text">WE DELIVER</span>
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8 md:mb-10 px-4 sm:px-6">
-          Transform your ideas into tangible success. From initial concept to final deployment, we're with you every step of the way.
+          Transform your ideas into tangible success. From initial concept to final deployment, we&apos;re with you every step of the way.
         </p>
         <button
           className="inline-flex items-center px-6 sm:px-8 md:px-10 py-2 border border-white rounded-full text-white font-medium hover:bg-yellow-400 hover:text-black transition"
