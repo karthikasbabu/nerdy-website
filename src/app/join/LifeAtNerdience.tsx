@@ -11,13 +11,12 @@ const LifeAtNerdience: React.FC = () => {
       {/* Text Section */}
       <div className="text-section">
         <h1>Life at Nerdience</h1>
-        <h2>A Place Where Tech Meets Trust</h2>
+        <h2>Cultivating Excellence Through Collaboration</h2>
         <p>
-          Life at Nerdience is driven by innovation, collaboration, and purpose.
-          We foster a culture where creativity thrives, ideas are valued, and
-          people feel empowered. With flexible work, continuous learning, and a
-          supportive team, it is a space to grow, build meaningful tech, and
-          enjoy the journey together.
+        Discover a career where your passion for technology meets a culture of genuine trust.
+        Life at Nerdience is defined by our commitment to innovation, collaboration, and a shared purpose.
+        We foster a dynamic environment where:<br></br>
+        
         </p>
       </div>
 

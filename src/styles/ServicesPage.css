@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 3rem;
   padding: 2rem;
-  font-family: Arial, sans-serif;
+  font-family: 'Poppins', sans-serif;
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 250px;
@@ -15,22 +15,19 @@
   justify-content: space-between;
   gap: 120px;
   padding-top: 159px;
+  flex-wrap: wrap;
 }
 
 .text-container {
   flex: 1;
-  padding-left: 0;
-  margin-right: 0;
-  margin-top: 0;
   position: relative;
 }
 
+
 .text-container h2 {
-  color: #0D0D0D;
-  font-family: Poppins, sans-serif;
-  font-size: 64px;
+  font-size: 44px;
   font-weight: 400;
-  line-height: 1.2;
+  color: #0D0D0D;
   margin-bottom: 47px;
 }
 
@@ -39,33 +36,53 @@
   padding: 0;
   margin: 0 0 1rem 0;
 }
+.second-text {
+  font-size: 24px;
+  color: #0D0D0D;
+  font-weight: lighter;
 
+}
+
+.second-text li {
+  width: 100% !important;
+  font-weight: lighter !important;
+  font-size: 20px !important;
+}
+
+.intro-text {
+  font-size: 24px;
+  color: #0D0D0D;
+  font-weight: lighter;
+
+}
+
+
+.detailed-text{
+  font-size: 20px;
+  color: #0D0D0D;
+}
 .text-container ul li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
-  color: #000;
-  font-family: Poppins;
   font-size: 24px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
-  position: relative;
-  border-bottom: 1px solid #e0e0e0; /* Thin line under each item */
-  padding-bottom: 0.5rem; /* Add some padding for spacing */
+  color: #000;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.5rem;
   width: 29rem;
-  
+  position: relative;
+  cursor: pointer;
 }
-.text-container ul li:hover {
-  color: #F2AE02;;
-}
+
+
 .text-container ul li .arrow {
   font-weight: bold;
   visibility: hidden;
   opacity: 0;
-  transition: visibility 0s, opacity 0.3s ease;
-  margin-right: 1rem;
+  transition: opacity 0.3s ease;
+  margin-left: 1rem;
 }
 
 .text-container ul li:hover .arrow {
@@ -73,34 +90,31 @@
   opacity: 1;
 }
 
-.text-container a {
-  display: inline-block;
-  text-decoration: none;
+.text-container a,
+.explore-link {
   color: #F2AE02;
-  font-family: Poppins, sans-serif;
   font-size: 16px;
-  font-style: normal;
   font-weight: 400;
-  line-height: 1.5; /* Ensure consistent line-height */
+  text-decoration: none;
   margin-top: 1rem;
-  position: relative; /* Required for ::after pseudo-element */
+  display: inline-block;
+  position: relative;
 }
 
 .text-container a::after {
-  content: ""; /* Creates the underline */
+  content: "";
   position: absolute;
   left: 0;
-   bottom: -2px; /* Aligns the underline directly at the bottom of the text */
-  width: 0; /* Initially hidden */
-  height: 2px; /* Thickness of the underline */
-  background-color: black; /* Color of the underline */
-  transition: width 0.3s ease-in-out; /* Smooth transition for the underline */
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background-color: black;
+  transition: width 0.3s ease-in-out;
 }
 
 .text-container a:hover::after {
-  width: 100%; /* Expands the underline on hover */
+  width: 100%;
 }
-
 
 .image-container {
   flex: 1;
@@ -117,262 +131,142 @@
   object-fit: cover;
 }
 
-.services-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-
-
+/* --- Nested Menu --- */
 .parent-item {
-  position: relative; /* make nested-list absolute relative to this */
+  position: relative;
 }
 
 .nested-list {
   list-style: none;
-  padding: 1rem; /* Equal padding on all sides */
-  margin: 0; /* Remove any external margin */
+  padding: 1rem;
+  margin: 0;
   position: absolute;
-  top: 0; /* Align to the top of the parent-item */
-  left: 100%; /* Move the list to the right of the parent-item */
-  display: none; /* Hidden by default */
-  background-color: white; /* Ensure visibility against the background */
-  border: 1px solid #e0e0e0; /* Add a subtle border */
-  border-radius: 8px; /* Round the edges */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a slight shadow */
-  z-index: 10; /* Ensure it appears above other elements */
-  
+  top: 0;
+  left: 100%;
+  display: none;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  width: max-content;
+  white-space: nowrap;
 }
 
-/* Show the nested-list when the parent-item is hovered */
 .parent-item:hover .nested-list {
   display: block;
 }
 
-
-/* Nested-list items */
-.parent-item .nested-list li {
-  padding: 0.5rem 1rem; /* Add vertical padding for equal spacing between items */
-  color: #000; /* Text color */
-  font-family: Poppins, sans-serif; /* Font family */
-  font-size: 16px; /* Font size */
-  
-  cursor: pointer; /* Pointer cursor for interactivity */
-  border-bottom: 1px solid #e0e0e0; /* Add a separator between items */
-  position: relative; /* Required for the arrow positioning */
+.nested-list li {
+  padding: 0.5rem 1rem;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  position: relative;
 }
 
 .nested-list li:last-child {
   border-bottom: none;
 }
 
-.services-page .nested-list li .arrow {
+.nested-list li:hover {
+  color: #F2AE02;
+}
+
+.nested-list li .arrow {
   visibility: hidden !important;
   opacity: 0 !important;
 }
 
-.services-page .nested-list li:hover .arrow {
+.nested-list li:hover .arrow {
   visibility: visible !important;
   opacity: 1 !important;
 }
 
-/* Hover effect for nested-list items */
-.nested-list li:hover {
-  color: #F2AE02; /* Highlight on hover */
-}
-
-/* Base state for the explore-link */
-.explore-link {
-  position: relative;
-  display: inline-block;
-  margin-top: 1rem;
-  color: #F2AE02;
-  font-family: Poppins, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  text-decoration: none;
-  transition: transform 0.3s ease, margin-top 0.3s ease;
-}
-
-/* Move the explore-link down when the parent-item is hovered */
-.parent-item:hover + .explore-link {
-  margin-top: 2rem; /* Adjust for desired movement */
-}
-
-/* Important: Ensure the text-container is positioned relative */
-.text-container {
-  position: relative;
-}
-
-/* Responsive fixes */
-
-/* Medium screens (tablets) */
-@media (min-width: 700px) and (max-width: 1024px){
-  .services-page {
-    padding: 3rem 1.5rem 3rem 1.5rem;
-  }
-
+/* --- Responsive --- */
+@media (max-width: 1024px) {
   .service-section {
-    flex-direction: column; /* Stack text and image vertically */
-    align-items: center; /* Center-align the elements */
+    flex-direction: column;
     gap: 2rem;
-    padding-top: 40px; /* Reduce top padding for a compact layout */
+    padding-top: 40px;
+    align-items: center;
   }
 
-  .text-container, .image-container {
-    width: 70%; /* Adjust container width */
-    max-width: 70%; /* Prevent overflow */
-    text-align: center; /* Center-align text */
+  .text-container,
+  .image-container {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
   }
 
   .image-container {
-    order: 2; /* Images below text */
+    order: 2;
+    justify-content: center;
   }
 
   .text-container {
-    order: 1; /* Text above images */
-  }
-
-  .image-container img {
-    width: 50%; /* Scale images */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 20px; /* Rounded corners */
+    order: 1;
   }
 
   .text-container h2 {
-    font-size: 22px; /* Reduce heading size */
-    font-weight: 400;
-    margin-bottom: 1rem; /* Add spacing below heading */
-  }
-
-  .text-container ul {
-    padding: 0;
-    margin: 0 auto; /* Center-align the list */
+    font-size: 32px;
+    margin-bottom: 1rem;
   }
 
   .text-container ul li {
-    font-size: 16px; /* Parent list item font size */
-    margin-bottom: 0.5rem;
-    width: auto; /* Flexible width */
-    position: relative; /* For hover effect */
+    font-size: 18px;
+    width: auto;
+    margin: 0.5rem auto;
   }
 
   .nested-list {
-    display: none; /* Initially hidden */
-    position: absolute; /* Positioned relative to parent */
-    left: 0;
-    top: 100%; /* Appear below parent item */
-    background-color: white; /* Optional: Add a background */
-    border: 1px solid #ddd; /* Optional: Add a border */
-    width: 100%; /* Match parent width */
-    z-index: 10; /* Ensure it appears above other elements */
-    font-size: 10px;
+    position: relative;
+    top: auto;
+    left: auto;
+    display: none;
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+    padding: 0.5rem;
   }
 
-  .text-container ul li:hover .nested-list {
-    display: block; /* Show on hover */
-    font-size: 10px !important;
+  .parent-item:hover .nested-list {
+    display: block;
   }
 
-.parent-item .nested-list li {
-    font-size: 12px ; /* Adjusted font size with priority */
-    text-align: center; /* Center-align text */
-     padding: 0.5rem 1rem;
-  }
-
-  .nested-list ul li:last-child {
-    border-bottom: none; /* Remove last item's border */
+  .nested-list li {
+    font-size: 14px;
+    padding: 0.5rem;
+    text-align: center;
   }
 
   .text-container a {
-    font-size: 14px; /* Reduce link font size */
-    display: inline-block;
-    margin-top: 1rem;
+    font-size: 14px;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
   }
 }
 
-/* Small screens (phones) */
 @media (max-width: 600px) {
-  .services-page {
-    padding: 1rem 1.5rem 3rem 1.5rem;
-  }
-
-  .service-section {
-    flex-direction: column; /* Stack text and image vertically */
-    align-items: center; /* Center-align the elements */
-    gap: 2rem;
-    padding-top: 40px; /* Reduce top padding for a compact layout */
-  }
-
-  .text-container, .image-container {
-    width: 70%; /* Adjust container width */
-    max-width: 70%; /* Prevent overflow */
-    text-align: center; /* Center-align text */
-  }
-
-  .image-container {
-    order: 2; /* Images below text */
-  }
-
-  .text-container {
-    order: 1; /* Text above images */
-  }
-
-  .image-container img {
-    width: 50%; /* Scale images */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 20px; /* Rounded corners */
-  }
-
   .text-container h2 {
-    font-size: 20px; /* Reduce heading size */
-    font-weight: 400;
-    margin-bottom: 1rem; /* Add spacing below heading */
-  }
-
-  .text-container ul {
-    padding: 0;
-    margin: 0 auto; /* Center-align the list */
+    font-size: 24px;
   }
 
   .text-container ul li {
-    font-size: 14px; /* Parent list item font size */
-    margin-bottom: 0.5rem;
-    width: auto; /* Flexible width */
-    position: relative; /* For hover effect */
+    font-size: 16px;
   }
 
-  .nested-list {
-    display: none; /* Initially hidden */
-    position: absolute; /* Positioned relative to parent */
-    left: 0;
-    top: 100%; /* Appear below parent item */
-    background-color: white; /* Optional: Add a background */
-    border: 1px solid #ddd; /* Optional: Add a border */
-    width: 100%; /* Match parent width */
-    z-index: 10; /* Ensure it appears above other elements */
-    font-size: 10px;
-  }
-
-  .text-container ul li:hover .nested-list {
-    display: block; /* Show on hover */
-    font-size: 10px !important;
-  }
-
-.parent-item .nested-list li {
-    font-size: 10px ; /* Adjusted font size with priority */
-    text-align: center; /* Center-align text */
-     padding: 0.5rem 1rem;
-  }
-
-  .nested-list ul li:last-child {
-    border-bottom: none; /* Remove last item's border */
+  .nested-list li {
+    font-size: 12px;
   }
 
   .text-container a {
-    font-size: 12px; /* Reduce link font size */
-    display: inline-block;
-    margin-top: 1rem;
+    font-size: 12px;
   }
 }
