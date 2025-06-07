@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Set variables
-IMAGE_NAME="nerdy-app"
+IMAGE_NAME="nerdy-website"
 IMAGE_TAG="latest"
 DOCKERFILE_PATH="./Dockerfile"
 
@@ -17,7 +17,7 @@ else
   exit 1
 fi
 
-# Optional: Run the Docker container
+# Run the Docker container
 echo "Running Docker container..."
 docker run -d -p 80:3000 "${IMAGE_NAME}:${IMAGE_TAG}"
 

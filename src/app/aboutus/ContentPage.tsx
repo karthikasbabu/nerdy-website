@@ -48,7 +48,7 @@ const handleScrollToNext = () => {
         </h1>
 
         <p className="hero-subtitle1">
-        “We drive innovation through a powerful blend of intelligence, experience, and engineering.Our team leverages deep industry knowledge and cutting-edge technical expertise to deliver intelligent, engineered solutions that push boundaries and create real-world impact. We're committed to transforming challenges into opportunities, building on a foundation of proven experience and a relentless pursuit of excellence.”</p>
+        “We drive innovation through a powerful blend of intelligence, experience, and engineering.Our team leverages deep industry knowledge and cutting-edge technical expertise to deliver intelligent, engineered solutions that push boundaries and create real-world impact. We&apos;re committed to transforming challenges into opportunities, building on a foundation of proven experience and a relentless pursuit of excellence.”</p>
 
         <button className="explore-button" onClick={handleViewStoryClick}>
         Get to Know Us        </button>

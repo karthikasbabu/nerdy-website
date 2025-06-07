@@ -6,10 +6,10 @@ import "../../styles/roles.css";
 const Roles = () => {
   
   const jobTitles = [
-    "UI/UX Designer",
-    "Frontend Developer",
-    "Backend Developer",
-    "Product Manager"
+    "Service Manager",
+    "Platform Engineer",
+    "Senior Solutions Architect",
+    "Senior SRE"
   ];
 
   return (
