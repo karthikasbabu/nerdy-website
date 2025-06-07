@@ -62,8 +62,6 @@ body {
 }
 
 
-
-
 .title {
   color: #0D0D0D;
   font-family: Poppins;
@@ -86,6 +84,7 @@ font-style: normal;
 font-weight: 400;
 line-height: normal;
 }
+
 
 .button {
   display: flex;
@@ -175,12 +174,12 @@ line-height: normal;
     text-align: center; /* Center-align heading for smaller screens */
   }
 
-  .container .grid {
+  #roles .grid {
     grid-template-columns: 1fr; /* Single-column layout for smaller screens */
     gap: 20px;
   }
 
-  .card {
+  #roles .card {
     padding: 20px 20px 30px 40px;
   }
 
@@ -212,11 +211,11 @@ line-height: normal;
     font-size: 16px;
   }
 
-  .container .grid {
+  #roles .grid {
     gap: 15px;
   }
 
-  .card {
+  #roles .card {
     padding: 16px;
   }
 
