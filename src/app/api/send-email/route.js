@@ -22,7 +22,7 @@ export async function POST(request) {
         status: 400,
       });
     }
-
+    if (type !== "projectPlan") {
     // CAPTCHA validation
     const secretKey = process.env.RECAPTCHA_SECRET_KEY; // Ensure this is set in your environment
     const verifyCaptchaResponse = await fetch(
@@ -44,6 +44,7 @@ export async function POST(request) {
         status: 400,
       });
     }
+  }
 
     // Configure nodemailer transporter
     const transporter = nodemailer.createTransport({
@@ -54,8 +55,8 @@ export async function POST(request) {
       },
     });
 
+    // Handle form types
     if (type === "subscription") {
-      // Subscription email logic
       const userEmailTemplate = `
         <div style="background: linear-gradient(178deg, #000 43.69%, #FFD400 100%);
           padding: 30px; font-family: Arial, sans-serif; color: #FFF9E3; max-width: 600px;
@@ -82,7 +83,6 @@ export async function POST(request) {
         status: 200,
       });
     } else if (type === "contact") {
-      // Contact form email logic
       if (!firstName || !subject || !message) {
         return new Response(
           JSON.stringify({ message: "Required fields are missing" }),
@@ -111,7 +111,6 @@ export async function POST(request) {
         </div>
       `;
 
-      // Send notification to admin
       await transporter.sendMail({
         from: `"Nerdience Contact" <${process.env.EMAIL_USER}>`,
         to: process.env.ADMIN_EMAIL,
@@ -119,7 +118,6 @@ export async function POST(request) {
         html: contactTemplate,
       });
 
-      // Send confirmation email to the user
       await transporter.sendMail({
         from: `"Nerdience Team" <${process.env.EMAIL_USER}>`,
         to: email,
@@ -127,11 +125,54 @@ export async function POST(request) {
         html: userConfirmationTemplate,
       });
 
-      return new Response(JSON.stringify({ message: "Email sent successfully!" }), {
+      return new Response(JSON.stringify({ message: "Contact emails sent successfully!" }), {
+        status: 200,
+      });
+    } else if (type === "enquiry") {
+      if (!subject || !message) {
+        return new Response(
+          JSON.stringify({ message: "Required fields are missing" }),
+          { status: 400 }
+        );
+      }
+
+      const enquiryTemplate = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Message:</strong> ${message}</p>
+        </div>
+      `;
+
+      const userConfirmationTemplate = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
+          <p>Hi ${firstName || "there"},</p>
+          <p>Thank you for your enquiry! We have received the following details:</p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Message:</strong> ${message}</p>
+          <p>We will get back to you soon.</p>
+          <p>Best regards,<br />Team Nerdience</p>
+        </div>
+      `;
+
+      await transporter.sendMail({
+        from: `"Nerdience Enquiry" <${process.env.EMAIL_USER}>`,
+        to: process.env.ADMIN_EMAIL,
+        subject: `New Enquiry: ${subject}`,
+        html: enquiryTemplate,
+      });
+
+      await transporter.sendMail({
+        from: `"Nerdience Team" <${process.env.EMAIL_USER}>`,
+        to: email,
+        subject: "We received your enquiry!",
+        html: userConfirmationTemplate,
+      });
+
+      return new Response(JSON.stringify({ message: "Enquiry emails sent successfully!" }), {
         status: 200,
       });
     } else if (type === "projectPlan") {
-      // Project Plan Card email logic
       if (!problemStatement || !budget) {
         return new Response(
           JSON.stringify({ message: "Required fields are missing" }),
@@ -159,7 +200,6 @@ export async function POST(request) {
         </div>
       `;
 
-      // Send email to admin
       await transporter.sendMail({
         from: `"Nerdience Notification" <${process.env.EMAIL_USER}>`,
         to: process.env.ADMIN_EMAIL,
@@ -167,7 +207,6 @@ export async function POST(request) {
         html: adminEmailTemplate,
       });
 
-      // Send confirmation email to the user
       await transporter.sendMail({
         from: `"Nerdience Team" <${process.env.EMAIL_USER}>`,
         to: email,
@@ -175,7 +214,7 @@ export async function POST(request) {
         html: userConfirmationTemplate,
       });
 
-      return new Response(JSON.stringify({ message: "Emails sent successfully!" }), {
+      return new Response(JSON.stringify({ message: "Project Plan emails sent successfully!" }), {
         status: 200,
       });
     } else {
