@@ -5,6 +5,8 @@ import PhoneInput from "react-phone-input-2";
 import ReCAPTCHA from "react-google-recaptcha";
 import "react-phone-input-2/lib/style.css";
 import "../../styles/contact.css";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 type FormData = {
   firstName: string;
@@ -132,13 +134,22 @@ export default function Contact() {
 
       const result = await response.json();
       if (response.ok) {
-        alert("Form submitted successfully!");
+        toast.success("Form submitted successfully!", {
+        position: "top-right",
+        autoClose: 5000, // Toast will close after 5 seconds
+      });
       } else {
-        alert(`Error: ${result.message}`);
+        toast.error(`Error: ${result.message}`, {
+        position: "top-right",
+        autoClose: 5000,
+      });
       }
     } catch (error) {
       console.error("Error executing reCAPTCHA:", error);
-      alert("An error occurred during submission.");
+     toast.error("An error occurred during submission.", {
+      position: "top-right",
+      autoClose: 5000,
+    });
     } finally {
       recaptchaRef.current.reset();
       setIsSubmitting(false);
@@ -339,6 +350,7 @@ export default function Contact() {
               >
                 {selectedTab === "connect" ? "Send your thought →" : "Submit →"}
               </button>
+              <ToastContainer />
             </div>
 
             {/* reCAPTCHA hidden field */}
