@@ -3,7 +3,18 @@ import nodemailer from "nodemailer";
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { email, type, firstName, lastName, phone, subject, message, problemStatement, budget } = body;
+    const {
+      email,
+      type,
+      firstName,
+      lastName,
+      phone,
+      subject,
+      message,
+      problemStatement,
+      budget,
+      captchaToken, // Added CAPTCHA token
+    } = body;
 
     // Common email validation
     if (!email || !email.includes("@")) {
@@ -12,6 +23,29 @@ export async function POST(request) {
       });
     }
 
+    // CAPTCHA validation
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY; // Ensure this is set in your environment
+    const verifyCaptchaResponse = await fetch(
+      `https://www.google.com/recaptcha/api/siteverify`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          secret: secretKey,
+          response: captchaToken,
+        }),
+      }
+    );
+
+    const captchaVerification = await verifyCaptchaResponse.json();
+
+    if (!captchaVerification.success) {
+      return new Response(JSON.stringify({ message: "Invalid CAPTCHA" }), {
+        status: 400,
+      });
+    }
+
+    // Configure nodemailer transporter
     const transporter = nodemailer.createTransport({
       service: "Gmail",
       auth: {
