@@ -1,6 +1,6 @@
 import sgMail from "@sendgrid/mail";
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY || "");
+sgMail.setApiKey(process.env.NEXT_PUBLIC_SENDGRID_API_KEY || "");
 
 export async function POST(request) {
   try {
@@ -27,7 +27,7 @@ export async function POST(request) {
 
     // CAPTCHA validation
     if (type !== "projectPlan") {
-      const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+      const secretKey = process.env.NEXT_PUBLIC_RECAPTCHA_SECRET_KEY;
       const verifyCaptchaResponse = await fetch(
         `https://www.google.com/recaptcha/api/siteverify`,
         {
@@ -163,15 +163,15 @@ export async function POST(request) {
 
     // Send emails using SendGrid
     await sgMail.send({
-      to: process.env.SENDGRID_FROM_EMAIL,
-      from: process.env.SENDGRID_FROM_EMAIL,
+      to: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
+      from: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
       subject: adminSubject,
       html: adminEmailTemplate,
     });
 
     await sgMail.send({
       to: email,
-      from: process.env.SENDGRID_FROM_EMAIL,
+      from: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
       subject: userSubject,
       html: userConfirmationTemplate,
     });

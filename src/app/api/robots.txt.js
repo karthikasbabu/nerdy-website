@@ -1,7 +1,7 @@
 export default function handler(req, res) {
-  const environment = process.env.NEXT_PUBLIC_ENVIRONMENT;
+  const environment = process.env.NEXT_PUBLIC_NODE_ENV;
 
-  if (environment === "dev" || environment === "beta") {
+  if (environment === "development" || environment === "beta") {
     res.setHeader("Content-Type", "text/plain");
     res.send(`User-agent: *\nDisallow: /`);
   } else {
