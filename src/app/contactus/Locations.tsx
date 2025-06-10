@@ -11,6 +11,11 @@ export default function Locations() {
       }}
     >
       <style jsx>{`
+        @media (max-width: 1024px){
+          section {
+            padding: 6rem 6rem 6rem;
+          }
+        }
         @media (min-width: 1800px) {
           section {
             padding-left: 400px;

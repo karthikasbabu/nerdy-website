@@ -14,7 +14,7 @@ const ServicesPage: React.FC = () => {
           <ul>
             <li>
               <p className="intro-text">
-                Unlock unparalleled efficiency and innovation across your organization. We specialize in designing, developing, and delivering end-to-end tech solutions tailored to your business goals. Our comprehensive services include:
+                Unlock unparalleled efficiency and innovation across your organization. We specialize in designing, developing, and delivering end-to-end tech solutions tailored to your business goals. Our comprehensive services include
               </p>
             </li>
         
@@ -30,17 +30,17 @@ const ServicesPage: React.FC = () => {
          
         <ul className="second-text">
           <li>
-          Diverse X-Ops Implementations: From DevOps to SecOps, FinOps to GitOps, and DataOps, we streamline your operations, enhance security, optimize costs, and accelerate development cycles.
+          <b>Diverse X-Ops Implementations:</b> From DevOps to SecOps, FinOps to GitOps, and DataOps, we streamline your operations, enhance security, optimize costs, and accelerate development cycles.
         
       </li>
       <li>
         
-          Expert Managed Services: Focus on your core business while we proactively manage your IT infrastructure, ensuring peak performance and reliability.
+          <b>Expert Managed Services:</b> Focus on your core business while we proactively manage your IT infrastructure, ensuring peak performance and reliability.
       
       </li>
       <li>
         
-          Robust Cloud Services: Leverage scalable and secure cloud platforms with our strategic guidance and hands-on implementation.
+          <b>Robust Cloud Services:</b> Leverage scalable and secure cloud platforms with our strategic guidance and hands-on implementation.
       
       </li>
     </ul>
@@ -56,7 +56,7 @@ const ServicesPage: React.FC = () => {
           <ul>
           <li>
               <p className="intro-text">
-              Transform raw data into actionable insights and intelligent automation. Our Data & AI solutions empower you to make smarter decisions, drive innovation, and gain a competitive edge.
+              Transform raw data into actionable insights and intelligent automation. Our Data & AI solutions empower you to make smarter decisions, drive innovation, and gain a competitive edge
               </p>
             </li>
             
@@ -69,10 +69,10 @@ const ServicesPage: React.FC = () => {
         <div className="text-container">
           <ul className="second-text">
   <li>
-    Data Lakes & Business Intelligence (BI): Centralize and analyze your data from every source. We build robust data lakes and intuitive BI dashboards that provide real-time visibility and strategic foresight.
+    <b>Data Lakes & Business Intelligence (BI):</b> Centralize and analyze your data from every source. We build robust data lakes and intuitive BI dashboards that provide real-time visibility and strategic foresight.
   </li>
   <li>
-    Artificial Intelligence (AI) & Machine Learning (ML): Harness the power of intelligent automation. From predictive analytics and recommendation engines to advanced computer vision and natural language processing, we develop custom AI/ML solutions that solve your unique business challenges.
+    <b>Artificial Intelligence (AI) & Machine Learning (ML):</b> Harness the power of intelligent automation. From predictive analytics and recommendation engines to advanced computer vision and natural language processing, we develop custom AI/ML solutions that solve your unique business challenges.
   </li>
 </ul>
 
@@ -86,7 +86,7 @@ const ServicesPage: React.FC = () => {
           <ul>
             <li>
               <p className="intro-text">
-              Bring your innovative ideas to life and create exceptional digital experiences. We partner with you at every stage, offering end-to-end services to design, build, and optimize cutting-edge digital products that drive engagement and achieve your business objectives.
+              Bring your innovative ideas to life and create exceptional digital experiences. We partner with you at every stage, offering end-to-end services to design, build, and optimize cutting-edge digital products that drive engagement and achieve your business objectives
               </p>
             </li>
           </ul>
@@ -101,7 +101,7 @@ const ServicesPage: React.FC = () => {
           <ul>
           <li>
               <p className="sub-text">
-              Our Core Digital Product Offerings:
+              Our Core Digital Product Offerings
               </p>
             </li>
               <li><p className="sub-text">
@@ -110,16 +110,16 @@ const ServicesPage: React.FC = () => {
               </p>
               </li>
               <ul className="second-text">
-              <li>Platform Engineering: Build robust, scalable, and resilient digital foundations. We help you design, implement, and optimize your underlying platforms for peak performance and future growth.</li><br></br>
-<li>CI/CD & Developer Experiences: Accelerate your development cycles and empower your teams. We streamline continuous integration, delivery, and deployment, fostering efficient and enjoyable developer workflows.</li><br></br>
-<li>Rollout Strategy: Ensure a smooth and successful launch. We craft comprehensive go-to-market and deployment strategies, minimizing risks and maximizing adoption for your new products.</li>
-<li>Observability: Gain deep insights into your product&apos;s health and performance. We implement advanced monitoring, logging, and tracing solutions to proactively identify issues and optimize user experiences.</li>
-<li>Application Modernization: Future-proof your existing applications. We transform legacy systems into agile, high-performing, and cloud-native solutions, extending their lifespan and unlocking new capabilities.</li>
+              <li><b>Platform Engineering:</b> Build robust, scalable, and resilient digital foundations. We help you design, implement, and optimize your underlying platforms for peak performance and future growth.</li><br></br>
+<li><b>CI/CD & Developer Experiences:</b> Accelerate your development cycles and empower your teams. We streamline continuous integration, delivery, and deployment, fostering efficient and enjoyable developer workflows.</li><br></br>
+<li><b>Rollout Strategy:</b> Ensure a smooth and successful launch. We craft comprehensive go-to-market and deployment strategies, minimizing risks and maximizing adoption for your new products.</li>
+<li><b>Observability:</b> Gain deep insights into your product&apos;s health and performance. We implement advanced monitoring, logging, and tracing solutions to proactively identify issues and optimize user experiences.</li>
+<li><b>Application Modernization:</b> Future-proof your existing applications. We transform legacy systems into agile, high-performing, and cloud-native solutions, extending their lifespan and unlocking new capabilities.</li>
               </ul>
 
               <li><p className="sub-text"><br></br>
              
-             <span>Web Applications:</span>
+             <span>Web Applications</span>
              </p>
              </li>
              <ul className="second-text">
@@ -128,7 +128,7 @@ const ServicesPage: React.FC = () => {
 
              <li><p className="sub-text">
              
-             <span>Mobile Applications:</span>
+             <span>Mobile Applications</span>
              </p>
              </li>
              <ul className="second-text">
@@ -137,7 +137,7 @@ const ServicesPage: React.FC = () => {
 
              <li><p className="sub-text">
              
-             <span>Content Management Systems (CMS):</span>
+             <span>Content Management Systems (CMS)</span>
              </p>
              </li>
              <ul className="second-text">
@@ -146,7 +146,7 @@ const ServicesPage: React.FC = () => {
 
              <li><p className="sub-text">
              
-             <span>Automations:</span>
+             <span>Automations</span>
              </p>
              </li>
              <ul className="second-text">
@@ -155,7 +155,8 @@ const ServicesPage: React.FC = () => {
 
              <li><p className="sub-text">
              
-             <span>E-commerce Solutions:</span>
+             <span>E-commerce Solutions
+             </span>
              </p>
              </li>
              <ul className="second-text">
