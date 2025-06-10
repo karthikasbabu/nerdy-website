@@ -2,6 +2,7 @@
 import React from "react";
 import styles from "../styles/Footer.module.css";
 import Image from "next/image";
+import Link from 'next/link';
 import logo from "@/images/nerdyblack.png";
 import "../styles/globals.css";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -20,11 +21,13 @@ const Footer: React.FC = () => {
       <div className={styles.container}>
         {/* Logo Section */}
         <div className={styles.logoSection}>
-          <Image
-            src={logo}
-            alt="NERDIENCE Logo"
-            className={styles.logo}
-          />
+          <Link href="/">
+      <Image
+        src={logo}
+        alt="NERDIENCE Logo"
+        className={styles.logo}
+      />
+    </Link>
           <p>
             Nerdience builds intelligent, secure, and <br />
             scalable tech solutions that empower <br />
