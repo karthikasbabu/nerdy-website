@@ -220,14 +220,14 @@ export default function Contact() {
               </>
             ) : (
               <>
-                Do you <br /> have any <br /> Doubt?
+              Need assistance?
               </>
             )}
           </h1>
           <p className="contact-description">
             {selectedTab === "connect"
               ? "Reach out to explore a partnership, project, or product idea. We’re all ears — and code."
-              : "Ask anything you want to know. We’re always here to help."}
+              : "We're happy to answer any questions you may have."}
           </p>
         </div>
 
@@ -239,7 +239,7 @@ export default function Contact() {
                 onClick={() => handleTabChange("connect")}
                 className={`contact-tab ${selectedTab === "connect" ? "active" : ""}`}
               >
-                Let’s Connect Here
+                Let's Collaborate
               </button>
               <button
                 type="button"
