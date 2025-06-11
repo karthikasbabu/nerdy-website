@@ -64,22 +64,7 @@ const OurStory: React.FC = () => {
               </div>
             </SwiperSlide>
 
-            <SwiperSlide>
-              <div className="card horizontal-card" style={{ width: "100%" }}>
-                <Image src={valuesImage} alt="Our Values" className="horizontal-card-image" />
-                <div className="horizontal-card-content">
-                  <h3 className="card-heading">Our Values</h3>
-                  <ul className="card-list two-columns">
-                    <li>Integrity First</li>
-                    <li>Relentless Excellence</li>
-                    <li>Client Obsession</li>
-                    <li>Empowered Teams</li>
-                    <li>Innovation with Purpose</li>
-                    <li>Mutual Respect</li>
-                  </ul>
-                </div>
-              </div>
-            </SwiperSlide>
+            
           </Swiper>
         ) : (
           // Desktop and tablet: Show Mission + Vision combined slide, then Values slide
@@ -105,23 +90,6 @@ const OurStory: React.FC = () => {
                   <p className="card-description">
                     To be recognized as the leading and most trusted partner in our industry, setting the benchmark for reliability, innovation, and client success.
                   </p>
-                </div>
-              </div>
-            </SwiperSlide>
-
-            <SwiperSlide>
-              <div className="card horizontal-card" style={{ width: "100%" }}>
-                <Image src={valuesImage} alt="Our Values" className="horizontal-card-image" />
-                <div className="horizontal-card-content">
-                  <h3 className="card-heading">Our Values</h3>
-                  <ul className="card-list two-columns">
-                    <li>Integrity First</li>
-                    <li>Relentless Excellence</li>
-                    <li>Client Obsession</li>
-                    <li>Empowered Teams</li>
-                    <li>Innovation with Purpose</li>
-                    <li>Mutual Respect</li>
-                  </ul>
                 </div>
               </div>
             </SwiperSlide>

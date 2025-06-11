@@ -105,7 +105,7 @@ const ProjectPlanCard: React.FC = () => {
               marginBottom: "10px",
             }}
           >
-            Start with a New Project Plan
+            Ready for a New Project?
           </h3>
           <h1
             style={{
@@ -115,8 +115,8 @@ const ProjectPlanCard: React.FC = () => {
               textAlign: "center",
               marginBottom: "30px",
             }}
-          >
-            Let’s build your Ideas
+          > 
+            Let&apos;s Bring<br></br> Your Ideas to Life
           </h1>
         </>
       )}

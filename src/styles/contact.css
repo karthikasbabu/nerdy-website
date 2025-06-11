@@ -416,3 +416,64 @@
     padding-right: 10rem;
   }
 }
+
+@media (min-width: 1025px) and (max-width: 1500px){
+  .contact-container {
+    flex-direction: column; /* Stack items vertically */
+    gap: 3rem; /* Adjust spacing between sections */
+    padding: 0 2rem; /* Reduce side padding */
+    align-items: center; /* Center align items */
+  }
+
+  .contact-text {
+    padding-left: 1.5rem; /* Adjust padding for medium devices */
+    padding-right: 1.5rem;
+    text-align: center; /* Center align text */
+  }
+
+  .contact-heading {
+    font-size: 2.2rem; /* Slightly reduce heading size */
+    text-align: center; /* Align heading to center */
+  }
+
+  .contact-description {
+    font-size: 1rem;
+    line-height: 1.5; /* Improve readability */
+    text-align: center; /* Align description to center */
+  }
+
+  .contact-tabs {
+    flex-wrap: nowrap; /* Prevent wrapping */
+    overflow-x: auto; /* Enable horizontal scrolling if necessary */
+    gap: 1rem; /* Maintain gap between tabs */
+    justify-content: center; /* Center align tabs */
+  }
+
+  .contact-tab {
+    font-size: 1.1rem; /* Adjust font size for tabs */
+    padding-bottom: 0.5rem; /* Adjust padding for tabs */
+  }
+
+  .contact-fields {
+    display: grid; /* Use grid layout */
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 1.5rem; /* Add spacing between fields */
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field-group.full-width {
+    grid-column: span 2; /* Make full-width fields span both columns */
+  }
+
+  .submit-button {
+    grid-column: span 2; /* Center the submit button and make it full-width */
+    justify-self: center;
+    width: auto; /* Allow the button to adapt to content size */
+    padding: 1rem 2rem; /* Add padding for better clickability */
+  }
+  
+}

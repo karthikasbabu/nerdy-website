@@ -1,13 +1,20 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styles from "../styles/Footer.module.css";
 import Image from "next/image";
-import Link from 'next/link';
+import Link from "next/link";
 import logo from "@/images/nerdyblack.png";
 import "../styles/globals.css";
 import { FaLinkedinIn } from "react-icons/fa";
 
 const Footer: React.FC = () => {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    // Dynamically set the year when the component is mounted
+    setYear(new Date().getFullYear());
+  }, []);
+
   const handlePrivacyPolicyClick = () => {
     window.open("/privacy_policy.pdf", "_blank");
   };
@@ -22,12 +29,8 @@ const Footer: React.FC = () => {
         {/* Logo Section */}
         <div className={styles.logoSection}>
           <Link href="/">
-      <Image
-        src={logo}
-        alt="NERDIENCE Logo"
-        className={styles.logo}
-      />
-    </Link>
+            <Image src={logo} alt="NERDIENCE Logo" className={styles.logo} />
+          </Link>
           <p>
             Nerdience builds intelligent, secure, and <br />
             scalable tech solutions that empower <br />
@@ -57,7 +60,7 @@ const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Second Contact Info */}
+          {/* HR Queries */}
           <div>
             <h3>HR Related Queries</h3>
             <p>
@@ -68,7 +71,7 @@ const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Sales Contact Info */}
+          {/* Sales Queries */}
           <div>
             <h3>Sales-Related Queries</h3>
             <p>
@@ -83,7 +86,9 @@ const Footer: React.FC = () => {
 
       {/* Bottom Bar */}
       <div className={styles.bottomBar}>
-        <p>Nerdience Technologies Pvt Ltd © All Rights Reserved</p>
+        <p>
+          Nerdience Technologies Pvt Ltd © {year || "Loading..."} All Rights Reserved
+        </p>
         <div>
           <span
             style={{ marginRight: "-10px", cursor: "pointer" }}
@@ -96,7 +101,7 @@ const Footer: React.FC = () => {
             className={styles.separator}
           ></div>
           <span
-            style={{ marginRight: "1px", cursor: "pointer"}}
+            style={{ marginRight: "1px", cursor: "pointer" }}
             onClick={handleTermsClick}
           >
             Terms & Conditions
