@@ -118,7 +118,14 @@ line-height: normal;
 }
 
 /* Responsive styles */
-
+@media (min-width: 1201px){
+  .button {
+    width: 240px;
+    height: 48px;
+    font-size: 18px;
+    overflow: hidden;
+  }
+}
 @media (max-width: 1200px) {
   .container {
     padding-top: 170px;
