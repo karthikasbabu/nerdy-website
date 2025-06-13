@@ -1,5 +1,6 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 
 /* Tailwind CSS layers */
 @import "tailwindcss/preflight"; /* Replaces @tailwind base */
@@ -143,7 +144,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: "Poppins";
+  font-family: 'Poppins', Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -166,7 +167,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: "Poppins";
+  font-family: 'Poppins', Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
   text-align: center;

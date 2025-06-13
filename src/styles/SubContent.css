@@ -1,3 +1,4 @@
+
 .about-highlight-section {
     position: relative;
     min-height: 80vh;
@@ -57,6 +58,7 @@
 .support-text {
     margin: 0;
 }
+
 
 /* Media Queries for Responsiveness */
 @media (max-width: 1024px) {
