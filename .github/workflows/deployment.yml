@@ -26,6 +26,6 @@ jobs:
       - run: |
           ssh -o StrictHostKeyChecking=no ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} << 'EOF'
             set -e
-            cd /NI/nerdy-website && git pull origin develop
+            cd /NI/nerdy-website
             chmod +x ./scripts/deploy.sh && ./scripts/deploy.sh
           EOF 
