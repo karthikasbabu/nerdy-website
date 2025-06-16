@@ -1,3 +1,6 @@
+body{
+  font-family: Arial, sans-serif;
+}
 .section {
   background: linear-gradient(180deg, rgba(255, 212, 0, 0.6) 0%, #FFF 47.19%);
   padding: 2rem 3rem 2.5rem; /* smaller padding on mobile */

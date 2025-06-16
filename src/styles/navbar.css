@@ -9,6 +9,7 @@
   z-index: 1000;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
+  font-family: Arial, sans-serif;
   
 }
 /* Navbar Container */
@@ -27,7 +28,7 @@
   align-items: center;
 }
 
-.logo {
+.navbar-logo {
   width: 186px;
   height: 70px;
 }
@@ -204,7 +205,7 @@
     
   }
 
-  .logo {
+  .navbar-logo {
     width: 150px;
     height: auto;
     margin-top: -0.5rem;
@@ -281,7 +282,7 @@
     padding: 1rem 1.5rem;
   }
 
-  .logo {
+  .navbar-logo {
     width: 150px;
     height: auto;
     margin-top: -0.5rem;
@@ -374,9 +375,9 @@
     display: flex;
   }
 
-  .logo {
-    height: auto;
-    width: 90px;
+  .navbar-logo {
+    height: 37.625px;
+    width: 100px;
     padding-top: 12px;
     margin-left: -25px;
   }
