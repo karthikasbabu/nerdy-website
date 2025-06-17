@@ -239,7 +239,7 @@ export default function Contact() {
                 onClick={() => handleTabChange("connect")}
                 className={`contact-tab ${selectedTab === "connect" ? "active" : ""}`}
               >
-                Let&apos;s Collaborate
+                Let's Collaborate
               </button>
               <button
                 type="button"
