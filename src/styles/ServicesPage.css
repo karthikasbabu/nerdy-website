@@ -1,9 +1,12 @@
+body{
+  font-family: Arial, sans-serif;
+}
 .services-page {
   display: flex;
   flex-direction: column;
   gap: 3rem;
   padding: 2rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: Arial, sans-serif;
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 250px;
@@ -16,18 +19,21 @@
   gap: 120px;
   padding-top: 159px;
   flex-wrap: wrap;
+  font-family: Arial, sans-serif;
 }
 
 .text-container {
   flex: 1;
   position: relative;
+  font-family: Arial, sans-serif;
 }
 .sub-content {
   font-size: 20px;
-  
+  font-family: Arial, sans-serif;
 }
 .text-container .subheading1{
   font-size: 2.5rem;
+  font-family: Arial, sans-serif;
 }
 .text-container .sub-heading{
   font-size: 2rem;
@@ -38,6 +44,7 @@
   color: #444;
   margin-top: 15px;
   margin-bottom: 10px; /* Adds gap below the heading */
+  font-family: Arial, sans-serif;
 }
 
 
@@ -46,6 +53,7 @@
   margin-bottom: 15px;
   color: #555;
   line-height: 1.6;
+  font-family: Arial, sans-serif;
 }
 
 .text-container h2 {
@@ -67,12 +75,13 @@
 
 .text-container p{
   font-size: 20px;
+  font-family: Arial, sans-serif;
 }
 .text-container .intro-text {
   font-size: 24px;
   color: #0D0D0D;
   font-weight: lighter;
-
+font-family: Arial, sans-serif;
 }
 
 
