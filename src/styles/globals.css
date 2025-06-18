@@ -1,5 +1,5 @@
-
-
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* Tailwind CSS layers */
 @import "tailwindcss/preflight"; /* Replaces @tailwind base */
@@ -26,7 +26,7 @@ body, html {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  font-family: Arial, sans-serif;
+  font-family: 'Poppins', sans-serif;
   background: var(--background);
   color: var(--foreground);
 }
@@ -143,7 +143,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins";
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -166,7 +166,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins";
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -360,16 +360,11 @@ input, select {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(3, 1fr);
   }
-  
 }
 
 
 
 @media (min-width: 700px) and (max-width: 1024px) {
-  .solutionsbg{
-    padding-top: 5rem;
-    padding-bottom: 2rem;
-  }
   .grid-cols-3 {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, 1fr);
@@ -422,13 +417,14 @@ input, select {
   
   }
   .explore-button1{
-     width: 190px;
+    width: 190px;
     height: 45px;
     font-size: 14px;
   text-align: center;
   justify-content: center;
   align-items: center;
   padding-top: .5rem;
+  padding-bottom: 3rem;
   }
 
   .explore-button::before {
@@ -438,11 +434,10 @@ input, select {
    border-width: 3px;
 }
   .card {
-    width: 100%; /* Reduce card width to fit within smaller screens */
+    width: 90%; /* Reduce card width to fit within smaller screens */
     margin: 0 auto; /* Center cards in view */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     font-size: 24px;
-   
   }
 
   .card:hover {
@@ -451,7 +446,6 @@ input, select {
   }
   .grid{
     grid-auto-rows: 1fr; 
-    height: fit-content;
   }
 .navigation-title{
   font-size: 2.5rem;
@@ -478,10 +472,8 @@ input, select {
   }
   /* Adjust Logo Size */
   .logo {
-    width: 100px;
-    height: 37.625px;
-    margin-left: -25px;
-    padding-top: 12px;
+    width: 100px; /* Reduced width for compact screens */
+    height: auto; /* Maintain aspect ratio */
     
   }
 .hero-title {

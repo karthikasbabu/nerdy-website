@@ -31,7 +31,7 @@ const OurStory: React.FC = () => {
           Nerdience is a future-forward IT solutions company that bridges intelligence with innovation. We empower organizations, from startups to large enterprises, to achieve digital transformation. We do this by leveraging cutting-edge technologies, seamless cloud solutions, AI-driven insights, and expert product engineering.
         </p>
         <p className="description">
-          Founded by passionate technologists right here in Kerala, India, Nerdience is driven by one core mission: to turn complex challenges into scalable, elegant solutions. With a growing global presence and an unwavering commitment to quality, we&apos;re proud to be the tech force behind some of tomorrow&apos;s most impactful platforms.
+          Founded by passionate technologists right here in Kerala, India, Nerdience is driven by one core mission: to turn complex challenges into scalable, elegant solutions. With a growing global presence and an unwavering commitment to quality, we&apos;re proud to be the tech force behind some of tomorrow&apos;s most impactful platforms.
         </p>
 
         {isMobile ? (
@@ -44,6 +44,7 @@ const OurStory: React.FC = () => {
             modules={[Autoplay]}
           >
             <SwiperSlide>
+              
               <div className="card" style={{ width: "100%" }}>
                 <Image src={missionImage} alt="Our Mission" className="card-image" />
                 <h3 className="card-heading">Our Mission</h3>
