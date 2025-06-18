@@ -37,7 +37,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         {/* Logo */}
         <div className="logo-wrapper">
           <Link href="/" passHref>
-            <Image src={logo} alt="NERDIENCE Logo" className="logo" />
+            <Image src={logo} alt="NERDIENCE Logo" className="navbar-logo" />
           </Link>
         </div>
 
