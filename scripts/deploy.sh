@@ -6,6 +6,7 @@ IMAGE_TAG="latest"
 DOCKERFILE_PATH="./Dockerfile"
 
 # Pull the latest code
+git checkout develop
 git pull origin develop
 
 #stop the existing docker 
