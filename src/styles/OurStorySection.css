@@ -2,7 +2,7 @@
   background: #f5c400;
   color: black;
   padding: 4rem 1rem;
-  font-family: Poppins, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 .content-container {
@@ -42,10 +42,12 @@
   box-sizing: border-box;
   overflow: hidden;
   transition: transform 0.3s ease-in-out;
+  
 }
 
 .card:hover {
   transform: scale(1.05);
+  
 }
 
 .card-image {
@@ -72,6 +74,7 @@
 
 .swiper {
   margin-top: 2rem;
+ 
 }
 
 .swiper-slide {
@@ -79,6 +82,8 @@
   justify-content: center;
   align-items: center;
   padding-bottom: 3rem;
+  padding-top: 3rem;
+  
 }
 
 .horizontal-card {

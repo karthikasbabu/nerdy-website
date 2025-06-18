@@ -34,3 +34,4 @@ else
   echo "Docker container start failed."
   exit 1
 fi
+
