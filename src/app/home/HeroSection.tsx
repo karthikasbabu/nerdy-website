@@ -3,6 +3,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import logo from "@/images/nerdwhite.png"; // Replace with your logo path
 import "../../styles/globals.css";
+import Image from 'next/image';
 
 import { useRouter } from "next/navigation";
 
@@ -66,7 +67,10 @@ const HeroSection: React.FC = () => {
 
         {/* Logo */}
         <div className="logo-wrapper z-10" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
-          <img src={logo.src} alt="NERDIENCE Logo" className="logo" />
+         <Image 
+  src={logo} // Optional fallback if logo.src is undefined
+  alt="NERDIENCE Logo"
+  className="logo"/>
         </div>
 
         {/* Overlay */}
