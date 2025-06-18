@@ -49,19 +49,21 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (tabFromUrl !== selectedTab) {
-      setSelectedTab(tabFromUrl);
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-      setErrors({});
-    }
-  }, [tabFromUrl]);
+  if (tabFromUrl !== selectedTab) {
+    setSelectedTab(tabFromUrl);
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: "",
+    });
+    setErrors({});
+  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [tabFromUrl]);
+
 
   const validate = () => {
     const newErrors: Errors = {};

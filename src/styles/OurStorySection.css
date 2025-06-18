@@ -41,11 +41,14 @@
   align-items: flex-start;
   box-sizing: border-box;
   overflow: hidden;
-  transition: transform 0.3s ease-in-out;
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1; /* Base z-index */
+  position: relative;
 }
 
 .card:hover {
   transform: scale(1.05);
+ z-index: 10; 
 }
 
 .card-image {
@@ -72,6 +75,8 @@
 
 .swiper {
   margin-top: 2rem;
+  overflow: visible;
+  
 }
 
 .swiper-slide {
@@ -79,6 +84,11 @@
   justify-content: center;
   align-items: center;
   padding-bottom: 3rem;
+  padding-top: 3rem;
+  padding-left: 28px;
+  padding-right: 28px;
+  position: relative;
+  overflow: visible; /* Ensure individual slides allow overflow */
 }
 
 .horizontal-card {

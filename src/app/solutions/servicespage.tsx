@@ -83,7 +83,7 @@ const ServicesPage: React.FC = () => {
           <p>Ensure a smooth and successful launch. We craft comprehensive go-to-market and deployment strategies, minimizing risks and maximizing adoption for your new products.</p>
 
           <h3 className="sub-content"><b>Observability:</b></h3>
-          <p>Gain deep insights into your product's health and performance. We implement advanced monitoring, logging, and tracing solutions to proactively identify issues and optimize user experiences.</p>
+          <p>Gain deep insights into your product&apos;s health and performance. We implement advanced monitoring, logging, and tracing solutions to proactively identify issues and optimize user experiences.</p>
 
           <h3 className="sub-content"><b>Application Modernization:</b></h3>
           <p>Future-proof your existing applications. We transform legacy systems into agile, high-performing, and cloud-native solutions, extending their lifespan and unlocking new capabilities.</p>
