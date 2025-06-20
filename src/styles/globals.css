@@ -26,7 +26,7 @@ body, html {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  font-family: 'Poppins', sans-serif;
+  font-family: Arial, sans-serif;
   background: var(--background);
   color: var(--foreground);
 }
@@ -75,6 +75,7 @@ body, html {
   font-weight: 400;
   text-align: center;
   justify-content: center;
+  font-family: Arial, sans-serif;
 }
 
 .hero-subtitle1{
@@ -83,6 +84,7 @@ body, html {
     line-height: 1.8;
     padding-left: 10rem;
     padding-right: 10rem;
+    font-family: Arial, sans-serif;
 }
 .hero-subtitle2{
     color: #fffaec;
@@ -90,6 +92,7 @@ body, html {
     line-height: 1.8;
     padding-left: 10rem;
     padding-right: 10rem;
+    font-family: Arial, sans-serif;
 }
 /* Navigation titles */
 .navigation-title {
@@ -145,7 +148,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: "Poppins";
+  font-family: Arial, sans-serif;;
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -168,7 +171,7 @@ body, html {
   padding-top: 11.62px;
   background-color: #0D0D0D;
   color: #FFEBB8;
-  font-family: "Poppins";
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -237,6 +240,7 @@ body, html {
   align-items: center;
   height: 100%;
   width: 100%;
+  font-family: Arial, sans-serif;
 }
 
 .card:hover {
@@ -251,6 +255,7 @@ input, select {
   border: 1px solid #ccc;
   width: 100%;
   max-width: 360px;
+  font-family: Arial, sans-serif;
 }
 
 .error-message {
