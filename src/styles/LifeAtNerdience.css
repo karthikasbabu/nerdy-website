@@ -5,7 +5,7 @@
   justify-content: space-between;
   padding: 100px 160px; /* Default padding for large screens */
   min-height: 100vh;
-  font-family: 'Poppins', sans-serif;
+  font-family: Arial, sans-serif;
   background: linear-gradient(180deg, #FFD400 0%, rgba(255, 212, 0, 0.60) 100%);
   gap: 84px; /* Gap between text-section and image-section */
 }
@@ -16,6 +16,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  font-family: Arial, sans-serif;
 }
 
 .text-section h1 {
@@ -24,6 +25,7 @@
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  font-family: Arial, sans-serif;
 }
 
 .text-section h2 {
@@ -32,6 +34,7 @@
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  font-family: Arial, sans-serif;
 }
 
 .text-section p {

@@ -18,6 +18,7 @@
   font-weight: 400;
   margin-bottom: 2rem;
   text-align: left;
+  font-family: Arial, sans-serif;
 }
 
 .description {
@@ -26,6 +27,7 @@
   margin-bottom: 1.5rem;
   text-align: left;
   font-weight: 400;
+  font-family: Arial, sans-serif;
 }
 
 .card {
@@ -248,4 +250,4 @@
   }
   /* Move the ul to appear near the image */
   
-
+}

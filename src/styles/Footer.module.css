@@ -1,7 +1,7 @@
 .footer {
   background: linear-gradient(180deg, #FFF082 0%, #F2AE02 100%);
   padding: 40px 20px;
-  font-family: "Poppins", sans-serif;
+  font-family: Arial, sans-serif;
 }
  
 .container {
@@ -14,6 +14,7 @@
   position: relative;
   z-index: 20;
   padding-bottom: 9rem;
+  font-family: Arial, sans-serif;
 }
  
 .logoSection {
@@ -38,12 +39,14 @@
 .linksSection div {
   min-width: 150px;
   text-align: left;
+  font-family: Arial, sans-serif;
 }
  
 .linksSection div h3 {
   margin-bottom: 10px;
   font-size: 20px;
   font-weight: 500;
+  font-family: Arial, sans-serif;
 }
  
 .logo {
@@ -79,6 +82,7 @@
   position: relative; /* Ensure the pseudo-element is relative to the <a> */
   text-decoration: none; /* Remove the default underline from links */
   color: inherit; /* Inherit the color from the parent */
+  font-family: Arial, sans-serif;
 }
  
 .linksSection div p a::after {
