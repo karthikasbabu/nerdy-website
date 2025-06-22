@@ -1,9 +1,15 @@
 #!/bin/bash
 
 # Set variables
-IMAGE_NAME="nerdy-website"
+IMAGE_NAME="nerdy-web"
 IMAGE_TAG="latest"
 DOCKERFILE_PATH="./Dockerfile"
+
+# Pull the latest code
+git pull origin develop
+
+#stop the existing docker 
+docker stop nerdy-web
 
 # Build the Docker image
 echo "Building Docker image..."
@@ -28,3 +34,4 @@ else
   echo "Docker container start failed."
   exit 1
 fi
+

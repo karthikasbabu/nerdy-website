@@ -1,9 +1,12 @@
+body{
+  font-family: Arial, sans-serif;
+}
 .services-page {
   display: flex;
   flex-direction: column;
   gap: 3rem;
   padding: 2rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: Arial, sans-serif;
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 250px;
@@ -16,105 +19,71 @@
   gap: 120px;
   padding-top: 159px;
   flex-wrap: wrap;
+  font-family: Arial, sans-serif;
 }
 
 .text-container {
   flex: 1;
   position: relative;
+  font-family: Arial, sans-serif;
+}
+.sub-content {
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+}
+.text-container .subheading1{
+  font-size: 2.5rem;
+  font-family: Arial, sans-serif;
+}
+.text-container .sub-heading{
+  font-size: 2rem;
+}
+.sub-content {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #444;
+  margin-top: 15px;
+  margin-bottom: 10px; /* Adds gap below the heading */
+  font-family: Arial, sans-serif;
 }
 
 
+/* Ensure consistent spacing for the paragraphs */
+.text-container p {
+  margin-bottom: 15px;
+  color: #555;
+  line-height: 1.6;
+  font-family: Arial, sans-serif;
+}
+
 .text-container h2 {
   font-size: 44px;
-  font-weight: 400;
+  font-weight: 500;
   color: #0D0D0D;
   margin-bottom: 47px;
 }
 
-.text-container ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem 0;
-}
-.second-text {
-  font-size: 24px;
-  color: #0D0D0D;
-  font-weight: lighter;
-
+.sub-heading1 .sub-heading {
+  padding-top: 20px;
+  margin-bottom: 10px; /* Reduces space below the heading */
 }
 
-.second-text li {
-  width: 100% !important;
-  font-weight: lighter !important;
-  font-size: 20px !important;
-}
-
-.intro-text {
-  font-size: 24px;
-  color: #0D0D0D;
-  font-weight: lighter;
-
+.sub-heading1 p {
+  margin-top: 5px; /* Reduces space above the paragraph */
 }
 
 
-.detailed-text{
+.text-container p{
   font-size: 20px;
-  color: #0D0D0D;
+  font-family: Arial, sans-serif;
 }
-.text-container ul li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.text-container .intro-text {
   font-size: 24px;
-  font-weight: 600;
-  color: #000;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid #e0e0e0;
-  padding-bottom: 0.5rem;
-  width: 29rem;
-  position: relative;
-  cursor: pointer;
+  color: #0D0D0D;
+  font-weight: lighter;
+font-family: Arial, sans-serif;
 }
 
-
-.text-container ul li .arrow {
-  font-weight: bold;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  margin-left: 1rem;
-}
-
-.text-container ul li:hover .arrow {
-  visibility: visible;
-  opacity: 1;
-}
-
-.text-container a,
-.explore-link {
-  color: #F2AE02;
-  font-size: 16px;
-  font-weight: 400;
-  text-decoration: none;
-  margin-top: 1rem;
-  display: inline-block;
-  position: relative;
-}
-
-.text-container a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 0;
-  height: 2px;
-  background-color: black;
-  transition: width 0.3s ease-in-out;
-}
-
-.text-container a:hover::after {
-  width: 100%;
-}
 
 .image-container {
   flex: 1;
@@ -129,60 +98,6 @@
   height: 466px;
   border-radius: 20px;
   object-fit: cover;
-}
-
-/* --- Nested Menu --- */
-.parent-item {
-  position: relative;
-}
-
-.nested-list {
-  list-style: none;
-  padding: 1rem;
-  margin: 0;
-  position: absolute;
-  top: 0;
-  left: 100%;
-  display: none;
-  background-color: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-  width: max-content;
-  white-space: nowrap;
-}
-
-.parent-item:hover .nested-list {
-  display: block;
-}
-
-.nested-list li {
-  padding: 0.5rem 1rem;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-  border-bottom: 1px solid #e0e0e0;
-  cursor: pointer;
-  position: relative;
-}
-
-.nested-list li:last-child {
-  border-bottom: none;
-}
-
-.nested-list li:hover {
-  color: #F2AE02;
-}
-
-.nested-list li .arrow {
-  visibility: hidden !important;
-  opacity: 0 !important;
-}
-
-.nested-list li:hover .arrow {
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 
 /* --- Responsive --- */

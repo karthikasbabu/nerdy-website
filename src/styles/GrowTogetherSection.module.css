@@ -1,7 +1,9 @@
+
 .section {
   background: linear-gradient(180deg, rgba(255, 212, 0, 0.6) 0%, #FFF 47.19%);
   padding: 2rem 3rem 2.5rem; /* smaller padding on mobile */
   margin: 0 auto;
+  font-family: Arial, sans-serif;
 }
 
 /* Container Layout */
@@ -12,12 +14,14 @@
   flex-direction: column; /* stacked on small screens */
   align-items: flex-start;
   gap: 1.5rem; /* smaller gap on mobile */
+  font-family: Arial, sans-serif;
 }
 
 /* Text Section */
 .textSection {
   flex: 1;
   text-align: left;
+  font-family: Arial, sans-serif;
 }
 
 /* Heading */
@@ -27,6 +31,7 @@
   margin-bottom: 1rem;
   font-size: 1.8rem; /* smaller on very small mobile */
   line-height: 1.2;
+  font-family: Arial, sans-serif;
 }
 
 /* Paragraph */
@@ -36,6 +41,7 @@
   color: black;
   margin-bottom: 1.5rem;
   line-height: 1.4;
+  font-family: Arial, sans-serif;
 }
 
 /* Button */

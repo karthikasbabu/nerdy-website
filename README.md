@@ -1,4 +1,2 @@
 # nerdy-website
-Nerdience website Repository 
-
-#nextJS
+Nerdience website Repository

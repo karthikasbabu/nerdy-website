@@ -12,7 +12,6 @@
   width: 100%;
   background-size: cover;
   background-position: center 10%;
-
   background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
@@ -38,7 +37,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: Arial, sans-serif;
   height: 100%;
 } */
 
@@ -54,6 +53,7 @@
   background: transparent;
   padding: 1rem;
   margin: 2rem 0;
+  font-family: Arial, sans-serif;
 }
 
 .input-wrapper {
@@ -88,7 +88,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
   color: #0d0d0d;
@@ -121,6 +121,7 @@
 .header .title {
   font-size: 1.25rem;
   font-weight: bold;
+  font-family: Arial, sans-serif;
 }
 
 .header .button {
@@ -141,7 +142,7 @@
 
 .main h1 {
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 96px;
   font-weight: 400;
   background: linear-gradient(180deg, #fffaec 0%, #f8d681 100%);
@@ -151,7 +152,7 @@
 }
 
 .main h2 {
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 128px;
   font-weight: 500;
   background: linear-gradient(90deg, #f8d681 0%, #fffaec 100%);
@@ -173,12 +174,13 @@
   font-weight: bold;
   gap: 1rem;
   margin-bottom: 1.5rem;
+  font-family: Arial, sans-serif;
 }
 
 .timer span {
   position: relative; /* needed for ::after positioning */
   margin-top: 14rem;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 188.134px;
   font-style: normal;
   font-weight: 500;
@@ -255,7 +257,7 @@
 }
 
 .description .tagline {
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 48px;
   font-style: normal;
   font-weight: 600;
@@ -271,7 +273,7 @@
 .description .subtext {
   color: #fffaec;
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -287,7 +289,7 @@
   padding-top: 11.62px;
   background-color: #0d0d0d;
   color: #ffebb8;
-  font-family: "Poppins";
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
   text-align: center;
@@ -335,7 +337,7 @@
 .description .tagline2 {
   color: #fff;
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 24px;
   font-style: normal;
   font-weight: 500;
@@ -344,7 +346,7 @@
 .description .subtext2 {
   color: #fff;
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -370,7 +372,7 @@
   align-items: center;
   background: #515151; /* Ensures consistent background */
   color: #fffaec;
-  font-family: Poppins, sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-weight: 500;
 }
@@ -419,7 +421,7 @@
   display: flex;
   color: #fff;
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -452,7 +454,7 @@
 .footer .rights {
   color: #fff;
   text-align: center;
-  font-family: Poppins;
+  font-family: Arial, sans-serif;
   font-size: 24px;
   font-style: normal;
   font-weight: 400;

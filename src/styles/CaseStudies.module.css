@@ -1,3 +1,4 @@
+
 .container {
  background-color: #000000;
 color: white;
@@ -8,6 +9,7 @@ display: flex;
 flex-direction: column;
 justify-content: center;
 align-items: center;
+font-family: Arial, sans-serif;
  }
 .title {
 font-size: 4rem;
@@ -36,11 +38,13 @@ margin-top: 30px;
 margin-bottom: 20px;
 line-height: 1.6;
 color: #eeeeee;
+font-family: Arial, sans-serif;
  }
 .subtext {
 font-size: 1rem;
 margin-bottom: 40px;
 color: #bbbbbb;
+font-family: Arial, sans-serif;
  }
 .button {
 background-color: #ffd400;
@@ -52,6 +56,7 @@ border: none;
 border-radius: 8px;
 cursor: pointer;
 transition: all 0.3s ease;
+font-family: Arial, sans-serif;
  }
 .button:hover {
 background-color: #ffffff;
