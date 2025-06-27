@@ -8,6 +8,7 @@ import "../../styles/contact.css";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 type FormData = {
   firstName: string;
   lastName: string;
@@ -206,6 +207,7 @@ export default function Contact() {
   const handleScrollToNext = () => {
     window.scrollTo({ top: isBottom ? 0 : window.innerHeight, behavior: "smooth" });
   };
+  
 
   return (
     <section className="contact-section">
@@ -363,6 +365,8 @@ export default function Contact() {
               badge="bottomright"
             />
           </form>
+          
+
         </div>
       </div>
     </section>

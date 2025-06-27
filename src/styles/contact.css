@@ -264,6 +264,7 @@
 
 
 
+
 /* 1. Make container stack vertically on small screens */
 @media (max-width: 900px) {
   .contact-container {
@@ -424,27 +425,28 @@
 
 @media (min-width: 1025px) and (max-width: 1500px){
   .contact-container {
-    flex-direction: column; /* Stack items vertically */
+   
     gap: 3rem; /* Adjust spacing between sections */
     padding: 0 2rem; /* Reduce side padding */
     align-items: center; /* Center align items */
   }
 
   .contact-text {
-    padding-left: 1.5rem; /* Adjust padding for medium devices */
-    padding-right: 1.5rem;
-    text-align: center; /* Center align text */
+ margin-bottom: 370px;
+  padding-left: 8rem;
+  padding-right: 8rem; /* Optional: Reset right padding if any */
+  text-align: left; /* Center-align content for uniformity */
   }
 
   .contact-heading {
     font-size: 2.2rem; /* Slightly reduce heading size */
-    text-align: center; /* Align heading to center */
+    text-align: left; /* Align heading to center */
   }
 
   .contact-description {
     font-size: 1rem;
     line-height: 1.5; /* Improve readability */
-    text-align: center; /* Align description to center */
+    text-align: left; /* Align description to center */
   }
 
   .contact-tabs {

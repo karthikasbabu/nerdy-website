@@ -1,6 +1,4 @@
-body{
-  font-family: Arial, sans-serif;
-}
+
 .services-page {
   display: flex;
   flex-direction: column;
@@ -10,6 +8,7 @@ body{
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 250px;
+  background-color: white;
 }
 
 .service-section {
@@ -184,5 +183,11 @@ font-family: Arial, sans-serif;
 
   .text-container a {
     font-size: 12px;
+  }
+  .text-container .subheading1{
+    font-size: 24px;
+  }
+  .text-container .sub-heading{
+    font-size: 23px;
   }
 }
