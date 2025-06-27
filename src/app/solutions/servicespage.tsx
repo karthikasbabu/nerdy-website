@@ -1,14 +1,18 @@
-import React from "react";
+"use client";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import "../../styles/ServicesPage.css"; // Ensure the CSS file path is correct
 import cloudImg from "../../images/cloud_image.jpg";
 import dataImg from "../../images/Data_ai.jpg";
 import digitalImg from "../../images/Digital_products.jpg";
 
+
+
 const ServicesPage: React.FC = () => {
+
   return (
-    <div className="services-page">
-      <section className="service-section">
+    <div className="services-page" data-bg-color="light">
+      <section className="service-section" data-bg-color="light">
         <div className="text-container">
           <h2>Cloud Platforms & Managed Services</h2>
           <p className="intro-text">
@@ -33,7 +37,7 @@ const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="service-section">
+      <section className="service-section" data-bg-color="light">
         <div className="image-container">
           <Image src={dataImg} alt="Data & AI" layout="responsive" />
         </div>
@@ -54,7 +58,7 @@ const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="service-section">
+      <section className="service-section" data-bg-color="light">
         
         <div className="text-container">
           <h2>Digital Product Development & Consulting: From Concept to Impact</h2>

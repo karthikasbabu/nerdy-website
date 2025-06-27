@@ -45,7 +45,7 @@ const OurStory: React.FC = () => {
           >
             <SwiperSlide>
               
-              <div className="card" style={{ width: "100%" }}>
+              <div className="story-card" style={{ width: "100%" }}>
                 <Image src={missionImage} alt="Our Mission" className="card-image" />
                 <h3 className="card-heading">Our Mission</h3>
                 <p className="card-description">
@@ -56,7 +56,7 @@ const OurStory: React.FC = () => {
             </SwiperSlide>
 
             <SwiperSlide>
-              <div className="card" style={{ width: "100%" }}>
+              <div className="story-card" style={{ width: "100%" }}>
                 <Image src={visionImage} alt="Our Vision" className="card-image" />
                 <h3 className="card-heading">Our Vision</h3>
                 <p className="card-description">
@@ -78,14 +78,14 @@ const OurStory: React.FC = () => {
           >
             <SwiperSlide>
               <div style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
-                <div className="card" style={{ width: "50%" }}>
+                <div className="story-card" style={{ width: "50%" }}>
                   <Image src={missionImage} alt="Our Mission" className="card-image" />
                   <h3 className="card-heading">Our Mission</h3>
                   <p className="card-description">
                     To empower our clients success by consistently delivering exceptional, reliable solutions and services, fostered by a culture of integrity, continuous improvement, and mutual respect within an empowered team.
                   </p>
                 </div>
-                <div className="card" style={{ width: "50%" }}>
+                <div className="story-card" style={{ width: "50%" }}>
                   <Image src={visionImage} alt="Our Vision" className="card-image" />
                   <h3 className="card-heading">Our Vision</h3>
                   <p className="card-description">

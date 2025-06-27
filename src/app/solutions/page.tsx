@@ -3,6 +3,7 @@ import Footer from '../Footer'; // Footer from the home folder
 import SolutionsPageContent from './SolutionsPageContent'; // Solutions page content
 import Navbar from '../Navbar';
 import ServicesPage from './servicespage';
+import WhatsAppButton from './whatsapp';
 
 export default function SolutionsPage() {
   return (
@@ -16,6 +17,7 @@ export default function SolutionsPage() {
         <Navbar transparent={true} />
         <main className="content-wrapper">
           <SolutionsPageContent /> {/* Solutions content */}
+          <WhatsAppButton />
         </main>
         <ServicesPage />
         <Footer /> {/* Footer */}

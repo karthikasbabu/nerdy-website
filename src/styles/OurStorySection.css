@@ -13,7 +13,7 @@
   overflow: hidden;
 }
 
-.heading {
+.story-card .heading {
   font-size: 70px;
   font-weight: 400;
   margin-bottom: 2rem;
@@ -21,7 +21,7 @@
   font-family: Arial, sans-serif;
 }
 
-.description {
+.story-card .description {
   font-size: 20px;
   line-height: 1.8;
   margin-bottom: 1.5rem;
@@ -30,7 +30,7 @@
   font-family: Arial, sans-serif;
 }
 
-.card {
+.story-card {
   background: linear-gradient(180deg, #FFF 0%, rgba(255, 212, 0, 0.00) 100%);
   border-radius: 1rem;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -49,25 +49,25 @@
   position: relative;
 }
 
-.card:hover {
+.story-card:hover {
   transform: scale(1.05);
  z-index: 10; 
 }
 
-.card-image {
+.story-card .card-image {
   width: 100%;
   height: 121px;
   object-fit: cover;
   border-radius: 0.5rem;
 }
 
-.card-heading {
+.story-card .card-heading {
   font-size: 24px;
   font-weight: 500;
   margin: 1rem 0 0.5rem;
 }
 
-.card-description {
+.story-card .card-description {
   font-size: 16px;
   color: #000;
   font-weight: 400;
@@ -94,7 +94,7 @@
   overflow: visible; /* Ensure individual slides allow overflow */
 }
 
-.horizontal-card {
+.story-card .horizontal-card {
   display: flex;
   flex-direction: row;
   background: linear-gradient(180deg, #FFF 0%, rgba(255, 212, 0, 0.00) 100%);
@@ -108,7 +108,7 @@
   overflow: hidden;
 }
 
-.horizontal-card-image {
+.story-card .horizontal-card-image {
   flex-shrink: 0;
   width: 40%;
   height: 100%;
@@ -116,14 +116,14 @@
   border-radius: 0.5rem;
 }
 
-.horizontal-card-content {
+.story-card .horizontal-card-content {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
 }
 
-.card-list {
+.story-card .card-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem 1.5rem;
@@ -131,7 +131,7 @@
   list-style-type: disc;
 }
 
-.card-list li {
+.story-card .card-list li {
   font-size: 16px;
   line-height: 1.6;
   color: #000;
@@ -140,21 +140,12 @@
 
 
 /* Hide combined cards slide by default (for <480px) */
-.combined-cards-slide {
+.story-card .combined-cards-slide {
   display: none !important;
 }
 
 /* Show combined cards slide and hide individual mission/vision slides at ≥480px */
-@media (min-width: 480px) {
-  .combined-cards-slide {
-    display: flex !important;
-  }
-  /* Optionally hide individual mission/vision slides if needed */
-  .single-card-slide:nth-child(1),
-  .single-card-slide:nth-child(2) {
-    display: none !important;
-  }
-}
+
 
 
 @media (min-width: 900px) and (max-width: 1024px){
@@ -162,38 +153,39 @@
        padding-left: 80px;
         padding-right: 80px;
     }
-    .card{
+    .story-card{
     height: 400px;
   }
-  .card-image{
+  .story-card .card-image{
     height: 121px;
   }
 }
-@media (min-width: 500px) and (max-width: 899px) {
+@media (min-width: 601px) and (max-width: 899px) {
   .content-container {
     padding-left: 80px;
     padding-right: 80px;
   }
 
-  .card {
-    height: 400px;
+  .story-card {
+    height: 500px;
     display: flex;
     justify-content: flex-start; /* Align content to the top */
     text-align: left;     /* Center text alignment */
   }
 
-  .card-image {
+  .story-card .card-image {
     width: auto;           /* Maintain proportional width */
     margin-bottom: 1rem;   /* Space between image and text */
+    height: 121px;
   }
 
-  .card-heading {
+  .story-card .card-heading {
     font-size: 1.6rem;     /* Adjust heading size */
     margin-top: 1rem;      /* Add spacing above heading */
     text-align: left;
   }
 
-  .card-description {
+  .story-card .card-description {
     font-size: 0.9rem;     /* Slightly larger description text */
     margin-top: 0.5rem;    /* Space above description */
     line-height: 1.4;      /* Improve readability */
@@ -203,49 +195,50 @@
 }
 
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .content-container{
     padding-top: 30px;
     padding-bottom: 30px;
   }
-  .card{
-    height: 400px;
+  .story-card{
+    height: 450px;
+    
   }
-  .heading {
+  .story-card .heading {
     font-size: 1.8rem;
   }
-  .description {
+  .story-card .description {
     font-size: 0.8rem;
   }
-  .card-heading {
+  .story-card .card-heading {
     font-size: 1.8rem;
   }
-  .card-description {
+  .story-card .card-description {
     font-size: 0.8rem;
   }
 
   /* Make horizontal-card image appear above content */
-  .horizontal-card {
+  .story-card .horizontal-card {
     display: flex;
     flex-direction: column; /* Stack children vertically */
     align-items: center; /* Center horizontally */
     text-align: left;
   }
 
-  .horizontal-card-image {
+  .story-card .horizontal-card-image {
     width: 100%; /* Full width */
     height: 131px; /* Fixed height */
     margin-bottom: 1rem;
   }
 
-  .horizontal-card-content {
+  .story-card .horizontal-card-content {
     width: 100%; /* Full width content */
     display: flex;
     flex-direction: column;
     
     text-align: left;
   }
-.horizontal-card-content {
+.story-card .horizontal-card-content {
     margin-top: -50px; /* Reduced spacing below the content */
   }
   /* Move the ul to appear near the image */
