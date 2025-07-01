@@ -31,7 +31,7 @@ const Roles = () => {
       experience: "12+ years",
     },
     {
-      title: "Senior SRE",
+      title: "Senior Site Reliability Engineer",
       location: "Hybrid",
       type: "Full-Time",
       experience: "8+ years",
