@@ -5,7 +5,7 @@ IMAGE_NAME="nerdy-web"
 IMAGE_TAG="latest"
 DOCKERFILE_PATH="/NI/nerdy-website/Dockerfile"
 APP_DIR="/NI/nerdy-website"
-PUBLIC_DIR="${APP_DIR}/public"
+PUBLIC_DIR="$APP_DIR/public"
 
 # Set target branch: 'develop' or 'main'
 BRANCH="develop"
