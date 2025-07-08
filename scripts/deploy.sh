@@ -42,7 +42,7 @@ while true; do
         exit 1
     fi
 
-    sleep 2  # wait before retrying
+    sleep 2  
 done
 
 # Build the Docker image
@@ -56,7 +56,7 @@ fi
 
 # Run the Docker container
 echo "Running Docker container..."
-docker run -d --name nerdy-web -p 80:3000 "${IMAGE_NAME}:${IMAGE_TAG}"
+docker run -d --name nerdy-web -p 3000:3000 "${IMAGE_NAME}:${IMAGE_TAG}"
 
 if [ $? -ne 0 ]; then
     echo "Docker container failed to start."
