@@ -19,8 +19,9 @@ docker stop nerdy-web
 docker rm nerdy-web 
 
 # Loop until a valid rename is done
-echo $APP_DIR
-echo $PUBLIC_DIR
+echo "APP_DIR: $APP_DIR"
+echo "PUBLIC_DIR: $PUBLIC_DIR"
+
 cd "$PUBLIC_DIR" || exit 1
 while true; do
     if [ "$BRANCH" == "develop" ]; then
