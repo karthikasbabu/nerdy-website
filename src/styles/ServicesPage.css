@@ -1,6 +1,4 @@
-body{
-  font-family: Arial, sans-serif;
-}
+
 .services-page {
   display: flex;
   flex-direction: column;
@@ -10,6 +8,7 @@ body{
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 250px;
+  background-color: white;
 }
 
 .service-section {
@@ -45,6 +44,39 @@ body{
   margin-top: 15px;
   margin-bottom: 10px; /* Adds gap below the heading */
   font-family: Arial, sans-serif;
+}
+
+.cta-button {
+  background-color: #f4d738; /* Nerdience Yellow */
+  color: #000;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  -webkit-appearance: none; /* Fix for Safari button rendering */
+}
+
+.cta-button .arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #ffd500;
+  transform: translateY(-2px);
+}
+
+.cta-button:hover .arrow {
+  transform: translateX(5px);
 }
 
 
@@ -184,5 +216,11 @@ font-family: Arial, sans-serif;
 
   .text-container a {
     font-size: 12px;
+  }
+  .text-container .subheading1{
+    font-size: 24px;
+  }
+  .text-container .sub-heading{
+    font-size: 23px;
   }
 }

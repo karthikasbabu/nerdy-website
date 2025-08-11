@@ -23,9 +23,6 @@ jobs:
       - uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
-      - run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} << 'EOF'
-            set -e
-            cd /NI/nerdy-website 
-            chmod +x ./scripts/deploy.sh && ./scripts/deploy.sh
-          EOF 
+      - run: >
+          ssh -o StrictHostKeyChecking=no ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }}
+          "set -e && cd /NI/nerdy-website && chmod +x ./scripts/deploy.sh && ./scripts/deploy.sh"
