@@ -1,2 +1,2 @@
 # nerdy-website
-Nerdience website Repository 
+Nerdience website Repository
