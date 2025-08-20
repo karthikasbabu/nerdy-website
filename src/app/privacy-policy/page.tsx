@@ -12,7 +12,7 @@ function PrivacyContent() {
         <p className="effective-date">Effective Date: 30.05.2025 | Version: 1.0</p>
 
         <p>
-          At <b>Nerdience Technologies Private Limited</b> ("we", "our", or "us"),
+          At <b>Nerdience Technologies Private Limited</b>,
           your privacy is important to us. We are committed to respecting and
           protecting the personal information of our clients, partners, and
           website visitors. This Privacy Policy outlines how we collect, use,
@@ -69,7 +69,7 @@ function PrivacyContent() {
           <li>Request deletion (where legally allowed)</li>
         </ul>
         <p>
-          Contact us at{" "}
+          Contact us at
           <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> to
           exercise these rights.
         </p>
@@ -109,10 +109,10 @@ function PrivacyContent() {
         <p>
           Nerdience Technologies Private Limited <br />
           Level 2, Abad Nucleus, Maradu, Cochin, Kerala <br />
-          Email:{" "}
+          Email:
           <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> <br />
           Phone: +91 7736774080 <br />
-          Website:{" "}
+          Website:
           <a href="https://www.nerdience.com" target="_blank">
             www.nerdience.com
           </a>

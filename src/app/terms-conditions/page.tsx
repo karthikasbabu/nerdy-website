@@ -13,11 +13,11 @@ function TermsContent() {
 
 
         <p>
-          These General Terms and Conditions ("Terms") govern the provision of IT solutions
-          and consulting services ("Services") by{" "}
+          These General Terms and Conditions govern the provision of IT solutions
+          and consulting services by
           <b>Nerdience Technologies Private Limited</b>, a company incorporated under the
           laws of India, with its principal office at Abad, Maradu, Cochin, Kerala
-          ("Nerdience", "we", "us", or "our") to its clients ("Client", "you", or "your").
+           to its clients.
         </p>
 
         <h2>1. Scope of Services</h2>
@@ -111,10 +111,10 @@ function TermsContent() {
         <p>
           Nerdience Technologies Private Limited <br />
           Level 2, Abad Nucleus, Maradu, Cochin, Kerala <br />
-          Email:{" "}
+          Email:
           <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> <br />
           Phone: +91 7736774080 <br />
-          Website:{" "}
+          Website:
           <a href="https://www.nerdience.com" target="_blank">
             www.nerdience.com
           </a>
