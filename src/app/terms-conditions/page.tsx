@@ -14,7 +14,7 @@ function TermsContent() {
 
         <p>
           These General Terms and Conditions govern the provision of IT solutions
-          and consulting services by
+          and consulting services by, 
           <b>Nerdience Technologies Private Limited</b>, a company incorporated under the
           laws of India, with its principal office at Abad, Maradu, Cochin, Kerala
            to its clients.
@@ -68,7 +68,7 @@ function TermsContent() {
         <h2>6. Warranties and Disclaimers</h2>
         <p>
           We warrant that services will be delivered with reasonable skill and care. Except as
-          expressly stated, services are provided "as is" without warranties of merchantability or
+          expressly stated, services are provided without warranties of merchantability or
           fitness for a particular purpose.
         </p>
 
