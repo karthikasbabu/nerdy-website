@@ -1,0 +1,262 @@
+/* General Page Wrapper */
+.pageWrapper {
+    background-color: #fff;
+    font-family: "Inter", sans-serif;
+    color: #111;
+    line-height: 1.6;
+  }
+  
+  /* ---------------- HERO SECTION ---------------- */
+  .hero {
+    background: url("/images/cloud-hero-bg.jpg") center/cover no-repeat;
+    padding: 140px 20px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+  
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .heroContent {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .heroContent h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  .heroContent p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+  
+  /* ---------------- WHAT WE OFFER ---------------- */
+  .offerSection {
+    padding: 80px 20px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+  }
+  
+  .offerSection h2 {
+    font-size: 2rem;
+    color: #fbbf24; /* Yellow */
+    margin-bottom: 20px;
+  }
+  
+  .offerSection p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  
+  /* ---------------- CORE SERVICES ---------------- */
+  .coreServices {
+    background: linear-gradient(to bottom, #fff, #fef3c7);
+    padding: 80px 20px;
+    text-align: center;
+  }
+  
+  .coreServices h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #111;
+  }
+  
+  .serviceCards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  
+  .card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.2);
+  }
+  
+  .card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #111;
+  }
+  
+  .card p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  .card .button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  
+  .card .button:hover {
+    background: #fbbf24;
+    color: #111;
+    transform: scale(1.05);
+  }
+  
+  /* ---------------- CTA SECTION ---------------- */
+  .ctaSection {
+    padding: 100px 20px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+  }
+  
+  .ctaSection h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  .ctaSection h2 span {
+    color: #fbbf24;
+  }
+  
+  .ctaSection p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+  
+  .ctaSection .ctaButton {
+    padding: 14px 28px;
+    background: #fbbf24;
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  
+  .ctaSection .ctaButton:hover {
+    background: #fff;
+    color: #111;
+    transform: scale(1.05);
+  }
+  
+  /* ---------------- IMPACT SECTION ---------------- */
+  .impactSection {
+    padding: 80px 20px;
+    background: #fff;
+    text-align: center;
+  }
+  
+  .impactSection h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #111;
+  }
+  
+  .impactCards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+  
+  .impactCard {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .impactCard img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .impactCard p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #111;
+  }
+  
+  .impactCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.15);
+  }
+  
+  .viewMore {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #111;
+    border-radius: 8px;
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .viewMore:hover {
+    background: #111;
+    color: #fff;
+  }
+  
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 992px) {
+    .heroContent h1 {
+      font-size: 2.4rem;
+    }
+  
+    .serviceCards {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .impactCards {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .heroContent h1 {
+      font-size: 2rem;
+    }
+  
+    .heroContent p {
+      font-size: 1rem;
+    }
+  
+    .card {
+      width: 100%;
+    }
+  
+    .impactCard {
+      width: 100%;
+    }
+  }
+  

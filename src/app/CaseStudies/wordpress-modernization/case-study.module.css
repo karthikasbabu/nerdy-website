@@ -1,0 +1,162 @@
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 4rem;
+  }
+  
+  .header {
+    padding: 1rem 0 1.25rem;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 1.5rem;
+  }
+  
+  .kicker {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.25rem;
+  }
+  
+  .title {
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0.25rem 0 0.5rem;
+    font-weight: 700;
+  }
+  
+  .meta {
+    color: #666;
+    font-size: 0.95rem;
+  }
+  
+  .block {
+    margin: 2rem 0;
+  }
+  
+  .block h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .block h3 {
+    font-size: 1.1rem;
+    margin: 1rem 0 0.5rem;
+  }
+  
+  .block h4 {
+    font-size: 1rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  .tableWrap {
+    overflow-x: auto;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  
+  .table th,
+  .table td {
+    border: 1px solid #e5e5e5;
+    padding: 0.6rem 0.7rem;
+    vertical-align: top;
+  }
+  
+  .table th {
+    background: #fafafa;
+    font-weight: 600;
+    text-align: left;
+  }
+  
+  .code {
+    background: #0f172a;
+    color: #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  
+  .figure {
+    margin: 1rem 0;
+    text-align: center;
+  }
+  
+  .image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  
+  .figure figcaption {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.6rem;
+  }
+  .breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+  
+  .breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+  
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  
+  .downloadBtn {
+    display: inline-block;
+    background: #0f172a;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .downloadBtn:hover {
+    background: #1e293b;
+  }
+  
+  .ctaBlock {
+    text-align: center;
+    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    padding: 3rem 1.5rem;
+    margin-top: 3rem;
+    border-radius: 16px;
+  }
+  
+  .ctaBlock h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .ctaBlock p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+  }
+  
