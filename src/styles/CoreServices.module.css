@@ -1,0 +1,83 @@
+/* Section background */
+.coreServices {
+    padding: 6rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8e1, #ffe082, #ffca28);
+  }
+  
+  /* Title */
+  .title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #111;
+  }
+  
+  /* Wrapper for cards */
+  .cardsWrapper {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  /* Card design */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Card Title */
+  .cardTitle {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 1rem;
+  }
+  
+  /* Card Text */
+  .cardText {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Button */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #111;
+    color: #fff;
+    padding: 0.8rem 1.8rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  .button:hover {
+    background: #333;
+    transform: scale(1.05);
+  }
+  
+  /* Arrow Icon */
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+  

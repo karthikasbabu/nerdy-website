@@ -111,6 +111,23 @@ body {
   color: #111;
 }
 
+.ctaButton {
+  padding: 0.9rem 2rem;
+  background: linear-gradient(90deg, #ffcc00, #fffb14);
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 15px rgba(255, 153, 0, 0.4);
+}
+
 /* Buttons and layout */
 .contact-button-wrapper {
   position: absolute;
