@@ -69,7 +69,7 @@ const HeroSection: React.FC = () => {
         <div className="logo-wrapper z-10" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
          <Image 
   src={logo} // Optional fallback if logo.src is undefined
-  alt="NERDIENCE Logo"
+  alt="NERDIENCE"
   className="logo"/>
         </div>
 

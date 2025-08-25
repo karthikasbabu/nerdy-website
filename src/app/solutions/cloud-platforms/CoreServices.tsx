@@ -33,7 +33,7 @@ const CoreServices = () => {
             and automated monitoring. Our X OPS solution helps you improve 
             deployment velocity, maintain service uptime, and ensure operational resilience.
           </p>
-          <a href="/solutions/x-ops" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +63,7 @@ const CoreServices = () => {
             enterprise with custom cloud architectures, cost optimization, 
             and hands-free management.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"

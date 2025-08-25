@@ -3,6 +3,7 @@ import React, { Suspense } from "react";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import "../../styles/PrivacyPolicy.css";
+import ScrollButton from "../ScrollButton";
 
 function PrivacyContent() {
   return (
@@ -69,8 +70,8 @@ function PrivacyContent() {
           <li>Request deletion (where legally allowed)</li>
         </ul>
         <p>
-          Contact us at
-          <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> to
+          <b>Contact us at </b>
+          <a href="mailto:info@nerdience.com">info@nerdience.com</a> to
           exercise these rights.
         </p>
 
@@ -110,8 +111,9 @@ function PrivacyContent() {
           Nerdience Technologies Private Limited <br />
           Level 2, Abad Nucleus, Maradu, Cochin, Kerala <br />
           Email:
-          <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> <br />
-          Phone: +91 7736774080 <br />
+          <a href="mailto:info@nerdience.com">info@nerdience.com</a> <br />
+          Phone:  
+          <a href="tel:+91 7736774080">+91 7736774080</a> <br />
           Website:
           <a href="https://www.nerdience.com" target="_blank">
             www.nerdience.com
@@ -130,6 +132,7 @@ export default function PrivacyPolicy() {
   <Suspense fallback={<div>Loading...</div>}>
     <PrivacyContent />
   </Suspense>
+  <ScrollButton/>
 </main>
       <Footer />
     </div>

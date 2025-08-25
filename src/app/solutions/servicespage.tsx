@@ -7,7 +7,7 @@ import "../../styles/ServicesPage.css";
 
 import cloudImg from "../../images/cloud_image.jpg";
 import dataImg from "../../images/Data_ai.jpg";
-import digitalImg from "../../images/Digital_products.jpg";
+import digitalImg from "public/images/Digital_products.jpg";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -71,48 +71,6 @@ const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ======================== Data & AI ======================== */}
-      <section className="service-block" data-bg-color="light">
-        <div className="service-grid inverse">
-          <motion.div
-            className="service-media"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.35 }}
-          >
-            <Image src={dataImg} alt="Data and AI" fill className="media-img" />
-          </motion.div>
-
-          <motion.div
-            className="service-text"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2 className="service-title">Data &amp; AI</h2>
-
-            <motion.ul
-              className="service-list"
-              variants={staggerList}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.4 }}
-            >
-              <motion.li className="list-row hoverable" variants={listItem}>
-                Data Lake BI
-              </motion.li>
-              <motion.li className="list-row hoverable" variants={listItem}>
-                AI &amp; ML
-              </motion.li>
-            </motion.ul>
-
-            <Link className="explore-link" href="/solutions/data-ai">
-              Explore Data &amp; AI
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
       {/* ======================== Digital Products ======================== */}
       <section className="service-block" data-bg-color="light">
         <div className="service-grid">
@@ -162,6 +120,48 @@ const ServicesPage: React.FC = () => {
             transition={{ duration: 0.35 }}
           >
             <Image src={digitalImg} alt="Digital Products" fill className="media-img" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ======================== Data & AI ======================== */}
+      <section className="service-block" data-bg-color="light">
+        <div className="service-grid inverse">
+          <motion.div
+            className="service-media"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.35 }}
+          >
+            <Image src={dataImg} alt="Data and AI" fill className="media-img" />
+          </motion.div>
+
+          <motion.div
+            className="service-text"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeInUp}
+          >
+            <h2 className="service-title">Data &amp; AI</h2>
+
+            <motion.ul
+              className="service-list"
+              variants={staggerList}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.4 }}
+            >
+              <motion.li className="list-row hoverable" variants={listItem}>
+                Data Lake BI
+              </motion.li>
+              <motion.li className="list-row hoverable" variants={listItem}>
+                AI &amp; ML
+              </motion.li>
+            </motion.ul>
+
+            <Link className="explore-link" href="/solutions/data-ai">
+              Explore Data &amp; AI
+            </Link>
           </motion.div>
         </div>
       </section>

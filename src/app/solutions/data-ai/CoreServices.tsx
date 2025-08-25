@@ -33,7 +33,7 @@ const CoreServices = () => {
             enterprise-grade BI platforms. Empower stakeholders with real-time
             insights and dashboards.
           </p>
-          <a href="/solutions/x-ops" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +62,7 @@ const CoreServices = () => {
             Leverage machine learning and AI-driven automation to improve customer
             experiences, optimize operations, and accelerate innovation.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"

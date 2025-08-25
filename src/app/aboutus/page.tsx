@@ -9,6 +9,7 @@ import GrowTogetherSection from './GrowTogether';
 import DesignHeroSection from './SolutionHighlights';
 import Footer from '../Footer';
 import OurStorySection from './OurStorySection';
+import ScrollButton from '../ScrollButton';
 
 
 
@@ -32,7 +33,7 @@ export default function Join() {
     
        <GrowTogetherSection />
        <DesignHeroSection />
-       
+       <ScrollButton />
 
         </main>
         <Footer/>

@@ -7,6 +7,8 @@ import DigitalHeroSection from "./DigitalHeroSection";
 import WhatWeOffer from "./WhatWeOffer";
 import CoreServices from './CoreServices';
 import CTA from "./CTA";
+import ScrollButton from "@/app/ScrollButton";
+import WhatsAppButton from "../whatsapp";
 
 export default function DigitalProductsPage() {
   return (
@@ -25,6 +27,8 @@ export default function DigitalProductsPage() {
           <WhatWeOffer />
           <CoreServices />
           <CTA />
+          <WhatsAppButton />
+          <ScrollButton />
         </main>
 
         {/* Footer */}

@@ -74,7 +74,7 @@ const CaseStudiesMain = () => {
       <section className={styles.ctaSection}>
         <h2>
           Let’s Build{" "}
-          <span className={styles.gradientText}>Your Success Story</span>
+          <span className={styles.gradientText2}>Your Success Story</span>
         </h2>
         <p>
           Ready to innovate and scale fearlessly? Partner with Nerdience for
