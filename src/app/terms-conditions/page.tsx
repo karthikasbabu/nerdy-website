@@ -3,6 +3,7 @@ import React, { Suspense } from "react";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import "../../styles/TermsConditions.css";
+import ScrollButton from "../ScrollButton";
 
 function TermsContent() {
   return (
@@ -112,8 +113,9 @@ function TermsContent() {
           Nerdience Technologies Private Limited <br />
           Level 2, Abad Nucleus, Maradu, Cochin, Kerala <br />
           Email:
-          <a href="mailto:privacy@nerdience.com">privacy@nerdience.com</a> <br />
-          Phone: +91 7736774080 <br />
+          <a href="mailto:info@nerdience.com">info@nerdience.com</a> <br />
+          Phone: 
+          <a href="tel:+91 7736774080">+91 7736774080</a> <br />
           Website:
           <a href="https://www.nerdience.com" target="_blank">
             www.nerdience.com
@@ -132,6 +134,7 @@ export default function TermsConditions() {
   <Suspense fallback={<div>Loading...</div>}>
             <TermsContent />
           </Suspense>
+          <ScrollButton />
         </main>
         <Footer />
       </div>

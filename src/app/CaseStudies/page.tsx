@@ -4,6 +4,7 @@ import Head from "next/head";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import CaseStudiesMain from "./MainPage";
+import ScrollButton from "../ScrollButton";
 
 export default function CaseStudies() {
   return (
@@ -16,6 +17,7 @@ export default function CaseStudies() {
         <Navbar />
         <main className="content-wrapper">
           <CaseStudiesMain />
+          <ScrollButton />
         </main>
         <Footer />
       </div>

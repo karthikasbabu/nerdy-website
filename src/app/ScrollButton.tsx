@@ -29,7 +29,7 @@ const ScrollButton = () => {
       {/* Down Button */}
       <motion.button
         onClick={scrollToBottom}
-        className="p-3 rounded-full bg-yellow-400 text-black shadow-lg hover:bg-black hover:text-white transition"
+        className="p-3 rounded-full bg-yellow-400 text-black shadow-lg hover:bg-black hover:text-white transition font-extrabold text-2xl"
         whileHover={{ scale: 1.1 }}
       >
         ↓
@@ -39,7 +39,7 @@ const ScrollButton = () => {
       {showTop && (
         <motion.button
           onClick={scrollToTop}
-          className="p-3 rounded-full bg-yellow-400 text-black shadow-lg hover:bg-black hover:text-white transition"
+          className="p-3 rounded-full bg-yellow-400 text-black shadow-lg hover:bg-black hover:text-white transition font-extrabold text-2xl"
           whileHover={{ scale: 1.1 }}
         >
           ↑

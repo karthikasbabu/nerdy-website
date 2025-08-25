@@ -31,7 +31,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           We help businesses align technology with strategy, ensuring scalability and efficiency. Our experts guide you through digital challenges with tailored solutions.
           </p>
-          <a href="/solutions/x-ops" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +59,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Create powerful, responsive web applications that deliver seamless performance across platforms. From concept to deployment, we ensure speed, security, and scalability.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Deliver engaging mobile experiences with custom-built iOS, Android, and cross-platform apps. We focus on usability, performance, and business impact.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -113,7 +113,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Manage content with ease using flexible and secure Content Management Systems. Our CMS solutions streamline publishing and improve digital workflows.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -140,7 +140,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Eliminate manual tasks with intelligent automation that enhances productivity. We design solutions to accelerate workflows and reduce operational costs.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +167,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Build scalable and conversion-focused ecommerce platforms tailored to your business. From storefront design to secure payment systems, we’ve got you covered.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -194,7 +194,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Architect and deliver resilient platforms designed for growth and performance. Our engineering approach ensures reliability, security, and future readiness.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -221,7 +221,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Accelerate product delivery with modern CI/CD pipelines and DevOps practices. Empower teams with streamlined workflows and faster release cycles.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -249,7 +249,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Ensure successful product launches with well-structured rollout strategies. We minimize risks and maximize adoption through planning and execution.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -276,7 +276,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Gain full visibility into your systems with advanced monitoring and analytics. Our observability solutions detect issues early and improve performance.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -303,7 +303,7 @@ const CoreServices = () => {
           <p className={styles.cardText}>
           Upgrade legacy systems with modern architectures and technologies. We help you stay competitive with scalable, cloud-native applications.
           </p>
-          <a href="/solutions/x-cloud" className={styles.button}>
+          <a href="/contactus?let'scollaborate" className={styles.button}>
             <span>Learn More</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"

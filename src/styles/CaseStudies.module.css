@@ -14,7 +14,7 @@
   }
   
   .gradientText {
-    background: linear-gradient(90deg, #6c1b00 0%, #a06204 50%, #b89407 100%);
+    background: linear-gradient(90deg, #ffdd36 0%, #ffd400 50%, #f0c801 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -23,7 +23,7 @@
     font-size: 1.2rem;
     max-width: 700px;
     margin: 0 auto;
-    color: #cccccc;
+    color: #f0f0f0;
   }
   
   /* Grid Section */
@@ -90,12 +90,12 @@
   }
   
   .ctaLink:hover {
-    color: #5e4917;
+    color: #ffe418;
   }
   
   /* CTA Section */
   .ctaSection {
-    background: linear-gradient(180deg, #fff082 0%, #f2ae02 100%);
+    background: linear-gradient(180deg, #fceea5 0%, #fdda2c 100%);
     text-align: center;
     padding: 6rem 2rem;
   }
@@ -104,6 +104,12 @@
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
+  }
+  
+  .gradientText2 {
+    background: linear-gradient(90deg, #6c1b00 0%, #a06204 50%, #8f7302 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   
   .ctaSection p {

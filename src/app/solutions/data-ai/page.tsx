@@ -7,6 +7,8 @@ import DataHeroSection from "./DataHeroSection";
 import WhatWeOffer from "./WhatWeOffer";
 import CoreServices from './CoreServices';
 import CTA from "./CTA";
+import ScrollButton from "@/app/ScrollButton";
+import WhatsAppButton from "../whatsapp";
 
 export default function DataAIPage() {
   return (
@@ -25,6 +27,8 @@ export default function DataAIPage() {
           <WhatWeOffer />
           <CoreServices />
           <CTA />
+          <WhatsAppButton />
+          <ScrollButton/>
         </main>
 
         {/* Footer */}
