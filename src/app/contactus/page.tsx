@@ -4,7 +4,7 @@ import Locations from "./Locations"; // Should point to /app/contactus/Locations
 import Footer from "../Footer"; // Should point to /app/Footer.tsx
 import Navbar from "../Navbar"; // Should point to /app/Navbar.tsx
 import GrowTogetherSection from "../aboutus/GrowTogether";
-import WhatsAppButton from '../solutions/whatsapp';
+//import WhatsAppButton from '../solutions/whatsapp';
 
 
 
@@ -17,7 +17,6 @@ export default function ContactPage() {
      <Suspense fallback={<div>Loading...</div>}>
       <Contact />
     </Suspense>
-    <WhatsAppButton/>
       <Locations/>
       <GrowTogetherSection />
       </main>

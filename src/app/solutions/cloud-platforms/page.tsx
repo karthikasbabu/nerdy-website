@@ -7,7 +7,7 @@ import WhatWeOffer from "./WhatWeOffer";
 import CoreServices from './CoreServices';
 import CTA from "./CTA";
 import ScrollButton from "@/app/ScrollButton";
-import WhatsAppButton from "../whatsapp";
+//import WhatsAppButton from "../whatsapp";
 
 export default function CloudPlatformsPage() {
   return (
@@ -22,11 +22,11 @@ export default function CloudPlatformsPage() {
 
         {/* Main Page Content */}
         <main className="content-wrapper">
+            
           <CloudHeroSection />
           <WhatWeOffer />
           <CoreServices />
           <CTA />
-          <WhatsAppButton />
           <ScrollButton />
         </main>
 
