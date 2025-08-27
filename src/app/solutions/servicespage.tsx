@@ -1,13 +1,8 @@
 "use client";
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import "../../styles/ServicesPage.css";
-
-import cloudImg from "../../images/cloud_image.jpg";
-import dataImg from "../../images/Data_ai.jpg";
-import digitalImg from "public/images/Digital_products.jpg";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -31,7 +26,22 @@ const ServicesPage: React.FC = () => {
     <div className="services-page" data-bg-color="light">
       {/* ======================== Cloud ======================== */}
       <section className="service-block" data-bg-color="light">
-        <div className="service-grid">
+        <div className="service-grid inverse">
+          <motion.div
+            className="service-media"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.35 }}
+          >
+            <video
+              src="/videos/cloud.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="media-img"
+            />
+          </motion.div>
+
           <motion.div
             className="service-text"
             initial="hidden"
@@ -59,14 +69,6 @@ const ServicesPage: React.FC = () => {
             <Link className="explore-link" href="/solutions/cloud-platforms">
               Explore Cloud Platform &amp; Managed Services
             </Link>
-          </motion.div>
-
-          <motion.div
-            className="service-media"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.35 }}
-          >
-            <Image src={cloudImg} alt="Cloud Platforms" fill className="media-img" priority />
           </motion.div>
         </div>
       </section>
@@ -119,7 +121,14 @@ const ServicesPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.35 }}
           >
-            <Image src={digitalImg} alt="Digital Products" fill className="media-img" />
+            <video
+              src="/videos/digital.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="media-img"
+            />
           </motion.div>
         </div>
       </section>
@@ -132,7 +141,14 @@ const ServicesPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.35 }}
           >
-            <Image src={dataImg} alt="Data and AI" fill className="media-img" />
+            <video
+              src="/videos/dataai.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="media-img"
+            />
           </motion.div>
 
           <motion.div

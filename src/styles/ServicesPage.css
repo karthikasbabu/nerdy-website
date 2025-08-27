@@ -149,3 +149,20 @@
   text-decoration: underline;
   padding-left: 6px;
 }
+.service-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px; /* 👈 adds the "frame" */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); /* subtle frame shadow */
+}
+
+.media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* same as Next.js Image fill */
+  display: block;
+  border-radius: 20px; /* match container radius */
+}
+

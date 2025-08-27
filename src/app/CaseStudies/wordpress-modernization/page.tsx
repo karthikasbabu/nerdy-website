@@ -195,10 +195,11 @@ function CaseStudyBody() {
             - echo "Deployed to Production"
 `}</code></pre>
 
-        <ul>
-          <li>Deployments to UAT are automated on push to <code>develop</code>.</li>
-          <li>Production deployments are manual (triggered only after UAT approval).</li>
-        </ul>
+        <ul style={{ marginTop: "24px" }}>
+  <li>Deployments to UAT are automated on push to <code>develop</code>.</li>
+  <li>Production deployments are manual (triggered only after UAT approval).</li>
+</ul>
+
       </section>
 
       {/* Code Quality */}
@@ -242,7 +243,7 @@ function CaseStudyBody() {
             </tbody>
           </table>
         </div>
-        <p>Site24x7 allowed proactive action before customers noticed issues.</p>
+        <p style={{ marginTop: "24px" }}>Site24x7 allowed proactive action before customers noticed issues.</p>
       </section>
 
       {/* Costs */}
@@ -292,7 +293,7 @@ function CaseStudyBody() {
             </tbody>
           </table>
         </div>
-        <p>
+        <p style={{ marginTop: "24px" }}>
           Total monthly cost: ~<b>$100</b> for two environments, significantly less than comparable AWS or
           GCP setups with managed services and monitoring.
         </p>
