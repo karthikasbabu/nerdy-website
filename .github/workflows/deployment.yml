@@ -30,4 +30,4 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no \
             ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} \
-            "bash /NI/nerdy-website/scripts/deploy.sh"
+            "bash /NI/nerdience.beta/scripts/deploy.sh"
