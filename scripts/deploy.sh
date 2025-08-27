@@ -3,8 +3,8 @@
 # Set variables
 IMAGE_NAME="nerdy-web"
 IMAGE_TAG="latest"
-DOCKERFILE_PATH="/NI/nerdy-website/Dockerfile"
-APP_DIR="/NI/nerdy-website"
+DOCKERFILE_PATH="/NI/nerdience.beta/Dockerfile"
+APP_DIR="/NI/nerdience.beta"
 PUBLIC_DIR="$APP_DIR/public"
 
 # Set target branch: 'develop' or 'main'
