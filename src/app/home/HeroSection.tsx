@@ -3,8 +3,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import logo from "@/images/nerdwhite.png"; // Replace with your logo path
 import "../../styles/globals.css";
-import Image from 'next/image';
-
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const HeroSection: React.FC = () => {
@@ -12,7 +11,7 @@ const HeroSection: React.FC = () => {
   const [isBottom, setIsBottom] = useState(false);
 
   const handleContactClick = () => {
-    router.push("/contactus"); // navigate to contactus page
+    router.push("/contactus"); 
   };
   const handleExploreClick = () => {
     router.push("/solutions");
@@ -21,25 +20,26 @@ const HeroSection: React.FC = () => {
     router.push("/");
   };
 
-    const handleScrollToNext = () => {
+  const handleScrollToNext = () => {
     if (isBottom) {
-      window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to the top
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      window.scrollBy({ top: window.innerHeight, behavior: "smooth" }); // Scroll to the next section
+      window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
     }
   };
 
   useEffect(() => {
     const checkIfBottom = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10); // Adjust threshold as needed
+      const { scrollTop, scrollHeight, clientHeight } =
+        document.documentElement;
+      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10);
     };
 
     window.addEventListener("scroll", checkIfBottom);
     return () => window.removeEventListener("scroll", checkIfBottom);
   }, []);
 
-  const videoSource = "/videos/banner_4.mp4"; // Path relative to the public folder
+  const videoSource = "/videos/banner_4.mp4";
 
   return (
     <>
@@ -55,8 +55,9 @@ const HeroSection: React.FC = () => {
           <source src={videoSource} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-         {/* Black Overlay */}
-      <div className="absolute inset-0 bg-black/50 z-0"></div>
+
+        {/* Black Overlay */}
+        <div className="absolute inset-0 bg-black/50 z-0"></div>
 
         {/* Get in Touch Button */}
         <div className="contact-button-wrapper z-10">
@@ -66,15 +67,13 @@ const HeroSection: React.FC = () => {
         </div>
 
         {/* Logo */}
-        <div className="logo-wrapper z-10" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
-         <Image 
-  src={logo} // Optional fallback if logo.src is undefined
-  alt="NERDIENCE"
-  className="logo"/>
+        <div
+          className="logo-wrapper z-10"
+          onClick={handleLogoClick}
+          style={{ cursor: "pointer" }}
+        >
+          <Image src={logo} alt="NERDIENCE" className="logo" />
         </div>
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/0"></div>
 
         {/* Content */}
         <div className="relative z-10 text-center px-6">
@@ -85,72 +84,74 @@ const HeroSection: React.FC = () => {
           </button>
         </div>
       </section>
-      {/* Scroll Button */}
+
+      {/* Scroll Button with Rectangle Background */}
       <div
-        className="fixed right-4 top-[89%] transform -translate-y-1/2 z-50 flex flex-col items-center md:top-[89%] sm:top-[80%]"
+        className="scroll-button-container fixed right-4 top-[89%] transform -translate-y-1/2 z-50 md:top-[89%] sm:top-[80%]"
+        style={{ pointerEvents: "none" }}
       >
-        {/* Text with black outline */}
-        <span
-          className="scroll-text text-white text-sm mb-2"
+        {/* Background rectangle */}
+        <div
+          aria-hidden
+          className="absolute -inset-1 rounded-xl shadow-md"
           style={{
-            writingMode: "vertical-lr",
-            transform: "rotate(180deg)",
-            letterSpacing: "0",
-            lineHeight: "1",
-            userSelect: "none",
-            cursor: "default",
-            textShadow:
-              "-1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black",
+            backgroundColor: "rgba(0,0,0,0.35)",
+            backdropFilter: "blur(2px)",
           }}
-        >
-          {isBottom ? "Top" : "Scroll"}
-        </span>
+        />
 
-        {/* Arrow with black outline */}
-        <button
-          onClick={handleScrollToNext}
-          aria-label={isBottom ? "Scroll to top" : "Scroll to next section"}
-          className="scroll-button"
-          style={{
-            background: "transparent", // keep transparent
-            border: "none", // no filled circle
-            padding: 0,
-          }}
+        {/* Foreground content */}
+        <div
+          className="relative flex flex-col items-center gap-2 px-1 py-2"
+          style={{ pointerEvents: "auto" }}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 16 25"
-            className="w-6 h-16"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <span
+            className="scroll-text text-white text-sm"
+            style={{
+              writingMode: "vertical-lr",
+              transform: "rotate(180deg)",
+              lineHeight: "1",
+              userSelect: "none",
+              cursor: "default",
+            }}
           >
-            {/* Arrowhead with black outline */}
-            <path
-              d={isBottom ? "M5 6l3-4 3 4" : "M5 18l3 4 3-4"}
-              stroke="black"
-              strokeWidth={2}
-            />
-            <path
-              d={isBottom ? "M5 6l3-4 3 4" : "M5 18l3 4 3-4"}
-              stroke="white"
-              strokeWidth={0.8}
-            />
+            {isBottom ? "Top" : "Scroll"}
+          </span>
 
-            {/* Line with black outline */}
-            <path d="M8 3v18" stroke="black" strokeWidth={2} />
-            <path
-              d="M8 3v18"
+          <button
+            onClick={handleScrollToNext}
+            aria-label={isBottom ? "Scroll to top" : "Scroll to next section"}
+            className="scroll-button"
+            style={{
+              background: "transparent",
+              border: "none",
+              padding: 0,
+            }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 16 25"
               stroke="white"
+              className="w-6 h-16"
               strokeWidth={0.8}
-              style={{
-                strokeDasharray: "20",
-                strokeDashoffset: isBottom ? "-20" : "20",
-                animation: `lineGrow ${isBottom ? "reverse" : "normal"} 2s linear infinite`,
-              }}
-            />
-          </svg>
-        </button>
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {/* Arrowhead */}
+              <path d={isBottom ? "M5 6l3-4 3 4" : "M5 18l3 4 3-4"} />
+              {/* Animated Line */}
+              <path
+                d="M8 3v18"
+                style={{
+                  strokeDasharray: "20",
+                  strokeDashoffset: isBottom ? "-20" : "20",
+                  animation: `lineGrow ${isBottom ? "reverse" : "normal"} 2s linear infinite`,
+                }}
+              />
+            </svg>
+          </button>
+        </div>
 
         <style jsx>{`
           @keyframes lineGrow {
@@ -164,8 +165,9 @@ const HeroSection: React.FC = () => {
               stroke-dashoffset: -20;
             }
           }
+
           @media (max-width: 768px) {
-            div {
+            :global(.scroll-button-container) {
               top: 83%;
             }
             svg {
@@ -178,9 +180,6 @@ const HeroSection: React.FC = () => {
           }
         `}</style>
       </div>
-
-
-
     </>
   );
 };

@@ -3,7 +3,7 @@ import React, { Suspense } from "react";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import "../../styles/TermsConditions.css";
-import ScrollButton from "../ScrollButton";
+//import ScrollButton from "../ScrollButton";
 
 function TermsContent() {
   return (
@@ -134,7 +134,6 @@ export default function TermsConditions() {
   <Suspense fallback={<div>Loading...</div>}>
             <TermsContent />
           </Suspense>
-          <ScrollButton />
         </main>
         <Footer />
       </div>

@@ -5,7 +5,7 @@ import Navbar from '../Navbar';
 import LifeAtNerdience from './LifeAtNerdience';
 import Roles from './roles';
 import Footer from '../Footer';
-import ScrollButton from '../ScrollButton';
+
 
 
 export default function Join() {
@@ -22,7 +22,6 @@ export default function Join() {
        <JoinPage />
        <LifeAtNerdience />
       <Roles />
-      <ScrollButton />
         
         <Footer />
         
