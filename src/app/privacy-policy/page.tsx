@@ -3,7 +3,7 @@ import React, { Suspense } from "react";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import "../../styles/PrivacyPolicy.css";
-import ScrollButton from "../ScrollButton";
+//import ScrollButton from "../ScrollButton";
 
 function PrivacyContent() {
   return (
@@ -132,7 +132,6 @@ export default function PrivacyPolicy() {
   <Suspense fallback={<div>Loading...</div>}>
     <PrivacyContent />
   </Suspense>
-  <ScrollButton/>
 </main>
       <Footer />
     </div>

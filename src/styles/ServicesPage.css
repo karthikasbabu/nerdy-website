@@ -132,7 +132,7 @@
 /* Hover effect like before */
 .list-row.hoverable:hover {
   color: #f2a000;
-  padding-left: 8px;
+
   border-color: rgba(242, 160, 0, 0.4);
 }
 
@@ -145,10 +145,23 @@
   text-decoration: none;
   transition: all 0.3s ease;
 }
+/* Add arrow */
+.explore-link::after {
+  content: "→"; /* arrow symbol */
+  font-size: 16px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
 .explore-link:hover {
   text-decoration: underline;
   padding-left: 6px;
 }
+
+.explore-link:hover::after {
+  transform: translateX(4px); /* smooth slide effect */
+  color: #f2a000; /* same color effect */
+}
+
 .service-media {
   position: relative;
   width: 100%;

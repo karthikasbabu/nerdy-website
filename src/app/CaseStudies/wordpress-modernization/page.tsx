@@ -5,7 +5,7 @@ import Footer from "@/app/Footer";
 import styles from "./case-study.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import ScrollButton from "@/app/ScrollButton";
+//import ScrollButton from "@/app/ScrollButton";
 
 export const metadata = {
   title: "Case Study: Modernizing WordPress with CI/CD, Docker & Composer | Nerdience",
@@ -391,7 +391,6 @@ export default function CaseStudyPage() {
       {/* Push content under the navbar (matches what we did on policy/terms pages) */}
       <main className="pt-28 md:pt-32">
         <CaseStudyBody />
-        <ScrollButton />
       </main>
       <Footer />
     </div>
