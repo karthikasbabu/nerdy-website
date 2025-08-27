@@ -10,13 +10,14 @@ PUBLIC_DIR="$APP_DIR/public"
 # Set target branch: 'develop' or 'main'
 BRANCH="develop"
 
+# Stop and remove any existing container
+docker stop nerdy-web 
+docker rm -f nerdy-web 
+
 # Pull the branch
 echo "Pulling from origin/${BRANCH}..."
 git pull origin "${BRANCH}"
 
-# Stop and remove any existing container
-docker stop nerdy-web 
-docker rm nerdy-web 
 
 # Loop until a valid rename is done
 echo "APP_DIR: $APP_DIR"
