@@ -66,5 +66,5 @@ if [ $? -ne 0 ]; then
     echo "Docker container failed to start."
     exit 1
 fi
-
+#
 echo "Deployment Successful !"
