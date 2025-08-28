@@ -62,6 +62,13 @@ docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" -f "${DOCKERFILE_PATH}" "$APP_DIR" 
     exit 1
 }
 
+# Remove container if it already exists
+if [ "$(docker ps -aq -f name=^nerdy-web$)" ]; then
+    echo "Removing existing container nerdy-web..."
+    docker stop nerdy-web 2>/dev/null || true
+    docker rm -f nerdy-web 2>/dev/null || true
+fi
+
 # Run the Docker container
 echo "Running Docker container..."
 docker run -d --name nerdy-web -p 3000:3000 "${IMAGE_NAME}:${IMAGE_TAG}" || {
