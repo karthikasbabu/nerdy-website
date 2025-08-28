@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import logo from "@/images/nerdwhite.png"; // Replace with your logo path
+import whiteLogo from "@/images/nerdwhite.png";
+import blackLogo from "@/images/nerdyblack.png"; // Add black logo
 import "../../styles/globals.css";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -9,9 +10,10 @@ import { useRouter } from "next/navigation";
 const HeroSection: React.FC = () => {
   const router = useRouter();
   const [isBottom, setIsBottom] = useState(false);
+  const [isOnWhite, setIsOnWhite] = useState(false);
 
   const handleContactClick = () => {
-    router.push("/contactus"); 
+    router.push("/contactus");
   };
   const handleExploreClick = () => {
     router.push("/solutions");
@@ -29,14 +31,20 @@ const HeroSection: React.FC = () => {
   };
 
   useEffect(() => {
-    const checkIfBottom = () => {
+    const checkScroll = () => {
       const { scrollTop, scrollHeight, clientHeight } =
         document.documentElement;
+
       setIsBottom(scrollTop + clientHeight >= scrollHeight - 10);
+
+      // Detect if hero section is fully scrolled (entering white section)
+      const heroHeight =
+        document.querySelector(".hero-section")?.clientHeight || 0;
+      setIsOnWhite(scrollTop >= heroHeight - 100);
     };
 
-    window.addEventListener("scroll", checkIfBottom);
-    return () => window.removeEventListener("scroll", checkIfBottom);
+    window.addEventListener("scroll", checkScroll);
+    return () => window.removeEventListener("scroll", checkScroll);
   }, []);
 
   const videoSource = "/videos/banner_4.mp4";
@@ -68,11 +76,16 @@ const HeroSection: React.FC = () => {
 
         {/* Logo */}
         <div
-          className="logo-wrapper z-10"
+          className="logo-wrapper z-20 fixed top-6 left-6"
           onClick={handleLogoClick}
           style={{ cursor: "pointer" }}
         >
-          <Image src={logo} alt="NERDIENCE" className="logo" />
+          <Image
+            src={isOnWhite ? blackLogo : whiteLogo}
+            alt="NERDIENCE"
+            className="logo"
+            priority
+          />
         </div>
 
         {/* Content */}
@@ -85,28 +98,14 @@ const HeroSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Scroll Button with Rectangle Background */}
+      {/* Scroll Button */}
       <div
         className="scroll-button-container fixed right-4 top-[89%] transform -translate-y-1/2 z-50 md:top-[89%] sm:top-[80%]"
-        style={{ pointerEvents: "none" }}
+        style={{ pointerEvents: "auto" }}
       >
-        {/* Background rectangle */}
-        <div
-          aria-hidden
-          className="absolute -inset-1 rounded-xl shadow-md"
-          style={{
-            backgroundColor: "rgba(0,0,0,0.35)",
-            backdropFilter: "blur(2px)",
-          }}
-        />
-
-        {/* Foreground content */}
-        <div
-          className="relative flex flex-col items-center gap-2 px-1 py-2"
-          style={{ pointerEvents: "auto" }}
-        >
+        <div className="relative flex flex-col items-center gap-2 px-1 py-2">
           <span
-            className="scroll-text text-white text-sm"
+            className="scroll-text text-sm text-white" // Always white
             style={{
               writingMode: "vertical-lr",
               transform: "rotate(180deg)",
@@ -132,7 +131,7 @@ const HeroSection: React.FC = () => {
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 16 25"
-              stroke="white"
+              stroke="white" // Always white
               className="w-6 h-16"
               strokeWidth={0.8}
               strokeLinecap="round"
@@ -146,7 +145,9 @@ const HeroSection: React.FC = () => {
                 style={{
                   strokeDasharray: "20",
                   strokeDashoffset: isBottom ? "-20" : "20",
-                  animation: `lineGrow ${isBottom ? "reverse" : "normal"} 2s linear infinite`,
+                  animation: `lineGrow ${
+                    isBottom ? "reverse" : "normal"
+                  } 2s linear infinite`,
                 }}
               />
             </svg>

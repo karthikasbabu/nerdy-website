@@ -119,22 +119,23 @@
   list-style: none;
   padding: 0;
 }
+
 .list-row {
   padding: 14px 0;
   border-bottom: 1px solid rgba(0,0,0,0.08);
   font-weight: 500;
   color: #0d0d0d;
-  cursor: pointer;
   position: relative;
   transition: all 0.3s ease;
+  /* ❌ no cursor property here */
 }
 
-/* Hover effect like before */
+/* Hover color effect */
 .list-row.hoverable:hover {
   color: #f2a000;
-
   border-color: rgba(242, 160, 0, 0.4);
 }
+
 
 /* Explore link */
 .explore-link {
@@ -142,9 +143,10 @@
   margin-top: 16px;
   color: #f2a000;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: none; /* no underline */
   transition: all 0.3s ease;
 }
+
 /* Add arrow */
 .explore-link::after {
   content: "→"; /* arrow symbol */
@@ -153,14 +155,16 @@
 }
 
 .explore-link:hover {
-  text-decoration: underline;
   padding-left: 6px;
+  /* 👇 removed underline */
+  text-decoration: none; 
 }
 
 .explore-link:hover::after {
   transform: translateX(4px); /* smooth slide effect */
   color: #f2a000; /* same color effect */
 }
+
 
 .service-media {
   position: relative;
