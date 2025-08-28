@@ -62,4 +62,4 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no \
             ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} \
-            "bash /NI/nerdience.beta/scripts/deploy.sh"
+            "chmod +x /NI/nerdience.beta/scripts/deploy.sh && /NI/nerdience.beta/scripts/deploy.sh"
