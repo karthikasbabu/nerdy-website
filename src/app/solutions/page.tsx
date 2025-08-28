@@ -4,7 +4,7 @@ import Footer from "../Footer";
 import SolutionsPageContent from "./SolutionsPageContent";
 import ServicesPage from "./servicespage";
 //import WhatsAppButton from "./whatsapp";
-import ScrollButton from "../ScrollButton"; // ✅ correct import
+//import ScrollButton from "../ScrollButton"; // ✅ correct import
 
 export default function SolutionsPage() {
   return (
@@ -17,7 +17,7 @@ export default function SolutionsPage() {
         <Navbar transparent={true} />
         <main className="content-wrapper">
           <SolutionsPageContent />
-          <ScrollButton /> {/* ✅ your up/down button */}
+          
         </main>
         <ServicesPage />
         <Footer />
