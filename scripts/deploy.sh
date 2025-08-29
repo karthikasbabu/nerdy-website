@@ -71,7 +71,7 @@ fi
 
 # Run the Docker container
 echo "Running Docker container..."
-docker run -d --name nerdy-web -p 3000:3000 "${IMAGE_NAME}:${IMAGE_TAG}" || {
+docker run --env-file .env -d --name nerdy-web -p 3000:3000 "${IMAGE_NAME}:${IMAGE_TAG}" || {
     echo "Docker container failed to start."
     exit 1
 }
