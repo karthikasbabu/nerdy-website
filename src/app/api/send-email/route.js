@@ -1,10 +1,14 @@
-import sgMail from "@sendgrid/mail";
+import { Resend } from "resend";
 
-sgMail.setApiKey(process.env.NEXT_PUBLIC_SENDGRID_API_KEY || "");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request) {
+  console.log("📨 API route called"); // 🔹 Log when route is hit
+
   try {
     const body = await request.json();
+    console.log("📥 Request body:", body); // 🔹 Log incoming data
+
     const {
       email,
       type,
@@ -15,11 +19,12 @@ export async function POST(request) {
       message,
       problemStatement,
       budget,
-      captchaToken, // Added CAPTCHA token
+      captchaToken,
     } = body;
 
-    // Common email validation
+    // Basic email validation
     if (!email || !email.includes("@")) {
+      console.log("⚠️ Invalid email:", email);
       return new Response(JSON.stringify({ message: "Invalid email address" }), {
         status: 400,
       });
@@ -41,14 +46,16 @@ export async function POST(request) {
       );
 
       const captchaVerification = await verifyCaptchaResponse.json();
+      console.log("🔒 CAPTCHA verification:", captchaVerification);
+
       if (!captchaVerification.success) {
         return new Response(JSON.stringify({ message: "Invalid CAPTCHA" }), {
           status: 400,
         });
       }
     }
-    
-    // Prepare email templates based on form type
+
+    // Prepare email templates
     let adminEmailTemplate;
     let userConfirmationTemplate;
     let adminSubject;
@@ -161,28 +168,36 @@ export async function POST(request) {
         });
     }
 
-    // Send emails using SendGrid
-    await sgMail.send({
-      to: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
-      from: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
+    // Send emails using Resend
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+
+    console.log("✉️ Sending admin email...");
+    const adminResult = await resend.emails.send({
+      from: fromEmail,
+      to: fromEmail,
       subject: adminSubject,
       html: adminEmailTemplate,
     });
+    console.log("✅ Admin email sent:", adminResult);
 
-    await sgMail.send({
+    console.log("✉️ Sending user confirmation email...");
+    const userResult = await resend.emails.send({
+      from: fromEmail,
       to: email,
-      from: process.env.NEXT_PUBLIC_SENDGRID_FROM_EMAIL,
       subject: userSubject,
       html: userConfirmationTemplate,
     });
+    console.log("✅ User email sent:", userResult);
 
-    return new Response(JSON.stringify({ message: `${type} emails sent successfully!` }), {
-      status: 200,
-    });
+    return new Response(
+      JSON.stringify({ message: `${type} emails sent successfully!` }),
+      { status: 200 }
+    );
   } catch (err) {
-    console.error("Error sending email:", err);
-    return new Response(JSON.stringify({ message: "Failed to send email" }), {
-      status: 500,
-    });
+    console.error("❌ Error sending email:", err);
+    return new Response(
+      JSON.stringify({ message: "Failed to send email" }),
+      { status: 500 }
+    );
   }
 }

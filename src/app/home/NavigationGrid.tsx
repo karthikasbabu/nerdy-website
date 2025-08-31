@@ -348,7 +348,7 @@ const NavigationGrid: React.FC = () => {
 
   const cards = [
     { title: "About", bgColor: "#FFDB29", textColor: "#000", path: "/aboutus" },
-    { title: "Solution", bgColor: "#FFD400", textColor: "#000", path: "/solutions" },
+    { title: "Solutions", bgColor: "#FFD400", textColor: "#000", path: "/solutions" },
     { title: "Case Studies", bgColor: "#FFDB29", textColor: "#000", path: "/CaseStudies" },
     { title: "Join", bgColor: "#FFD400", textColor: "#000", path: "/join" },
     { title: "Contact", bgColor: "#FFDB29", textColor: "#000", path: "/contactus" },

@@ -11,17 +11,8 @@ const Footer: React.FC = () => {
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
-    // Dynamically set the year when the component is mounted
     setYear(new Date().getFullYear());
   }, []);
-
-  const handlePrivacyPolicyClick = () => {
-    window.open("/privacy_policy.pdf", "_blank");
-  };
-
-  const handleTermsClick = () => {
-    window.open("/terms_conditions.pdf", "_blank");
-  };
 
   return (
     <footer className={styles.footer}>
@@ -85,29 +76,17 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className={styles.bottomBar}>
-        <p>
-          Nerdience Technologies Pvt Ltd © {year || "Loading..."} All Rights Reserved
-        </p>
-        <div>
-          <span
-            style={{ marginRight: "-10px", cursor: "pointer" }}
-            onClick={handlePrivacyPolicyClick}
-          >
-            Privacy Policy
-          </span>
-          <div
-            style={{ marginRight: "-15px" }}
-            className={styles.separator}
-          ></div>
-          <span
-            style={{ marginRight: "1px", cursor: "pointer" }}
-            onClick={handleTermsClick}
-          >
-            Terms & Conditions
-          </span>
-        </div>
-      </div>
+<div className={styles.bottomBar}>
+  <p>
+    Nerdience Technologies Pvt Ltd © {year || "Loading..."} All Rights Reserved
+  </p>
+  <div className={styles.policyLinks}>
+    <Link href="/privacy-policy">Privacy Policy</Link>
+    <span className={styles.separator}></span>
+    <Link href="/terms-conditions">Terms & Conditions</Link>
+  </div>
+</div>
+
     </footer>
   );
 };

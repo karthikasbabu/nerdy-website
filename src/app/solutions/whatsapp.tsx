@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect } from "react";
 import whatsappIcon from "../../images/whatsapp.png";
+import whatsappIconWhite from "../../images/image.png"; // Add a white version
 
 const WhatsAppButton: React.FC = () => {
   useEffect(() => {
@@ -15,7 +16,7 @@ const WhatsAppButton: React.FC = () => {
     button.target = "_blank";
     button.rel = "noopener noreferrer";
     button.style.position = "fixed";
-    button.style.bottom = "80px";
+    button.style.bottom = "140px"; // ✅ lifted higher to avoid overlap
     button.style.right = "1px";
     button.style.width = "90px";
     button.style.height = "90px";
@@ -36,10 +37,10 @@ const WhatsAppButton: React.FC = () => {
     button.appendChild(icon);
     document.body.appendChild(button);
 
-    // Function to update the icon color based on the visible section
+    // Function to update icon color based on visible section
     const updateIconColor = () => {
       const sections = document.querySelectorAll("[data-bg-color]");
-      const buffer = 340; // Buffer area around the viewport midpoint
+      const buffer = 340;
       const midpoint = window.innerHeight / 2;
 
       sections.forEach((section) => {
@@ -50,30 +51,28 @@ const WhatsAppButton: React.FC = () => {
         ) {
           const bgColor = section.getAttribute("data-bg-color");
           if (bgColor === "dark") {
-            icon.style.filter = "invert(1)"; // White icon for dark background
+            icon.src = whatsappIconWhite.src; // ✅ use white version
           } else {
-            icon.style.filter = "invert(0)"; // Black icon for light background
+            icon.src = whatsappIcon.src; // ✅ default green/normal icon
           }
         }
       });
     };
 
-    // Attach scroll and resize event listeners
     window.addEventListener("scroll", updateIconColor);
     window.addEventListener("resize", updateIconColor);
 
-    // Initial color update
+    // Initial update
     updateIconColor();
 
     return () => {
-      // Cleanup: remove button and event listeners
       button.remove();
       window.removeEventListener("scroll", updateIconColor);
       window.removeEventListener("resize", updateIconColor);
     };
   }, []);
 
-  return null; // No visible JSX is rendered
+  return null;
 };
 
 export default WhatsAppButton;
