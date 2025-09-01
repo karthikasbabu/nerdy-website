@@ -53,13 +53,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup SSH agent
+      - name: Setup SSH agent (Dev)
+        if: github.ref == 'refs/heads/develop'
         uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
 
-      - name: Run deploy script on remote server
+      - name: Setup SSH agent (Prod)
+        if: github.ref == 'refs/heads/main'
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+
+      - name: Run deploy script on remote server (Dev)
+        if: github.ref == 'refs/heads/develop'
         run: |
           ssh -o StrictHostKeyChecking=no \
             ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} \
+            "chmod +x /NI/nerdy-website/scripts/deploy.sh && /NI/nerdy-website/scripts/deploy.sh"
+
+      - name: Run deploy script on remote server (Prod)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          ssh -o StrictHostKeyChecking=no \
+            ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }} \
             "chmod +x /NI/nerdy-website/scripts/deploy.sh && /NI/nerdy-website/scripts/deploy.sh"
