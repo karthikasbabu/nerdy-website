@@ -27,7 +27,7 @@ type Errors = {
   message?: string;
 };
 
-const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LcUSFArAAAAANpaqHkQiwsbfUumL7XNC1etp0na";
+const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
 export default function Contact() {
   const router = useRouter();
@@ -48,6 +48,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [isBottom, setIsBottom] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
 
   useEffect(() => {
   if (tabFromUrl !== selectedTab) {
@@ -348,10 +349,10 @@ export default function Contact() {
 
             <div className="form-actions">
               <button
-                type="submit"
-                className="submit-button"
-                disabled={Object.keys(errors).length > 0}
-              >
+  type="submit"
+  className="submit-button"
+  disabled={isSubmitting}
+>
                 {selectedTab === "connect" ? "Send your thought →" : "Submit →"}
               </button>
               <ToastContainer />
