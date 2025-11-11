@@ -43,6 +43,8 @@ jobs:
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2
+        with:
+          projectBaseDir: ./NI/nerdy-website
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
