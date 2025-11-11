@@ -72,11 +72,11 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no \
             ${{ secrets.DEV_SSH_USER }}@${{ secrets.DEV_SSH_HOST }} \
-            "chmod +x /NI/nerdy-website/scripts/deploy.sh && /NI/nerdy-website/scripts/deploy-develop.sh"
+            "chmod +x /NI/nerdy-website/scripts/deploy-develop.sh && /NI/nerdy-website/scripts/deploy-develop.sh"
 
       - name: Run deploy script on remote server (Prod)
         if: github.ref == 'refs/heads/main'
         run: |
           ssh -o StrictHostKeyChecking=no \
             ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }} \
-            "chmod +x /NI/nerdy-website/scripts/deploy.sh && /NI/nerdy-website/scripts/deploy-main.sh"
+            "chmod +x /NI/nerdy-website/scripts/deploy-main.sh && /NI/nerdy-website/scripts/deploy-main.sh"
