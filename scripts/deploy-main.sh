@@ -1,66 +1,59 @@
 #!/bin/bash
 
-# ==============================
+set -e
+
 # Configurable Variables
-# ==============================
 IMAGE_NAME="nerdy-web"
 IMAGE_TAG="latest"
-DOCKERFILE_PATH="/NI/nerdy-website/Dockerfile"
-APP_DIR="/NI/nerdy-website"
+DOCKERFILE_PATH="/NI/code-repos/nerdy-web/nerdy-website/Dockerfile"
+APP_DIR="/NI/code-repos/nerdy-web/nerdy-website"
 PUBLIC_DIR="$APP_DIR/public"
 CONTAINER_NAME="nerdy-web"
 BRANCH="main"
 
 echo "🚀 Deploying branch: $BRANCH"
 
-# ==============================
-# Stop & Remove Existing Container
-# ==============================
-docker stop "$CONTAINER_NAME" 2>/dev/null || true
-docker rm -f "$CONTAINER_NAME" 2>/dev/null || true
-
-# ==============================
 # Git Operations
-# ==============================
 cd "$APP_DIR" || exit 1
 echo "🧹 Cleaning up local repo..."
+
 git fetch origin
 git reset --hard HEAD
 git clean -fd
 
-echo "🔄 Checking out branch $BRANCH..."
+echo "🔄 Switching to branch $BRANCH..."
 git checkout "$BRANCH" || git checkout -b "$BRANCH" "origin/$BRANCH"
 
-echo "⬇️ Pulling latest code from origin/$BRANCH..."
-git pull --rebase origin "$BRANCH" || git pull --no-rebase origin "$BRANCH"
+echo "⬇️ Pulling latest changes..."
+git pull origin "$BRANCH"
 
-# ==============================
-# Robots.txt for Production
-# ==============================
+# Robots.txt for Staging
 cd "$PUBLIC_DIR" || exit 1
-echo "⚙️ Setting robots.txt for $BRANCH..."
+echo "Setting robots.txt for $BRANCH..."
 
 if [ -f "live.robots.txt" ]; then
     cp -f live.robots.txt robots.txt
-    echo "✅ Copied live.robots.txt → robots.txt"
+    echo "✅ Copied prod.robots.txt → robots.txt"
 else
     echo "⚠️ live.robots.txt not found!"
 fi
 
-# ==============================
-# Docker Build & Run
-# ==============================
+# Docker Build
 cd "$APP_DIR" || exit 1
-echo "🐳 Building Docker image..."
-docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" -f "${DOCKERFILE_PATH}" "$APP_DIR" || {
-    echo "❌ Docker build failed."
-    exit 1
-}
+echo "Building Docker image..."
+docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" -f "${DOCKERFILE_PATH}" "$APP_DIR"
 
-echo "🏃 Running Docker container..."
-docker run --env-file "${APP_DIR}/.env" -d --name "$CONTAINER_NAME" -p 3000:3000 "${IMAGE_NAME}:${IMAGE_TAG}" || {
-    echo "❌ Docker container failed to start."
-    exit 1
-}
+# Stop & Remove Old Container
+echo "Stopping existing container (if running)..."
+docker stop "$CONTAINER_NAME" || true
+
+echo "🧹 Removing old container..."
+docker rm "$CONTAINER_NAME" || true
+
+# Run New Container
+echo "🏃 Running new container..."
+docker run --env-file "${APP_DIR}/.env" \
+    -d --name "$CONTAINER_NAME" -p 3000:3000 \
+    "${IMAGE_NAME}:${IMAGE_TAG}"
 
 echo "✅ Deployment complete for branch: $BRANCH"
