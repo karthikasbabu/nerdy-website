@@ -27,6 +27,7 @@ const HeroSection: React.FC = () => {
   const [isBottom, setIsBottom] = useState(false);
   const [isOnWhite, setIsOnWhite] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const heroRef = useRef<HTMLElement>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
@@ -53,10 +54,12 @@ const HeroSection: React.FC = () => {
 
   useEffect(() => {
     const checkScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      setIsBottom(scrollTop + clientHeight >= scrollHeight - 10);
+      const scrollY = window.scrollY;
+      const { scrollHeight, clientHeight } = document.documentElement;
+      setIsBottom(scrollY + clientHeight >= scrollHeight - 10);
       const heroHeight = document.querySelector(".hero-section")?.clientHeight || 0;
-      setIsOnWhite(scrollTop >= heroHeight - 100);
+      setIsOnWhite(scrollY >= heroHeight - 100);
+      setScrolled(scrollY > 50);
     };
 
     window.addEventListener("scroll", checkScroll);
@@ -136,30 +139,51 @@ const HeroSection: React.FC = () => {
         <HeroVisual />
       </div>
 
-      {/* ── Top Header (Logo & Contact Button) ── */}
-      <div className="hero-top-nav">
+      {/* ── Top Header Bar — fades out on scroll ── */}
+      <div className={`hero-top-bar ${scrolled ? "scrolled" : ""}`}>
+
+        {/* Logo — top left */}
         <div
-          className="logo-wrapper"
+          className="hero-logo-fixed"
           onClick={handleLogoClick}
           style={{ cursor: "pointer" }}
         >
           <Image
             src={isOnWhite ? blackLogo : whiteLogo}
             alt="NERDIENCE"
-            className="logo h-8 md:h-9 w-auto"
+            className="logo"
             priority
           />
         </div>
 
-        <div className="contact-button-wrapper">
+        {/* Dynamic Island — centered nav links pill */}
+        <nav className="hero-nav-island">
+          {[
+            { label: "Home", href: "/" },
+            { label: "About", href: "/aboutus" },
+            { label: "Solutions", href: "/solutions" },
+            { label: "Case Studies", href: "/CaseStudies" },
+            { label: "Blogs", href: "/blogs" },
+            { label: "Join", href: "/join" },
+            { label: "Contact", href: "/contactus" },
+          ].map((link) => (
+            <Link key={link.href} href={link.href} className="hero-nav-link">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Get in Touch — top right */}
+        <div className="hero-cta-fixed">
           <Link href="/contactus?tab=enquiry">
             <button className="contact-button">Get in Touch</button>
           </Link>
         </div>
+
       </div>
 
       {/* ── Hamburger Trigger (Middle-Right) ── */}
-      <div className="hero-side-nav">
+      <div className={`hero-side-nav ${scrolled ? "scrolled" : ""}`}>
         <button 
           className={`hamburger-btn ${isNavOpen ? 'active' : ''}`}
           onClick={() => setIsNavOpen(!isNavOpen)}
@@ -181,12 +205,12 @@ const HeroSection: React.FC = () => {
           <nav className="arch-nav">
             {[
               { icon: <Home size={18} />, label: "Home", href: "/" },
-              { icon: <Info size={18} />, label: "About Us", href: "/about" },
+              { icon: <Info size={18} />, label: "About", href: "/aboutus" },
               { icon: <Cpu size={18} />, label: "Solutions", href: "/solutions" },
               { icon: <FileText size={18} />, label: "Blogs", href: "/blogs" },
-              { icon: <Briefcase size={18} />, label: "Case Studies", href: "/case-studies" },
-              { icon: <Users size={18} />, label: "Why Join Us", href: "/careers" },
-              { icon: <Mail size={18} />, label: "Contact", href: "/contact" }
+              { icon: <Briefcase size={18} />, label: "Case Studies", href: "/CaseStudies" },
+              { icon: <Users size={18} />, label: "Join", href: "/join" },
+              { icon: <Mail size={18} />, label: "Contact", href: "/contactus" }
             ].map((item, index) => (
               <Link 
                 key={index} 

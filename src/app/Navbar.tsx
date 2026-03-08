@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
@@ -10,86 +10,108 @@ interface NavbarProps {
   transparent?: boolean;
 }
 
-
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
 
-  const toggleMenu = () => {
-  setMenuOpen((prev) => !prev);
-  console.log("Menu open state:", !menuOpen); // Debugging line
-};
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 60);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-
-
-  const navigateToContact = (tab: string = "connect") => {
-    router.push(`/contactus?tab=${tab}`);
-  };
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const navigateToEnquiry = () => {
     router.push(`/contactus?tab=enquiry`);
   };
 
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/aboutus" },
+    { label: "Solutions", href: "/solutions" },
+    { label: "Case Studies", href: "/CaseStudies" },
+    { label: "Blogs", href: "/blogs" },
+    { label: "Join", href: "/join" },
+    { label: "Contact", href: "/contactus" },
+  ];
+
   return (
-    <header className={`navbar-header ${transparent ? "transparent" : "black"}`}>
+    <header
+      ref={navRef}
+      className={`navbar-header ${transparent ? "transparent" : "black"} ${scrolled ? "scrolled" : ""}`}
+    >
       <div className="navbar-container">
         {/* Logo */}
         <div className="logo-wrapper">
           <Link href="/" passHref>
-            <Image src={logo} alt="NERDIENCE Logo" className="logo" />
+            <Image src={logo} alt="NERDIENCE Logo" className="logo" priority />
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation — centered in pill */}
         <nav className="desktop-nav">
-          <Link href="/" className={`nav-link ${pathname === "/" ? "active" : ""}`}>
-            Home
-          </Link>
-          <Link href="/aboutus" className={`nav-link ${pathname === "/aboutus" ? "active" : ""}`}>
-            About
-          </Link>
-          <Link href="/solutions" className={`nav-link ${pathname === "/solutions" ? "active" : ""}`}>
-            Solutions
-          </Link>
-          <Link href="/CaseStudies" className={`nav-link ${pathname === "/CaseStudies" ? "active" : ""}`}>
-            Case Studies
-          </Link>
-          <Link href="/join" className={`nav-link ${pathname === "/join" ? "active" : ""}`}>
-            Join
-          </Link>
-          <Link
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToContact();
-            }}
-            className={`nav-link ${pathname.startsWith("/contactus") ? "active" : ""}`}
-          >
-            Contact
-          </Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`nav-link ${
+                link.href === "/"
+                  ? pathname === "/"
+                    ? "active"
+                    : ""
+                  : pathname.startsWith(link.href)
+                  ? "active"
+                  : ""
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Mobile Toggle Button */}
-        <button className="menu-toggle" onClick={toggleMenu}>
-          ☰
+        {/* Mobile toggle */}
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen((p) => !p)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? "✕" : "☰"}
         </button>
 
-        {/* Get in Touch Button */}
+        {/* CTA Button */}
         <button className="get-in-touch-btn" onClick={navigateToEnquiry}>
           Get in Touch
         </button>
       </div>
 
-        {/* Mobile Navigation */}
+      {/* Mobile Dropdown — floats below the pill */}
       <nav className={`mobile-nav ${menuOpen ? "active" : ""}`}>
         <div className="mobile-nav-list">
-          <Link href="/" className="mobile-nav-link">Home</Link>
-          <Link href="/aboutus" className="mobile-nav-link">About</Link>
-          <Link href="/solutions" className="mobile-nav-link">Solutions</Link>
-          <Link href="/CaseStudies" className="mobile-nav-link">Case Studies</Link>
-          <Link href="/join" className="mobile-nav-link">Join</Link>
-          <Link href="/contactus" className="mobile-nav-link">Contact</Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`mobile-nav-link ${pathname === link.href ? "active" : ""}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

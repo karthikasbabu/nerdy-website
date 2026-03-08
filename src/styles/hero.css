@@ -190,53 +190,111 @@
   transform: translateX(4px);
 }
 
-/* ── Utility Elements (Header) ───────────────────────────────── */
-.hero-top-nav {
-  position: absolute;
+/* ── Hero Top Bar — full-width fixed strip ───────────────── */
+.hero-top-bar {
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
+  z-index: 2000;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 3rem 3rem;
-  z-index: 50;
-  pointer-events: none; /* Let empty space pass clicks */
+  padding: 2rem 3rem;
+  pointer-events: none;
+  /* Initially fully visible */
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.contact-button-wrapper, .logo-wrapper {
-  pointer-events: auto; /* Re-enable clicks perfectly on icons */
-  flex-shrink: 0; /* Prevent squishing */
+/* On scroll — fade entire bar out and slide up */
+.hero-top-bar.scrolled {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none !important;
 }
 
-.contact-button-wrapper {
+/* ── Logo (top-left) ─────────────────────────────────────── */
+.hero-logo-fixed {
+  pointer-events: all;
+  flex-shrink: 0;
+}
+
+/* ── Dynamic Island Nav (center pill — links only) ───────── */
+.hero-nav-island {
+  pointer-events: all;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.1rem;
+
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  padding: 0.45rem 0.6rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.contact-button {
-  padding: 10px 24px;
-  border-radius: 8px;
-  background: rgba(255, 212, 34, 0.1); /* Subtle brand gold tint */
-  border: 1px solid rgba(255, 212, 34, 0.4);
-  color: #fff;
-  font-family: var(--font-sans), 'Inter', sans-serif;
+.hero-nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.85rem;
   font-weight: 500;
-  font-size: 0.9rem;
-  white-space: nowrap; /* Force text to stay on one line */
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  letter-spacing: 0.01em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
-.logo {
-  height: 60px;
+.hero-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ── Get in Touch (top-right) ────────────────────────────── */
+.hero-cta-fixed {
+  pointer-events: all;
+  flex-shrink: 0;
+}
+
+
+/* ── Logo size in hero header ────────────────────────────── */
+.hero-logo-fixed .logo {
+  height: 48px;
   width: auto;
-  min-width: 150px;
   object-fit: contain;
+}
+
+
+/* ── Side Nav (Hamburger) — hidden initially, shows on scroll ─── */
+.hero-side-nav {
+  position: fixed;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-60%) scale(0.8);
+  z-index: 2001;
+  /* Initially hidden */
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* On scroll — fade hamburger in, centered on right */
+.hero-side-nav.scrolled {
+  opacity: 1;
+  pointer-events: all;
+  top: 50%;
+  transform: translateY(-50%) scale(1);
+  right: 2rem;
 }
 
 /* ── Horizontal Scroll Indicator ────────────────────────────────── */
