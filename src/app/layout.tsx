@@ -2,6 +2,35 @@ import "../styles/globals.css";
 import type { ReactNode } from "react";
 import RootLayoutClient from "./RootLayoutClient";
 import Script from "next/script";
+import { Jost, Inter, Space_Grotesk, Outfit } from "next/font/google";
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jost",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300"],
+  variable: "--font-subtitle",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Nerdience | Solving tomorrow's challenges, today.",
@@ -42,7 +71,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${jost.variable} ${inter.variable} ${spaceGrotesk.variable} ${outfit.variable}`}>
       <head>
         {/* ✅ JSON-LD Schema for Google */}
         <Script
