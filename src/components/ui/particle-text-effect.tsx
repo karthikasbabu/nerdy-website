@@ -68,22 +68,29 @@ class Particle {
     this.acc.y = 0
   }
 
-  draw(ctx: CanvasRenderingContext2D, drawAsPoints: boolean) {
-    // Blend towards target color
-    if (this.colorWeight < 1.0) {
-      this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1.0)
-    }
+  draw(ctx: CanvasRenderingContext2D, drawAsPoints: boolean, mouseX: number, mouseY: number) {
+    // Calculate distance to mouse for color reveal
+    const dx = this.pos.x - mouseX
+    const dy = this.pos.y - mouseY
+    const distanceToMouse = Math.sqrt(dx * dx + dy * dy)
+    const revealRadius = 150
+    const proximity = Math.max(0, 1 - distanceToMouse / revealRadius)
 
-    // Calculate current color
+    // Base color (dark grey like the image)
+    const baseColor = { r: 30, g: 30, b: 30 }
+    // Glow color (brand gold)
+    const glowColor = { r: 255, g: 212, b: 34 }
+
+    // Blend towards glow color based on proximity
     const currentColor = {
-      r: Math.round(this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight),
-      g: Math.round(this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight),
-      b: Math.round(this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight),
+      r: Math.round(baseColor.r + (glowColor.r - baseColor.r) * proximity),
+      g: Math.round(baseColor.g + (glowColor.g - baseColor.g) * proximity),
+      b: Math.round(baseColor.b + (glowColor.b - baseColor.b) * proximity),
     }
 
     if (drawAsPoints) {
       ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
-      ctx.fillRect(this.pos.x, this.pos.y, 2, 2)
+      ctx.fillRect(this.pos.x, this.pos.y, 3, 3) // Slightly larger points
     } else {
       ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
       ctx.beginPath()
@@ -148,7 +155,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
   const wordIndexRef = useRef(0)
   const mouseRef = useRef({ x: 0, y: 0, isPressed: false, isRightClick: false })
 
-  const pixelSteps = 6
+  const pixelSteps = 2 // Higher density for the brand look
   const drawAsPoints = true
 
   const generateRandomPos = (x: number, y: number, mag: number): Vector2D => {
@@ -181,9 +188,9 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     offscreenCanvas.height = canvas.height
     const offscreenCtx = offscreenCanvas.getContext("2d")!
 
-    // Draw text
+    // Draw text with ultra-bold weight for the brand look
     offscreenCtx.fillStyle = "white"
-    offscreenCtx.font = "bold 160px Arial"
+    offscreenCtx.font = "900 160px Inter, Arial, sans-serif"
     offscreenCtx.textAlign = "center"
     offscreenCtx.textBaseline = "middle"
     offscreenCtx.fillText(word, canvas.width / 2, canvas.height / 2)
@@ -270,14 +277,14 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     const particles = particlesRef.current
 
     // Background with motion blur
-    ctx.fillStyle = "rgba(0, 0, 0, 0.15)"
+    ctx.fillStyle = "rgba(0, 0, 0, 0.2)"
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
     // Update and draw particles
     for (let i = particles.length - 1; i >= 0; i--) {
       const particle = particles[i]
       particle.move()
-      particle.draw(ctx, drawAsPoints)
+      particle.draw(ctx, drawAsPoints, mouseRef.current.x, mouseRef.current.y)
 
       // Remove dead particles that are out of bounds
       if (particle.isKilled) {
@@ -304,12 +311,12 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
       })
     }
 
-    // Auto-advance words
-    frameCountRef.current++
-    if (frameCountRef.current % 240 === 0) {
-      wordIndexRef.current = (wordIndexRef.current + 1) % words.length
-      nextWord(words[wordIndexRef.current], canvas)
-    }
+    // Word cycling disabled for brand focus
+    // frameCountRef.current++
+    // if (frameCountRef.current % 240 === 0) {
+    //   wordIndexRef.current = (wordIndexRef.current + 1) % words.length
+    //   nextWord(words[wordIndexRef.current], canvas)
+    // }
 
     animationRef.current = requestAnimationFrame(animate)
   }
