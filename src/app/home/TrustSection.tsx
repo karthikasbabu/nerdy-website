@@ -84,23 +84,10 @@ const testimonials = [
 ];
 
 const TrustSection: React.FC = () => {
-  const logoTickerRef = useRef<HTMLDivElement>(null);
   const testimonialRow1Ref = useRef<HTMLDivElement>(null);
   const testimonialRow2Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Logo Ticker
-    if (logoTickerRef.current) {
-      const scrollWidth = logoTickerRef.current.scrollWidth;
-      gsap.to(logoTickerRef.current, {
-        x: -scrollWidth / 2,
-        duration: 25,
-        ease: "none",
-        repeat: -1,
-      });
-    }
-
-    // Testimonial Ticker Row 1 (Left)
     if (testimonialRow1Ref.current) {
       const scrollWidth = testimonialRow1Ref.current.scrollWidth;
       gsap.to(testimonialRow1Ref.current, {
@@ -176,9 +163,11 @@ const TrustSection: React.FC = () => {
         </motion.h2>
       </div>
 
+      {/* Logo Ticker — pure CSS for seamless infinite scroll */}
       <div className="logo-ticker-container mb-12">
-        <div className="logo-ticker-track" ref={logoTickerRef}>
-          {[...logos, ...logos].map((Logo, idx) => (
+        <div className="logo-ticker-track">
+          {/* Render 3 sets so there's always content in view */}
+          {[...logos, ...logos, ...logos].map((Logo, idx) => (
             <div key={idx} className="ticker-logo-item">
               <Logo className="max-h-full w-auto" />
             </div>

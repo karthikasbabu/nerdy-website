@@ -389,6 +389,63 @@
   margin-bottom: 10px;
 }
 
+/* -- Logo Ticker (Pure CSS Marquee) -- */
+.logo-ticker-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  /* Fade edges for a premium feel */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.logo-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: max-content;
+  /* CSS-driven infinite scroll — 33.33% because we have 3 copies */
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.logo-ticker-track:hover {
+  animation-play-state: paused; /* Pause on hover for UX */
+}
+
+.ticker-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  filter: grayscale(30%);
+}
+
+.ticker-logo-item:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
 /* -- CTA Section -- */
 .cta-section {
   background: #FFD422;
