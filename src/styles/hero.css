@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: linear-gradient(180deg, #0a0a0a 0%, #1a1800 35%, #151200 70%, #0d0d0a 100%);
+  background: #0a0a0a;
   color: #ffffff;
   font-family: var(--font-sans), 'Inter', sans-serif;
 }
@@ -223,24 +223,53 @@
 
 /* ── Dynamic Island Nav (center pill — links only) ───────── */
 .hero-nav-island {
-  pointer-events: all;
   display: flex;
   align-items: center;
   gap: 0.1rem;
 
-  background: rgba(10, 10, 10, 0.55);
+  background: rgba(10, 10, 10, 0.75);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  padding: 0.45rem 0.6rem;
-  position: absolute;
+  position: fixed;
   left: 50%;
-  transform: translateX(-50%);
+  z-index: 2005; /* Above hero top bar and favicon */
+  
+  /* Shared expansion transition */
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.hero-nav-island.expanded-top {
+  padding: 0.45rem 0.6rem;
+  opacity: 1;
+  max-width: 900px;
+  top: 2rem;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.hero-nav-island.expanded-dropdown {
+  padding: 0.45rem 0.6rem;
+  opacity: 1;
+  max-width: 900px;
+  top: 6.5rem; /* Extends right below the 54px favicon button */
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.hero-nav-island.collapsed {
+  padding: 0.45rem 0;
+  opacity: 0;
+  max-width: 0;
+  top: 1.5rem;
+  transform: translateX(-50%) translateY(0) scale(0.5); /* Shrinks toward center where the button is */
+  pointer-events: none;
+  border-color: transparent;
 }
 
 .hero-nav-link {
@@ -275,12 +304,12 @@
 }
 
 
-/* ── Side Nav (Hamburger) — hidden initially, shows on scroll ─── */
+/* ── Favicon Menu Trigger — hidden initially, shows top-center on scroll ─── */
 .hero-side-nav {
   position: fixed;
-  right: 3rem;
-  top: 50%;
-  transform: translateY(-60%) scale(0.8);
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%) scale(0.8);
   z-index: 2001;
   /* Initially hidden */
   opacity: 0;
@@ -288,20 +317,19 @@
   transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-/* On scroll — fade hamburger in, centered on right */
+/* On scroll — fade the favicon button in at the top */
 .hero-side-nav.scrolled {
   opacity: 1;
   pointer-events: all;
-  top: 50%;
-  transform: translateY(-50%) scale(1);
-  right: 2rem;
+  top: 1.5rem;
+  transform: translateX(-50%) scale(1);
 }
 
-/* ── Horizontal Scroll Indicator ────────────────────────────────── */
+/* ── Animated Scroll Arrow ─────────────────────────────────── */
 .hero-scroll-indicator-horizontal {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -309,72 +337,48 @@
   padding: 0;
   transition: all 0.3s ease;
   width: fit-content;
+  outline: none;
 }
 
-.hero-scroll-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+.hero-scroll-indicator-horizontal:hover {
+  transform: scale(1.1);
 }
 
-.hero-scroll-arrows {
+.hero-animated-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFD422; /* Brand Gold */
+  animation: heroBounce 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(255, 212, 34, 0.05); /* Subtle glowing background on hover */
+  border: 1px solid rgba(255, 212, 34, 0.1);
+  transition: all 0.3s ease;
+}
+
+.hero-scroll-indicator-horizontal:hover .hero-animated-arrow {
+  background: rgba(255, 212, 34, 0.15);
+  border-color: rgba(255, 212, 34, 0.4);
+  box-shadow: 0 0 15px rgba(255, 212, 34, 0.2);
 }
 
 .hero-scroll-icon {
-  /* Arrow is now static as requested */
-  opacity: 0.8;
+  opacity: 0.9;
+  transition: transform 0.5s ease;
 }
 
-.hero-scroll-text {
-  font-size: 0.8rem;
-  font-weight: 300;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
+.hero-scroll-icon.rotate-180 {
+  transform: rotate(180deg);
 }
 
-.hero-scroll-progress-track {
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-scroll-progress-thumb {
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, #FFD422, transparent);
-  animation: scrollProgressHorizontal 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes scrollProgressHorizontal {
-  0% { left: -100%; }
-  100% { left: 100%; }
-}
-
-.hero-scroll-indicator-horizontal:hover .hero-scroll-text {
-  color: #FFD422;
-}
-
-.hero-bottom-glow {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 212, 34, 0.4), transparent);
-  box-shadow: 0 -10px 40px rgba(255, 212, 34, 0.2);
-  z-index: 10;
+@keyframes heroBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(12px); /* Bounces downwards */
+  }
 }
 
 /* ── Jesko-style Layout ──────────────────────────────────────── */
@@ -581,8 +585,8 @@
   100% { transform: translateY(14px); opacity: 0; }
 }
 
-/* New Center Pill CTA */
-.hero-cta-btn--center {
+/* Left-Aligned Main CTA Button */
+.hero-main-cta-btn {
   background: #FFD422; /* Nerdience Brand Gold */
   color: #0b0b0b;
   padding: 14px 34px;
@@ -596,11 +600,23 @@
   gap: 12px;
   z-index: 40;
   cursor: pointer;
-  margin-bottom: -3rem; /* Negative margin to push it below the center boundary */
+  margin-top: 2rem; 
+  transition: all 0.3s ease;
+  width: fit-content;
 }
 
-.hero-cta-btn--center svg {
+.hero-main-cta-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 212, 34, 0.4);
+}
+
+.hero-main-cta-btn svg {
   color: #0b0b0b;
+  transition: transform 0.3s ease;
+}
+
+.hero-main-cta-btn:hover svg {
+  transform: translateX(4px);
 }
 
 .hero-right {
@@ -767,141 +783,49 @@
   }
 }
 
-/* ── Hamburger Button ── */
-.hamburger-btn {
-  background: none;
+/* ── Favicon Button ── */
+.favicon-btn {
+  background: #ffffff;
   border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  z-index: 2000;
-  position: relative;
-  transition: all 0.3s ease;
-  margin-left: 1rem;
-}
-
-.hamburger-line {
-  width: 30px;
-  height: 2px;
-  background-color: #fff;
-  transition: all 0.4s cubic-bezier(0.7, 0, 0.3, 1);
-}
-
-.hamburger-btn.active .hamburger-line:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.hamburger-btn.active .hamburger-line:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger-btn.active .hamburger-line:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* ── Arch Menu Overlay ── */
-.arch-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1500;
-  pointer-events: none;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  overflow: hidden;
-  transition: background 0.5s ease;
-}
-
-.arch-menu-overlay.open {
-  pointer-events: auto;
-  background: rgba(0, 0, 0, 0.4);
-}
-
-.arch-menu-content {
-  position: relative;
-  width: min(320px, 70vw); /* Reduced width */
-  height: 100vh;
-  background: radial-gradient(circle at right, rgba(20, 18, 0, 0.99) 0%, rgba(10, 10, 10, 1) 100%);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border-left: 1.5px solid #FFD422;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: min(50px, 5vw); /* Reduced padding */
-  transform: translateX(100%);
-  border-radius: 120% 0 0 120% / 50% 0 0 50%; /* Tighter arch curve */
-  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
-  z-index: 1501;
-}
-
-.arch-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.arch-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  text-decoration: none;
-  color: #F2AE02; /* Default to Brand Amber */
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0;
-  transform: translateX(50px);
-}
-
-/* Subtle arch alignment - re-calculated for 7 items */
-.arch-nav-item:nth-child(1) { margin-left: 65px; }
-.arch-nav-item:nth-child(2) { margin-left: 40px; }
-.arch-nav-item:nth-child(3) { margin-left: 20px; }
-.arch-nav-item:nth-child(4) { margin-left: 10px; }
-.arch-nav-item:nth-child(5) { margin-left: 20px; }
-.arch-nav-item:nth-child(6) { margin-left: 40px; }
-.arch-nav-item:nth-child(7) { margin-left: 65px; }
-
-.arch-icon-box {
-  width: 40px; /* Smaller to match text */
-  height: 40px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.6);
+  width: 54px;
+  height: 54px;
+  z-index: 2000;
   transition: all 0.3s ease;
 }
 
-.arch-nav-item:hover .arch-icon-box {
-  background: rgba(255, 212, 34, 0.1);
-  color: #FFD422;
-  transform: scale(1.1);
-  border-color: #FFD422;
+.favicon-btn:hover {
+  background: #f8f8f8;
+  transform: scale(1.05);
 }
 
-.arch-label {
-  font-family: var(--font-sans), 'Inter', sans-serif;
-  font-size: 0.9rem; /* Small and elegant */
-  font-weight: 300; /* Thin weight */
-  letter-spacing: 0.3em; /* Wide spacing for high-end feel */
-  text-transform: uppercase;
-  transition: all 0.4s ease;
-  color: rgba(255, 255, 255, 0.7); /* Subtle white */
+.favicon-icon {
+  object-fit: contain;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.arch-nav-item:hover .arch-label {
-  color: #FFD422; /* Vivid Gold on Hover */
-  transform: translateX(10px);
-  letter-spacing: 0.4em;
-  opacity: 1;
+.favicon-btn.active .favicon-icon {
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
 }
+
+.favicon-btn svg {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  color: #000; /* Dark icon for white background */
+}
+
+.favicon-btn:not(.active) svg {
+  opacity: 0;
+  transform: scale(0.5) rotate(90deg);
+}
+
+
 
 /* -- Side Nav Position -- */
 .hero-side-nav {

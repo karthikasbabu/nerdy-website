@@ -2,7 +2,7 @@
 
 import React, { useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, MeshTransmissionMaterial, Float, Sparkles, OrbitControls, ContactShadows } from "@react-three/drei";
+import { Environment, MeshTransmissionMaterial, Float, OrbitControls, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 
 const GOLD = "#FFD422";
@@ -11,7 +11,6 @@ const AMBER = "#F2AE02";
 function AbstractCore() {
   const coreRef = useRef<THREE.Mesh>(null);
   const outerRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Group>(null);
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
@@ -22,10 +21,6 @@ function AbstractCore() {
     if (outerRef.current) {
       outerRef.current.rotation.x = -time * 0.1;
       outerRef.current.rotation.y = -time * 0.15;
-    }
-    if (ringRef.current) {
-      ringRef.current.rotation.y = time * 0.1;
-      ringRef.current.rotation.x = Math.sin(time * 0.5) * 0.2;
     }
   });
 
@@ -64,27 +59,7 @@ function AbstractCore() {
           />
         </mesh>
 
-        {/* Orbiting Orbital Rings */}
-        <group ref={ringRef}>
-          <mesh rotation={[Math.PI / 2, 0, 0]} scale={3.2}>
-            <torusGeometry args={[1, 0.005, 16, 100]} />
-            <meshBasicMaterial color={GOLD} transparent opacity={0.3} />
-          </mesh>
-          <mesh rotation={[Math.PI / 2, Math.PI / 6, 0]} scale={3.8}>
-            <torusGeometry args={[1, 0.002, 16, 100]} />
-            <meshBasicMaterial color={AMBER} transparent opacity={0.2} />
-          </mesh>
-        </group>
 
-        {/* Floating Particles */}
-        <Sparkles 
-          count={60} 
-          scale={7} 
-          size={1.5} 
-          speed={0.4} 
-          opacity={0.6} 
-          color={GOLD} 
-        />
       </Float>
     </group>
   );
