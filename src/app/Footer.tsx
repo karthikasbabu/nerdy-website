@@ -3,9 +3,9 @@ import React, { useState, useEffect } from "react";
 import styles from "../styles/Footer.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/images/nerdyblack.png";
 import "../styles/globals.css";
 import { FaLinkedinIn } from "react-icons/fa";
+import logo from "@/images/nerdyblack.png";
 
 const Footer: React.FC = () => {
   const [year, setYear] = useState<number | null>(null);
@@ -76,17 +76,16 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Bar */}
-<div className={styles.bottomBar}>
-  <p>
-    Nerdience Technologies Pvt Ltd © {year || "Loading..."} All Rights Reserved
-  </p>
-  <div className={styles.policyLinks}>
-    <Link href="/privacy-policy">Privacy Policy</Link>
-    <span className={styles.separator}></span>
-    <Link href="/terms-conditions">Terms & Conditions</Link>
-  </div>
-</div>
-
+      <div className={styles.bottomBar}>
+        <p>
+          Nerdience Technologies Pvt Ltd © {year || "Loading..."} All Rights Reserved
+        </p>
+        <div className={styles.policyLinks}>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <span className={styles.separator}></span>
+          <Link href="/terms-conditions">Terms & Conditions</Link>
+        </div>
+      </div>
     </footer>
   );
 };
