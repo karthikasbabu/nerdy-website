@@ -1,0 +1,20 @@
+.inputStyle{
+  width:100%;
+  padding:14px 16px;
+  border-radius:10px;
+  background:#0b0b0b;
+  border:1px solid rgba(255,255,255,0.25);
+  color:white;
+  font-size:15px;
+  transition: all 0.2s ease;
+}
+
+.inputStyle::placeholder{
+  color:rgba(255,255,255,0.55);
+}
+
+.inputStyle:focus{
+  outline:none;
+  border-color:#facc15;
+  box-shadow:0 0 0 1px #facc15;
+}

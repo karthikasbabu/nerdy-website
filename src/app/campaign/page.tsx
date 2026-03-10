@@ -5,9 +5,9 @@ import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Navbar from '../Navbar';
-import Footer from "../Footer";
+
 import Link from "next/link";
+import ContactPopup from "@/components/ContactPopup";
 
 const accordionItems = [
   {
@@ -65,11 +65,12 @@ const services = [
 ];
 
 export default function CloudPlatformPage() {
+  const [showPopup, setShowPopup] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <div className="page-container">
-        <Navbar />
+        
  
     <div className="bg-black text-white">
 
@@ -147,32 +148,31 @@ export default function CloudPlatformPage() {
     </span>
 
     {/* Last Line + Button */}
-    <div className="mt-2 sm:mt-6 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-      <span>next level?</span>
-<Link href="/contactus">
-      <button
-  className="
-    relative sm:-top-2 md:-top-3
-    inline-flex
-    items-center
-    gap-2
-    bg-yellow-400
-    text-black
-    px-5
-    py-2
-    rounded-full
-    font-semibold
-    text-sm md:text-base
-    whitespace-nowrap
-    hover:scale-105
-    transition
-  "
->
-        Take your assessment test
-        <ArrowUpRight size={16} />
-      </button>
-      </Link>
-    </div>
+  <div className="mt-2 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+  <span>next level?</span>
+
+  <button
+    onClick={() => setShowPopup(true)}
+    className="
+      inline-flex
+      items-center
+      gap-2
+      bg-yellow-400
+      text-black
+      px-6
+      py-3
+      rounded-full
+      font-semibold
+      text-sm md:text-base
+      whitespace-nowrap
+      hover:scale-105
+      transition
+    "
+  >
+    Take your assessment test
+    <ArrowUpRight size={16} />
+  </button>
+</div>
 
   </h1>
 
@@ -303,8 +303,8 @@ Are security and compliance pipelines versioned, or still handled manually befor
 
       {/* Button */}
       <div className="mt-6 sm:mt-8 flex justify-center">
-        <Link href="/contactus">
-          <button
+        <button
+  onClick={() => setShowPopup(true)}
             className="
               border-2 border-yellow-400
               text-white
@@ -324,7 +324,7 @@ Are security and compliance pipelines versioned, or still handled manually befor
             </span>
             <ArrowUpRight size={16} />
           </button>
-        </Link>
+ 
       </div>
 
     </div>
@@ -509,19 +509,23 @@ Are security and compliance pipelines versioned, or still handled manually befor
 
     {/* Button */}
     <div className="mt-8 sm:mt-10 flex justify-center">
-      <Link
-        href="/contactus"
+  <button
+  onClick={() => setShowPopup(true)}
         className="inline-flex items-center justify-center gap-2 bg-yellow-400 text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold text-sm sm:text-base hover:scale-105 transition"
       >
         Book Your Free Consultation
         <ArrowUpRight size={18} />
-      </Link>
+      </button>
     </div>
 
   </div>
 </section>
    </div>
-    <Footer />
+  
+    <ContactPopup
+  isOpen={showPopup}
+  onClose={() => setShowPopup(false)}
+/>
     </div>
   );
 }
