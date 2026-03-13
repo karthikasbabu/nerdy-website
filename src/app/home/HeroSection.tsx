@@ -241,7 +241,7 @@ const HeroSection: React.FC = () => {
                     <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
                     <text fill="#ffffff">
                       <textPath href="#circlePath" startOffset="0%" textLength="232" className="hero-rotating-text-path">
-                        S<tspan fill="#00F4E8">O</tspan>LVING T<tspan fill="#FFD422">O</tspan>M<tspan fill="#BA75FF">O</tspan>RR<tspan fill="#00F4E8">O</tspan>W'S CH<tspan fill="#FFD422">A</tspan>LLENG<tspan fill="#F8B100">E</tspan>S, T<tspan fill="#00F4E8">O</tspan>DAY •
+                        S<tspan fill="#00F4E8">O</tspan>LVING T<tspan fill="#FFD422">O</tspan>M<tspan fill="#BA75FF">O</tspan>RR<tspan fill="#00F4E8">O</tspan>W&apos;S CH<tspan fill="#FFD422">A</tspan>LLENG<tspan fill="#F8B100">E</tspan>S, T<tspan fill="#00F4E8">O</tspan>DAY •
                       </textPath>
                     </text>
                   </svg>
