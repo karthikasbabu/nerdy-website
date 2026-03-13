@@ -28,16 +28,18 @@ const HeroSection: React.FC = () => {
   const [isOnWhite, setIsOnWhite] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isScrollingUp, setIsScrollingUp] = useState(false);
 
   const heroRef = useRef<HTMLElement>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
-  const rotateTextRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
+
   const menuRef = useRef<HTMLDivElement>(null);
   const menuContentRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<(HTMLElement | null)[]>([]);
 
-  const handleExploreClick = () => {
-    router.push("/solutions");
+  const handleConsultationClick = () => {
+    router.push("/contactus?tab=enquiry");
   };
 
   const handleLogoClick = () => {
@@ -55,6 +57,16 @@ const HeroSection: React.FC = () => {
   useEffect(() => {
     const checkScroll = () => {
       const scrollY = window.scrollY;
+      
+      // Determine if scrolling up
+      if (scrollY > 100) {
+        setIsScrollingUp(scrollY < lastScrollY.current);
+      } else {
+        setIsScrollingUp(false); // Reset at top
+      }
+      lastScrollY.current = scrollY;
+
+
       const { scrollHeight, clientHeight } = document.documentElement;
       setIsBottom(scrollY + clientHeight >= scrollHeight - 10);
       const heroHeight = document.querySelector(".hero-section")?.clientHeight || 0;
@@ -83,15 +95,7 @@ const HeroSection: React.FC = () => {
         }
       );
 
-      // Rotating text continuous infinite animation
-      if (rotateTextRef.current) {
-        gsap.to(rotateTextRef.current, {
-          rotation: 360,
-          duration: 15,
-          repeat: -1,
-          ease: "none",
-        });
-      }
+
     }, heroRef);
 
     return () => ctx.revert();
@@ -99,48 +103,29 @@ const HeroSection: React.FC = () => {
 
 
 
-  // Menu Animation & Scroll Close Logic
+  // Close menu on scroll if scrolled far
   useEffect(() => {
-    const handleScroll = () => {
-      if (isNavOpen) setIsNavOpen(false);
+    const handleScrollClose = () => {
+      // close nav on scroll
+      if (isNavOpen && window.scrollY > 100) {
+        setIsNavOpen(false);
+      }
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    if (isNavOpen) {
-      // Open Animation
-      gsap.fromTo(menuContentRef.current, 
-        { x: "100%" },
-        { x: 0, duration: 0.7, ease: "power3.out" }
-      );
-      gsap.fromTo(menuItemsRef.current,
-        { x: 100, opacity: 0 },
-        { x: 0, opacity: 1, stagger: 0.1, duration: 0.5, delay: 0.2, ease: "back.out(1.7)" }
-      );
-    } else {
-      // Close Animation
-      gsap.to(menuContentRef.current, { x: "100%", duration: 0.5, ease: "power3.in" });
-      gsap.to(menuItemsRef.current, { x: 100, opacity: 0, duration: 0.3 });
-    }
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScrollClose);
+    return () => window.removeEventListener("scroll", handleScrollClose);
   }, [isNavOpen]);
 
   return (
     <section ref={heroRef} className="hero-section">
-      {/* ── Background Elements ── */}
-      <div className="hero-grid-bg" />
-      <div className="hero-orb hero-orb-1" />
-      <div className="hero-orb hero-orb-2" />
-      <div className="hero-orb hero-orb-3" />
+
 
       {/* ── Full Width 3D Visual ── */}
       <div className="hero-visual-full">
         <HeroVisual />
       </div>
 
-      {/* ── Top Header Bar — fades out on scroll ── */}
-      <div className={`hero-top-bar ${scrolled ? "scrolled" : ""}`}>
+      {/* ── Top Header Bar — fades out on scroll, but shows if menu is opened or scrolling up ── */}
+      <div className={`hero-top-bar ${(!scrolled || isNavOpen || isScrollingUp) ? "" : "scrolled"}`}>
 
         {/* Logo — top left */}
         <div
@@ -156,76 +141,57 @@ const HeroSection: React.FC = () => {
           />
         </div>
 
-        {/* Dynamic Island — centered nav links pill */}
-        <nav className="hero-nav-island">
-          {[
-            { label: "Home", href: "/" },
-            { label: "About", href: "/aboutus" },
-            { label: "Solutions", href: "/solutions" },
-            { label: "Case Studies", href: "/CaseStudies" },
-            { label: "Blogs", href: "/blogs" },
-            { label: "Join", href: "/join" },
-            { label: "Contact", href: "/contactus" },
-          ].map((link) => (
-            <Link key={link.href} href={link.href} className="hero-nav-link">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
         {/* Get in Touch — top right */}
         <div className="hero-cta-fixed">
           <Link href="/contactus?tab=enquiry">
             <button className="contact-button">Get in Touch</button>
           </Link>
         </div>
-
       </div>
 
-      {/* ── Hamburger Trigger (Middle-Right) ── */}
-      <div className={`hero-side-nav ${scrolled ? "scrolled" : ""}`}>
+      {/* ── Dynamic Island Pill (Top Center) ── */}
+      <nav className={`hero-nav-island ${(!scrolled || isNavOpen || isScrollingUp) ? "expanded-top" : "collapsed"}`}>
+        {[
+          { label: "Home", href: "/" },
+          { label: "About", href: "/aboutus" },
+          { label: "Solutions", href: "/solutions" },
+          { label: "Case Studies", href: "/CaseStudies" },
+          { label: "Blogs", href: "/blogs" },
+          { label: "Join", href: "/join" },
+          { label: "Contact", href: "/contactus" },
+        ].map((link) => (
+          <Link 
+            key={link.href} 
+            href={link.href} 
+            className="hero-nav-link"
+            onClick={() => setIsNavOpen(false)}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+
+      {/* ── Top Nav Menus Trigger (Favicon) ── */}
+      <div className={`hero-side-nav ${(scrolled && !isNavOpen && !isScrollingUp) ? "scrolled" : ""}`}>
         <button 
-          className={`hamburger-btn ${isNavOpen ? 'active' : ''}`}
+          className={`favicon-btn ${isNavOpen ? 'active' : ''}`}
           onClick={() => setIsNavOpen(!isNavOpen)}
           aria-label="Toggle Menu"
         >
-          {isNavOpen ? <X size={32} color="white" /> : (
-            <>
-              <div className="hamburger-line" />
-              <div className="hamburger-line" />
-              <div className="hamburger-line" />
-            </>
-          )}
+          {/* The X icon */}
+          <X size={26} color="black" strokeWidth={2.5} />
+          
+          {/* The Favicon */}
+          <Image 
+            src="/favicon-removebg-preview.png" 
+            alt="Menu" 
+            width={42} 
+            height={42} 
+            className="favicon-icon"
+          />
         </button>
       </div>
 
-      {/* ── Arch-Shaped Navbar Overlay ── */}
-      <div className={`arch-menu-overlay ${isNavOpen ? 'open' : ''}`} ref={menuRef}>
-        <div className="arch-menu-content" ref={menuContentRef}>
-          <nav className="arch-nav">
-            {[
-              { icon: <Home size={18} />, label: "Home", href: "/" },
-              { icon: <Info size={18} />, label: "About", href: "/aboutus" },
-              { icon: <Cpu size={18} />, label: "Solutions", href: "/solutions" },
-              { icon: <FileText size={18} />, label: "Blogs", href: "/blogs" },
-              { icon: <Briefcase size={18} />, label: "Case Studies", href: "/CaseStudies" },
-              { icon: <Users size={18} />, label: "Join", href: "/join" },
-              { icon: <Mail size={18} />, label: "Contact", href: "/contactus" }
-            ].map((item, index) => (
-              <Link 
-                key={index} 
-                href={item.href}
-                className="arch-nav-item"
-                ref={el => { menuItemsRef.current[index] = el; }}
-                onClick={() => setIsNavOpen(false)}
-              >
-                <div className="arch-icon-box">{item.icon}</div>
-                <span className="arch-label">{item.label}</span>
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
 
       {/* ── Hero Content (Jesko-style Overlay Layout) ── */}
       <div className="hero-jesko-layout">
@@ -250,16 +216,19 @@ const HeroSection: React.FC = () => {
               <br />
               <span className="text-brand-gold">innovation</span>
             </h1>
+            
+            {/* New Main CTA beneath the heading left-aligned */}
+            <button className="hero-main-cta-btn" onClick={handleConsultationClick}>
+              <span>Get a Free Consultation</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
           </div>
           
           <div className="hero-left-bottom">
-            <h2 className="hero-heading-sub">
-              Y<span className="text-brand-gold">o</span>ur
-              <br />
-              d<span className="text-accent-cyan">i</span>git<span className="text-accent-purple">a</span>l f<span className="text-accent-amber">u</span>t<span className="text-brand-gold">u</span>re
-              <br />
-              r<span className="text-accent-cyan">e</span>aliz<span className="text-accent-purple">e</span>d
-            </h2>
+
             <div className="hero-divider" />
             <p className="hero-desc">
               Every solution is designed around your business goals 
@@ -269,17 +238,8 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Center — CTA Button */}
-        <div className="hero-center" ref={(el) => { if (el) elementsRef.current[1] = el; }}>
-          {/* The CTA is central and floating at the bottom edge */}
-          <button className="hero-cta-btn--center" onClick={handleExploreClick} ref={(el) => { if (el) elementsRef.current[3] = el; }}>
-            <span>Explore Solutions</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </button>
-        </div>
+        {/* Center — Empty spacer to maintain the 3-column grid layout */}
+        <div className="hero-center" style={{ pointerEvents: "none" }} />
 
         {/* Right Column */}
         <div className="hero-right" ref={(el) => { if (el) elementsRef.current[2] = el; }}>
@@ -292,25 +252,14 @@ const HeroSection: React.FC = () => {
           </div>
 
           <div className="hero-right-bottom">
-            <button className="hero-scroll-indicator-horizontal" onClick={handleScrollToNext}>
-              <div className="hero-scroll-arrows">
-                <ChevronsDown size={20} className="hero-scroll-icon" />
-              </div>
-              <div className="hero-scroll-info">
-                <span className="hero-scroll-text">
-                  {isBottom ? "Back to top" : "Scroll down"}
-                </span>
-                <div className="hero-scroll-progress-track">
-                  <div className="hero-scroll-progress-thumb" />
-                </div>
+            <button className="hero-scroll-indicator-horizontal" onClick={handleScrollToNext} aria-label={isBottom ? "Back to top" : "Scroll down"}>
+              <div className="hero-animated-arrow">
+                <ChevronsDown size={28} className={`hero-scroll-icon ${isBottom ? 'rotate-180' : ''}`} />
               </div>
             </button>
           </div>
         </div>
       </div>
-
-      {/* ── Bottom Glow Divider ── */}
-      <div className="hero-bottom-glow" />
     </section>
   );
 };
