@@ -144,34 +144,34 @@ export default function CloudPlatformPage() {
     </span>
 
     <span className="block">
-      your cloud platform to the
+      your cloud platform to
     </span>
 
     {/* Last Line + Button */}
   <div className="mt-2 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-  <span>next level?</span>
+  <span> the next level?</span>
 
   <button
-    onClick={() => setShowPopup(true)}
-    className="
-      inline-flex
-      items-center
-      gap-2
-      bg-yellow-400
-      text-black
-      px-6
-      py-3
-      rounded-full
-      font-semibold
-      text-sm md:text-base
-      whitespace-nowrap
-      hover:scale-105
-      transition
-    "
-  >
-    Take your assessment test
-    <ArrowUpRight size={16} />
-  </button>
+  onClick={() => setShowPopup(true)}
+  className="
+    inline-flex
+    w-fit
+    items-center
+    gap-2
+    bg-yellow-400
+    text-black
+    px-4 sm:px-6
+    py-2 sm:py-3
+    rounded-full
+    font-semibold
+    text-xs sm:text-sm md:text-base
+    hover:scale-105
+    transition
+  "
+>
+  Take your assessment test
+  <ArrowUpRight size={16} />
+</button>
 </div>
 
   </h1>
