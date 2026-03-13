@@ -202,6 +202,16 @@ const HeroSection: React.FC = () => {
             <h1 className="hero-heading-main">
               <span className="hero-heading-we-are">
                 We are
+                <div className="hero-rotating-text-wrapper" ref={rotateTextRef}>
+                  <svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
+                    <text fill="#ffffff">
+                      <textPath href="#circlePath" startOffset="0%" textLength="232" className="hero-rotating-text-path">
+                        S<tspan fill="#00F4E8">O</tspan>LVING T<tspan fill="#FFD422">O</tspan>M<tspan fill="#BA75FF">O</tspan>RR<tspan fill="#00F4E8">O</tspan>W&apos;S CH<tspan fill="#FFD422">A</tspan>LLENG<tspan fill="#F8B100">E</tspan>S, T<tspan fill="#00F4E8">O</tspan>DAY •
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
               </span>
               <br />
               <span className="text-brand-gold">innovation</span>
