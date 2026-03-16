@@ -161,7 +161,7 @@ export default function SolutionsGridPage() {
               { author: "Elena Rodriguez", role: "Director, DataPulse", text: "Their AI data strategies gave us a competitive edge we didn't think was possible in our niche." }
             ].map((t, i) => (
               <div key={i} className="p-10 rounded-[40px] bg-white/5 border border-white/10 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-8 text-gold opacity-20 text-6xl font-serif">"</div>
+                <div className="absolute top-0 right-0 p-8 text-gold opacity-20 text-6xl font-serif">&quot;</div>
                 <p className="text-lg text-gray-300 italic mb-8 relative z-10">{t.text}</p>
                 <div>
                   <div className="font-bold text-white">{t.author}</div>
