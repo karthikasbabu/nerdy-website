@@ -109,16 +109,121 @@
   font-weight: 600;
 }
 
-/* Underline removed — pill highlight is cleaner */
-.nav-link::after {
-  display: none;
+/* ── Versions Dropdown ────────────────────────────────────── */
+.versions-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.versions-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #fff !important; /* Force white for maximum visibility */
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  padding: 0.45rem 1rem !important;
+}
+
+.versions-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 212, 34, 0.4);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 220px; /* Increased from 200px */
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  pointer-events: auto;
+  animation: dropdownFadeIn 0.3s ease-out forwards;
+  overflow: visible !important;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.dropdown-section {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  overflow: visible !important;
+}
+
+.dropdown-label {
+  display: block !important;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  color: #FFD422;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+
+.dropdown-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem; /* Reduced gap since we increased item padding */
+  overflow: visible !important;
+}
+
+.dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none !important;
+  font-size: 0.85rem;
+  padding: 0.6rem 0 !important; /* Dramatic padding increase */
+  min-height: 2.4rem !important; /* Hard constraint to ensure 'g' has room */
+  line-height: normal; 
+  transition: all 0.2s;
+  overflow: visible !important;
+}
+
+.dropdown-item:hover {
+  color: #FFD422;
+  transform: translateX(3px);
+}
+
+.dropdown-item.active {
+  color: #FFD422;
+  font-weight: 600;
+}
+
+.dropdown-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.5rem 0;
+}
+
+.dropdown-arrow {
+  margin-left: 6px;
+  transition: transform 0.3s;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
 }
 
 /* ── CTA Button ───────────────────────────────────────────── */
 .get-in-touch-btn {
-  background: #FFD422;
-  color: #0a0a0a;
-  border: none;
+  background: transparent;
+  color: #FFD422;
+  border: 2px solid #FFD422;
   border-radius: 999px;
   padding: 0.5rem 1.2rem;
   font-size: 0.85rem;
@@ -132,9 +237,9 @@
 }
 
 .get-in-touch-btn:hover {
-  background: #ffe053;
+  background: rgba(255, 212, 34, 0.05);
   transform: scale(1.03);
-  box-shadow: 0 4px 16px rgba(255, 212, 34, 0.3);
+  box-shadow: 0 4px 16px rgba(255, 212, 34, 0.2);
 }
 
 .navbar-header.scrolled .get-in-touch-btn {
@@ -209,6 +314,41 @@
 .mobile-nav-link.active {
   color: #FFD422;
   background: rgba(255, 212, 34, 0.1);
+}
+
+.mobile-versions-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.mobile-versions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.mobile-v-link {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-align: center;
+  padding: 0.75rem 0.5rem; /* Increased vertical padding */
+  border-radius: 8px;
+  font-size: 0.75rem;
+  text-decoration: none;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem; /* Force height so 'g' has room */
+}
+
+.mobile-v-link:hover {
+  background: rgba(255, 212, 34, 0.1);
+  border-color: #FFD422;
+  color: #FFD422;
 }
 
 /* ── Modifier: Transparent initial state (for pages with hero) */

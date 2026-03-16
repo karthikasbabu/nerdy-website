@@ -11,9 +11,39 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #0a0a0a;
+  background: #000000;
   color: #ffffff;
   font-family: var(--font-sans), 'Inter', sans-serif;
+}
+
+/* ── Video Background ─────────────────────────────────────────── */
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 1;
 }
 
 /* ── Animated Perspective Grid ────────────────────────────────── */
@@ -240,7 +270,7 @@
   
   /* Shared expansion transition */
   transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-  overflow: hidden;
+  overflow: visible;
   transform-origin: top center;
 }
 
@@ -267,7 +297,7 @@
   opacity: 0;
   max-width: 0;
   top: 1.5rem;
-  transform: translateX(-50%) translateY(0) scale(0.5); /* Shrinks toward center where the button is */
+  transform: translateX(250px) translateY(-10px) scale(0.5); /* Shrinks toward right side where the button is */
   pointer-events: none;
   border-color: transparent;
 }
@@ -304,12 +334,12 @@
 }
 
 
-/* ── Favicon Menu Trigger — hidden initially, shows top-center on scroll ─── */
+/* ── Favicon Menu Trigger — hidden initially, shows top-right on scroll ─── */
 .hero-side-nav {
   position: fixed;
-  left: 50%;
+  right: 3rem;
   top: -20px;
-  transform: translateX(-50%) scale(0.8);
+  transform: scale(0.8);
   z-index: 2001;
   /* Initially hidden */
   opacity: 0;
@@ -317,12 +347,12 @@
   transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-/* On scroll — fade the favicon button in at the top */
+/* On scroll — fade the favicon button in at the top right */
 .hero-side-nav.scrolled {
   opacity: 1;
   pointer-events: all;
   top: 1.5rem;
-  transform: translateX(-50%) scale(1);
+  transform: scale(1);
 }
 
 /* ── Animated Scroll Arrow ─────────────────────────────────── */
@@ -386,7 +416,7 @@
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: 1fr minmax(320px, 450px) 1fr;
+  grid-template-columns: 1fr minmax(320px, 620px) 1fr;
   align-items: stretch;
   justify-items: stretch;
   gap: 0 1rem;
@@ -410,7 +440,7 @@
   pointer-events: auto;
 }
 
-.hero-left, .hero-right, .contact-button-wrapper, .logo-wrapper, .hero-cta-btn--center, .hero-scroll-area {
+.hero-left, .hero-center, .hero-right, .contact-button-wrapper, .logo-wrapper, .hero-cta-btn--center, .hero-scroll-area {
   pointer-events: auto; /* Re-enable pointer events for front content */
 }
 
@@ -494,6 +524,11 @@
   color: #FFD422; /* Nerdience Brand Gold */
 }
 
+.text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 2px #FFD422; /* Nerdience Brand Gold */
+}
+
 .text-accent-cyan {
   color: #00F4E8;
 }
@@ -526,12 +561,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end; /* push CTA to bottom */
+  justify-content: center;
   justify-self: center;
-  z-index: 10;
+  z-index: 20;
   width: 100%;
   padding-bottom: 0;
   gap: 1.5rem;
+  pointer-events: auto;
 }
 
 .hero-mouse-container {
@@ -587,14 +623,14 @@
 
 /* Left-Aligned Main CTA Button */
 .hero-main-cta-btn {
-  background: #FFD422; /* Nerdience Brand Gold */
-  color: #0b0b0b;
-  padding: 14px 34px;
+  background: transparent; /* Changed from solid to outlined */
+  color: #FFD422;
+  padding: 12px 32px; /* Adjusted down by 2px to account for border */
   border-radius: 40px;
   font-family: var(--font-sans), 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
-  border: none;
+  border: 2px solid #FFD422;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -607,11 +643,12 @@
 
 .hero-main-cta-btn:hover {
   transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 212, 34, 0.4);
+  box-shadow: 0 10px 25px rgba(255, 212, 34, 0.2);
+  background: rgba(255, 212, 34, 0.05); /* Slight tint on hover */
 }
 
 .hero-main-cta-btn svg {
-  color: #0b0b0b;
+  color: #FFD422;
   transition: transform 0.3s ease;
 }
 
@@ -838,4 +875,57 @@
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+}
+
+.hero-video-card {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/*
+.hero-video-card:hover {
+  transform: scale(1.015) translateY(-4px);
+  box-shadow:
+    0 12px 50px rgba(0, 0, 0, 0.7),
+    0 0 90px rgba(255, 212, 34, 0.15);
+}
+*/
+
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* Glow bloom underneath the card — commented out */
+/*
+.hero-video-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 212, 34, 0.12) 0%,
+    transparent 70%
+  );
+  z-index: 1;
+  animation: videoGlowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes videoGlowPulse {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+*/
+
+@media (max-width: 1024px) {
+  .hero-video-card {
+    max-width: 90vw;
+  }
 }

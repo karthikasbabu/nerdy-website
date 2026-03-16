@@ -3,8 +3,8 @@ import Navbar from "../Navbar";
 import Footer from "../Footer";
 import SolutionsPageContent from "./SolutionsPageContent";
 import ServicesPage from "./servicespage";
-//import WhatsAppButton from "./whatsapp";
-//import ScrollButton from "../ScrollButton"; // ✅ correct import
+import Link from "next/link";
+import "@/styles/home_sections.css";
 
 export default function SolutionsPage() {
   return (
@@ -20,6 +20,18 @@ export default function SolutionsPage() {
           
         </main>
         <ServicesPage />
+        
+        <section className="cta-section">
+          <h2 className="cta-title">
+            Ready to <br /> Succeed?
+          </h2>
+          <div className="flex justify-center">
+            <Link href="/contactus" className="cta-btn">
+              Start Your Project
+            </Link>
+          </div>
+        </section>
+
         <Footer />
       </div>
     </>
