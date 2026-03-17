@@ -478,6 +478,12 @@
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 80px 5%;
+  }
+}
+
 /* -- Utility Classes -- */
 .text-brand-gold { color: #FFD422 !important; }
 .text-accent-cyan { color: #00F4E8 !important; }

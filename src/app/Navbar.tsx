@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import "../styles/navbar.css";
 import logo from "@/images/nerdwhite.png";
+import { VersionsDropdown } from "@/components/VersionsDropdown";
 
 interface NavbarProps {
   transparent?: boolean;
@@ -25,7 +26,6 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -56,14 +56,12 @@ export default function Navbar({ transparent = false }: NavbarProps) {
       className={`navbar-header ${transparent ? "transparent" : "black"} ${scrolled ? "scrolled" : ""}`}
     >
       <div className="navbar-container">
-        {/* Logo */}
         <div className="logo-wrapper">
           <Link href="/" passHref>
             <Image src={logo} alt="NERDIENCE Logo" className="logo" priority />
           </Link>
         </div>
 
-        {/* Desktop Navigation — centered in pill */}
         <nav className="desktop-nav">
           {navLinks.map((link) => (
             <Link
@@ -71,20 +69,16 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               href={link.href}
               className={`nav-link ${
                 link.href === "/"
-                  ? pathname === "/"
-                    ? "active"
-                    : ""
-                  : pathname.startsWith(link.href)
-                  ? "active"
-                  : ""
+                  ? pathname === "/" ? "active" : ""
+                  : pathname.startsWith(link.href) ? "active" : ""
               }`}
             >
               {link.label}
             </Link>
           ))}
+          <VersionsDropdown />
         </nav>
 
-        {/* Mobile toggle */}
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen((p) => !p)}
@@ -93,13 +87,11 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           {menuOpen ? "✕" : "☰"}
         </button>
 
-        {/* CTA Button */}
         <button className="get-in-touch-btn" onClick={navigateToEnquiry}>
           Get in Touch
         </button>
       </div>
 
-      {/* Mobile Dropdown — floats below the pill */}
       <nav className={`mobile-nav ${menuOpen ? "active" : ""}`}>
         <div className="mobile-nav-list">
           {navLinks.map((link) => (
@@ -112,6 +104,21 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               {link.label}
             </Link>
           ))}
+          {/* Version Selector for Mobile */}
+          <div className="mobile-versions-section">
+             <span className="dropdown-label">Versions</span>
+             <div className="mobile-versions-grid">
+                <Link href="/v6" className="mobile-v-link">Home V6</Link>
+                <Link href="/v5" className="mobile-v-link">Home V5</Link>
+                <Link href="/home-v4" className="mobile-v-link">Home V4</Link>
+                <Link href="/home-v3" className="mobile-v-link">Home V3</Link>
+                <Link href="/home-v2" className="mobile-v-link">Home V2</Link>
+                <Link href="/v1" className="mobile-v-link">Home V1</Link>
+                <Link href="/solutions" className="mobile-v-link">Solutions</Link>
+                <Link href="/solutions-grid" className="mobile-v-link">Grid View</Link>
+                <Link href="/solutions-new" className="mobile-v-link">Solutions New</Link>
+             </div>
+          </div>
         </div>
       </nav>
     </header>

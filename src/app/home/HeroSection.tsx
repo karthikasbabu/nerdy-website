@@ -9,18 +9,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import dynamic from "next/dynamic";
-import { Menu, X, Home, Info, Cpu, Briefcase, Mail, FileText, Users, ChevronsDown } from "lucide-react";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import { X, ChevronsDown } from "lucide-react";
+import { VersionsDropdown } from "@/components/VersionsDropdown";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const HeroVisual = dynamic(() => import("./HeroVisual3D"), {
-  ssr: false,
-  loading: () => <div className="hero-visual-3d-loading" />,
-});
 
 const HeroSection: React.FC = () => {
   const router = useRouter();
@@ -118,12 +113,6 @@ const HeroSection: React.FC = () => {
   return (
     <section ref={heroRef} className="hero-section">
 
-
-      {/* ── Full Width 3D Visual ── */}
-      <div className="hero-visual-full">
-        <HeroVisual />
-      </div>
-
       {/* ── Top Header Bar — fades out on scroll, but shows if menu is opened or scrolling up ── */}
       <div className={`hero-top-bar ${(!scrolled || isNavOpen || isScrollingUp) ? "" : "scrolled"}`}>
 
@@ -169,6 +158,7 @@ const HeroSection: React.FC = () => {
             {link.label}
           </Link>
         ))}
+        <VersionsDropdown className="hero-nav-link" />
       </nav>
 
       {/* ── Top Nav Menus Trigger (Favicon) ── */}
@@ -214,7 +204,7 @@ const HeroSection: React.FC = () => {
                 </div>
               </span>
               <br />
-              <span className="text-brand-gold">innovation</span>
+              <span className="text-outline-gold">innovation</span>
             </h1>
             
             {/* New Main CTA beneath the heading left-aligned */}
@@ -238,8 +228,22 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Center — Empty spacer to maintain the 3-column grid layout */}
-        <div className="hero-center" style={{ pointerEvents: "none" }} />
+        {/* Center — Hero Video */}
+        <div
+          className="hero-center"
+          ref={(el) => { if (el) elementsRef.current[1] = el; }}
+        >
+          <div className="hero-video-card">
+            <video
+              className="hero-video"
+              src="/3f7ea803b62bbf5cc98ff56a1db6c385.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          </div>
+        </div>
 
         {/* Right Column */}
         <div className="hero-right" ref={(el) => { if (el) elementsRef.current[2] = el; }}>
@@ -247,7 +251,7 @@ const HeroSection: React.FC = () => {
             <h1 className="hero-heading-main hero-heading-main--right">
               We are
               <br />
-              <span className="text-brand-gold">resonance</span>
+              <span className="text-outline-gold">resonance</span>
             </h1>
           </div>
 
