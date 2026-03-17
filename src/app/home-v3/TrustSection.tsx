@@ -125,7 +125,7 @@ const TrustSection: React.FC = () => {
       </div>
       <Quote className="text-brand-gold/10 mb-4 w-8 h-8 absolute top-8 right-8" />
       <p className="text-base text-white/70 leading-relaxed mb-8 pr-4">
-        "{t.content}"
+        &quot;{t.content}&quot;
       </p>
       <div className="flex items-center gap-3 pt-6 border-t border-white/[0.03]">
         <div className="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center font-bold text-brand-gold text-[10px]">

@@ -32,7 +32,7 @@ const HeroSection: React.FC = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   const menuContentRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<(HTMLElement | null)[]>([]);
-
+  
   const handleConsultationClick = () => {
     router.push("/contactus?tab=enquiry");
   };
